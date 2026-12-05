@@ -90,7 +90,14 @@
     .nx-mark-i { transform: none !important; transition: none !important; }
   }
 
-  /* ── Turbina 3D (WebGL2) · columna de vidre amb baixada per 5 nivells ── */
+  /* ── Serveis: nucli 3D i baixada pels 5 nivells (secció pròpia, fixada) ── */
+  #nx-servicios { display: none; position: relative; }
+  #nx-servicios.nxt-on { display: block; }
+  #nxs-track { position: relative; height: 440vh; }
+  #nxs-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #03060C; }
+  #nxs-head { position: absolute; left: 50%; top: 18%; z-index: 3; width: min(90vw, 900px); transform: translateX(-50%); text-align: center; pointer-events: none; }
+  #nxs-head h2 { margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.02; color: #FDFAF5; text-shadow: 0 10px 40px rgba(3,6,12,.9); overflow-wrap: break-word; text-wrap: balance; }
+  #nxs-head p { margin: 18px auto 0; max-width: 46ch; font-family: 'Archivo', sans-serif; font-size: 17px; line-height: 1.55; color: #BBD9FF; text-shadow: 0 4px 18px rgba(3,6,12,.9); }
   #nx2-turb-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
   #nx2-turb-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
     background: linear-gradient(90deg, rgba(3,6,12,.80) 0%, rgba(3,6,12,.80) 30%, rgba(3,6,12,0) 56%); }
@@ -99,7 +106,7 @@
   #nx2-turb-leader circle { fill: #EAF4FF; }
   #nx2-turb-levels { display: none; list-style: none; margin: 0; padding: 0; position: absolute; z-index: 3; top: 50%; height: 0;
     left: max(40px, calc((100vw - 1360px) / 2 + 40px)); width: min(34vw, 440px); text-align: left; }
-  #nx2-ph2.nxt-on #nx2-turb-levels { display: block; }
+  #nx-servicios.nxt-on #nx2-turb-levels { display: block; }
   #nx2-turb-levels > li { position: absolute; left: 0; top: 0; transform: translateY(-50%); opacity: 0; transition: opacity 420ms cubic-bezier(0.16,1,0.3,1); }
   #nx2-turb-levels > li.is-on { opacity: 1; }
   .nxt-n { display: block; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 500; color: #7FC4FF; margin-bottom: 16px; }
@@ -117,7 +124,7 @@
   html.nx-turb #nx-torre { display: none; }
   #nx2-turb-rail { display: none; position: absolute; z-index: 3; bottom: 48px; left: max(40px, calc((100vw - 1360px) / 2 + 40px));
     flex-wrap: wrap; gap: 4px; margin: 0 0 0 -12px; padding: 0; list-style: none; opacity: 0; pointer-events: none; }
-  #nx2-ph2.nxt-on #nx2-turb-rail { display: flex; }
+  #nx-servicios.nxt-on #nx2-turb-rail { display: flex; }
   #nx2-turb-rail button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 20px auto; align-items: center; gap: 8px;
     padding: 8px 12px; border-radius: 10px; cursor: pointer; font-family: 'Archivo', sans-serif; font-size: 14px; color: #93A9C4;
     transition: color 200ms cubic-bezier(0.16,1,0.3,1), background-color 200ms cubic-bezier(0.16,1,0.3,1); }
@@ -132,7 +139,7 @@
     #nx2-turb-levels > li { transform: none; top: auto; bottom: 0; }
     .nxt-list, #nx2-turb-leader { display: none; }
     .nxt-desc { font-size: 15px; }
-    #nx2-ph2.nxt-on #nx2-turb-rail { display: none; }
+    #nx-servicios.nxt-on #nx2-turb-rail { display: none; }
     #nx2-turb-veil { background: linear-gradient(180deg, rgba(3,6,12,0) 45%, rgba(3,6,12,.72) 72%, #03060C 100%); }
   }
   @media (prefers-reduced-motion: reduce) { #nx2-turb-levels > li, #nx2-turb-rail button, .nxt-cta { transition: none; } }
@@ -352,26 +359,6 @@
     <div id="nx2-shards" aria-hidden="true" style="position: absolute; inset: -8%; z-index: 7; opacity: 0; pointer-events: none; background: url('assets/shards-alpha.webp') center/cover no-repeat; mix-blend-mode: screen; filter: saturate(0.15) brightness(1.06);"></div>
 
     <div id="nx2-ph2" style="position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; text-align: center; padding: 90px 24px; opacity: 0;">
-      <canvas id="nx2-turb-gl" aria-hidden="true"></canvas>
-      <div id="nx2-turb-veil" aria-hidden="true"></div>
-      <svg id="nx2-turb-leader" aria-hidden="true"><path d=""/><circle r="2.5" cx="-10" cy="-10"/></svg>
-      <ol id="nx2-turb-levels" aria-label="Niveles de servicio">
-        <li><span class="nxt-n">Nivel 1 / 5</span><span class="nxt-name">Estrategia digital</span><span class="nxt-desc">Analizamos procesos, definimos la arquitectura tecnológica y trazamos una hoja de ruta realista para crecer sin deuda técnica.</span><ul class="nxt-list"><li>Consultoría tecnológica</li><li>Análisis de procesos</li><li>Arquitectura de sistemas</li><li>Hoja de ruta por fases</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-        <li><span class="nxt-n">Nivel 2 / 5</span><span class="nxt-name">Desarrollo web</span><span class="nxt-desc">Construimos webs corporativas, plataformas y aplicaciones a medida con rendimiento, seguridad y mantenimiento previsible.</span><ul class="nxt-list"><li>Webs corporativas</li><li>Plataformas y apps</li><li>Comercio electrónico</li><li>Áreas privadas y portales</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-        <li><span class="nxt-n">Nivel 3 / 5</span><span class="nxt-name">Automatización</span><span class="nxt-desc">Eliminamos el trabajo repetitivo conectando flujos, datos y comunicaciones entre las herramientas que ya usáis.</span><ul class="nxt-list"><li>Flujos de trabajo</li><li>CRM y formularios</li><li>Comunicaciones automáticas</li><li>Gestión documental</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-        <li><span class="nxt-n">Nivel 4 / 5</span><span class="nxt-name">Inteligencia artificial</span><span class="nxt-desc">Aplicamos IA donde aporta margen real: asistentes, agentes operativos y procesamiento documental con control humano.</span><ul class="nxt-list"><li>Asistentes y agentes</li><li>Generación de contenido</li><li>Procesamiento documental</li><li>Análisis y clasificación</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-        <li><span class="nxt-n">Nivel 5 / 5</span><span class="nxt-name">Evolución tecnológica</span><span class="nxt-desc">Auditamos, mantenemos y optimizamos lo construido para que el sistema siga siendo rápido, seguro y escalable.</span><ul class="nxt-list"><li>Auditoría técnica</li><li>Mantenimiento evolutivo</li><li>Optimización y rendimiento</li><li>Seguridad y escalabilidad</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-      </ol>
-      <nav aria-label="Ir a un nivel de servicio">
-        <ol id="nx2-turb-rail">
-          <li><button type="button" data-k="0"><span>1</span><span>Estrategia</span></button></li>
-          <li><button type="button" data-k="1"><span>2</span><span>Desarrollo web</span></button></li>
-          <li><button type="button" data-k="2"><span>3</span><span>Automatización</span></button></li>
-          <li><button type="button" data-k="3"><span>4</span><span>IA</span></button></li>
-          <li><button type="button" data-k="4"><span>5</span><span>Evolución</span></button></li>
-        </ol>
-      </nav>
-
       <div style="position: relative; z-index: 2;">
         <h1 id="nx2-h1" style="margin: 0;"></h1>
         <div id="nx2-hint" style="margin-top: 54px; display: inline-grid; justify-items: center; gap: 12px; padding: 14px 26px 16px; border-radius: 999px; background: linear-gradient(163deg, rgba(150,206,255,0.26) 0%, rgba(46,124,220,0.15) 46%, rgba(12,48,104,0.24) 100%); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(198,238,255,0.46); box-shadow: inset 0 1.4px 0 rgba(255,255,255,0.52), inset 0 -1.4px 0 rgba(90,170,255,0.28), 0 8px 26px rgba(4,12,30,0.4), 0 0 22px rgba(60,150,255,0.26); animation: nxHintPulse 2.9s ease-in-out infinite;">
@@ -419,6 +406,36 @@
         <button id="nx2-snd" type="button" data-cursor="Sonido" style="position: absolute; right: 16px; bottom: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #EAF4FF; background: rgba(4,7,15,0.74); border: 1px solid rgba(255,255,255,0.22);">
           <span id="nx2-snd-icon">▶</span><span id="nx2-snd-label">Activar sonido</span>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="nx-servicios" aria-labelledby="nxs-h">
+    <div id="nxs-track">
+      <div id="nxs-stage">
+        <canvas id="nx2-turb-gl" aria-hidden="true"></canvas>
+        <div id="nx2-turb-veil" aria-hidden="true"></div>
+        <svg id="nx2-turb-leader" aria-hidden="true"><path d=""/><circle r="2.5" cx="-10" cy="-10"/></svg>
+        <ol id="nx2-turb-levels" aria-label="Niveles de servicio">
+          <li><span class="nxt-n">Nivel 1 / 5</span><span class="nxt-name">Estrategia digital</span><span class="nxt-desc">Analizamos procesos, definimos la arquitectura tecnológica y trazamos una hoja de ruta realista para crecer sin deuda técnica.</span><ul class="nxt-list"><li>Consultoría tecnológica</li><li>Análisis de procesos</li><li>Arquitectura de sistemas</li><li>Hoja de ruta por fases</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 2 / 5</span><span class="nxt-name">Desarrollo web</span><span class="nxt-desc">Construimos webs corporativas, plataformas y aplicaciones a medida con rendimiento, seguridad y mantenimiento previsible.</span><ul class="nxt-list"><li>Webs corporativas</li><li>Plataformas y apps</li><li>Comercio electrónico</li><li>Áreas privadas y portales</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 3 / 5</span><span class="nxt-name">Automatización</span><span class="nxt-desc">Eliminamos el trabajo repetitivo conectando flujos, datos y comunicaciones entre las herramientas que ya usáis.</span><ul class="nxt-list"><li>Flujos de trabajo</li><li>CRM y formularios</li><li>Comunicaciones automáticas</li><li>Gestión documental</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 4 / 5</span><span class="nxt-name">Inteligencia artificial</span><span class="nxt-desc">Aplicamos IA donde aporta margen real: asistentes, agentes operativos y procesamiento documental con control humano.</span><ul class="nxt-list"><li>Asistentes y agentes</li><li>Generación de contenido</li><li>Procesamiento documental</li><li>Análisis y clasificación</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 5 / 5</span><span class="nxt-name">Evolución tecnológica</span><span class="nxt-desc">Auditamos, mantenemos y optimizamos lo construido para que el sistema siga siendo rápido, seguro y escalable.</span><ul class="nxt-list"><li>Auditoría técnica</li><li>Mantenimiento evolutivo</li><li>Optimización y rendimiento</li><li>Seguridad y escalabilidad</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
+        </ol>
+        <nav aria-label="Ir a un nivel de servicio">
+          <ol id="nx2-turb-rail">
+            <li><button type="button" data-k="0"><span>1</span><span>Estrategia</span></button></li>
+            <li><button type="button" data-k="1"><span>2</span><span>Desarrollo web</span></button></li>
+            <li><button type="button" data-k="2"><span>3</span><span>Automatización</span></button></li>
+            <li><button type="button" data-k="3"><span>4</span><span>IA</span></button></li>
+            <li><button type="button" data-k="4"><span>5</span><span>Evolución</span></button></li>
+          </ol>
+        </nav>
+        <div id="nxs-head">
+          <h2 id="nxs-h">Arquitectura NexMetis</h2>
+          <p>Nuestros servicios giran entorno a ti. Descubre qué podemos hacer para ayudarte.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2074,9 +2091,9 @@ class Component extends DCLogic {
       this.h2Raf = requestAnimationFrame(loop);
       if (!this.alive) return;
       const p = this.heroPhase();
-      const inTurb = this.h2.turbD > 0.01 && this.h2.turbD < 0.99;
-      if (drawAll && !inTurb) drawAll();
-      if (this.turb && this.turb.live) this.turb.draw();
+      /* el fons de linies no cal mentre el nucli tapa tota la pantalla */
+      if (drawAll && !(this.turb && this.turb.covering)) drawAll();
+      if (this.turb) this.turb.draw();
       if (drawBolts && this.h2.boltsOn) drawBolts();
       if (p > 0.5) this.drawMorph();
     };
@@ -2569,10 +2586,11 @@ class Component extends DCLogic {
      No s'activa amb moviment reduit ni sense WebGL2: aleshores el hero
      queda exactament com abans (sense tram de baixada). */
   initHeroTurbine() {
-    const ph2 = document.getElementById('nx2-ph2');
+    const ph2 = document.getElementById('nx-servicios');
     const cv = document.getElementById('nx2-turb-gl');
-    const track = document.getElementById('nx2-track');
-    if (!ph2 || !cv || !track || this.reduced) return;
+    const track = document.getElementById('nxs-track');
+    const stage = document.getElementById('nxs-stage');
+    if (!ph2 || !cv || !track || !stage || this.reduced) return;
     const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
     if (!gl) return;
 
@@ -2853,8 +2871,6 @@ class Component extends DCLogic {
     size();
     window.addEventListener('resize', size);
 
-    /* el tram de baixada: 180vh (1,8 pantalles) afegits al track */
-    track.style.height = (520 + 180) + 'vh';
     ph2.classList.add('nxt-on');
     /* la turbina es la seccio de serveis: la torre queda nomes per al cas sense WebGL */
     document.documentElement.classList.add('nx-turb');
@@ -2865,7 +2881,7 @@ class Component extends DCLogic {
     const veil = document.getElementById('nx2-turb-veil');
     const leader = document.querySelector('#nx2-turb-leader path');
     const dot = document.querySelector('#nx2-turb-leader circle');
-    const h1 = document.getElementById('nx2-h1');
+    const head = document.getElementById('nxs-head');
 
     let mx = 0, mxT = 0;
     window.addEventListener('pointermove', (e) => { mxT = (e.clientX / window.innerWidth - 0.5) * 2; }, { passive: true });
@@ -2873,23 +2889,30 @@ class Component extends DCLogic {
     const t0 = performance.now();
     let last = t0, frames = 0, acc = 0, tuned = false, active = -2, intro = 0, D = 0;
 
+    /* progrés propi de la secció: 0-0,12 el titol a dalt del nucli, 0,12-0,98 la baixada */
+    const A0 = 0.12, A1 = 0.98;
+    const progress = () => {
+      const r = track.getBoundingClientRect();
+      const den = track.offsetHeight - window.innerHeight;
+      return clamp(den > 0 ? -r.top / den : 0, 0, 1);
+    };
+    let vis = false;
+    new IntersectionObserver((e) => { vis = e[0].isIntersecting; }, { rootMargin: '200px 0px' }).observe(track);
     const T = {
-      at: 0.40,
       live: false,
-      segPx: () => window.innerHeight * 1.8,
-      phase: (p, d, a2, mp) => {
-        intro = mp(p, 0.24, 0.40);
-        D = d;
-        T.live = a2 > 0.01;
-        const out = sstep(0, 0.06, d);
-        if (h1) h1.style.opacity = (1 - out).toFixed(3);
-        if (veil) veil.style.opacity = out.toFixed(3);
-        if (railWrap) {
-          railWrap.style.opacity = out.toFixed(3);
-          railWrap.style.pointerEvents = (out > 0.9 && a2 > 0.9) ? 'auto' : 'none';
-        }
-      },
+      covering: false,
       draw: () => {
+        T.live = vis;
+        if (!vis) { T.covering = false; return; }
+        const sr = stage.getBoundingClientRect();
+        T.covering = sr.top <= 1 && sr.bottom >= window.innerHeight - 1;
+        const p = progress();
+        intro = sstep(0, A0, p);
+        D = clamp((p - A0) / (A1 - A0), 0, 1);
+        const out = sstep(A0 * 0.55, A0, p);
+        if (head) { head.style.opacity = (1 - out).toFixed(3); head.style.transform = 'translate(-50%, ' + (-30 * out).toFixed(1) + 'px)'; }
+        if (veil) veil.style.opacity = out.toFixed(3);
+        if (railWrap) { railWrap.style.opacity = out.toFixed(3); railWrap.style.pointerEvents = out > 0.9 ? 'auto' : 'none'; }
         const now = performance.now();
         const dt = now - last; last = now;
         mx += (mxT - mx) * 0.05;
@@ -2945,15 +2968,14 @@ class Component extends DCLogic {
     /* els enllaços a #nx-torre (menu, "Ver servicios") porten al primer nivell de la turbina */
     const toLevel = (k) => {
       const den = track.offsetHeight - window.innerHeight;
-      const seg = T.segPx(), oden = den - seg;
       const top = track.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + T.at * oden + (k / 4) * seg + (k === 0 ? seg * 0.06 : 0), behavior: 'smooth' });
+      window.scrollTo({ top: top + (A0 + (k / 4) * (A1 - A0) + (k === 0 ? 0.015 : 0)) * den, behavior: 'smooth' });
     };
     document.addEventListener('click', (e) => {
       const a = e.target.closest ? e.target.closest('a[href="#nx-torre"]') : null;
       if (!a) return;
       e.preventDefault();
-      toLevel(0);
+      window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
     });
 
     /* carril: cada boto porta la camera al seu nivell */
@@ -3033,6 +3055,19 @@ class Component extends DCLogic {
       this.audioArmed = true;
     };
     if (gate) gate.addEventListener('click', enter, { once: true });
+    /* Si es baixa sense clicar "Entrar", la porta se'n va sola (sense so: els
+       navegadors no deixen sonar res sense un clic). Abans es quedava a sobre
+       del titular, de les particules i dels botons durant tot el hero. */
+    const skipGate = () => {
+      if (!gate || this.audioArmed || window.scrollY < 40) return;
+      window.removeEventListener('scroll', skipGate);
+      if (gate.style.display === 'none') return;
+      gate.style.opacity = '0';
+      setTimeout(() => { gate.style.display = 'none'; }, 800);
+      v.muted = true;
+      v.play().catch(() => {});
+    };
+    window.addEventListener('scroll', skipGate, { passive: true });
 
     if (this.reduced) {
       tx.textContent = TXT;
@@ -3148,22 +3183,7 @@ class Component extends DCLogic {
     if (!h) return 0;
     const r = h.track.getBoundingClientRect();
     const den = h.track.offsetHeight - window.innerHeight;
-    /* La baixada per la turbina s'insereix com un tram propi de scroll
-       (segPx) quan el titular ja es a pantalla (TURB_AT). Durant aquest
-       tram la resta del hero queda congelada; abans i despres, el hero
-       avança exactament com abans. Sense turbina (moviment reduit, sense
-       WebGL) segPx es 0 i tot queda igual que sempre. */
-    const T = this.turb;
-    const seg = T ? T.segPx() : 0;
-    const oden = Math.max(1, den - seg);
-    const s = Math.max(0, Math.min(den, -r.top));
-    const s0 = (T ? T.at : 0) * oden;
-    let p, d;
-    if (s < s0) { p = s / oden; d = 0; }
-    else if (s < s0 + seg) { p = T.at; d = (s - s0) / seg; }
-    else { p = (s - seg) / oden; d = seg ? 1 : 0; }
-    p = Math.max(0, Math.min(1, den > 0 ? p : 0));
-    h.turbD = d;
+    const p = Math.max(0, Math.min(1, den > 0 ? -r.top / den : 0));
     const mp = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
 
     const a1 = 1 - mp(p, 0.10, 0.26);
@@ -3209,8 +3229,7 @@ class Component extends DCLogic {
     h.ph2.style.opacity = a2.toFixed(3);
     /* la turbina entra amb el titular i se'n va amb ell, un pel mes tard
        perque no arribi alhora que el text */
-    if (T) T.phase(p, d, a2, mp);
-    if (h.hint) h.hint.style.opacity = (a2 * (1 - mp(p, 0.44, 0.52)) * (1 - Math.min(1, d * 14))).toFixed(3);
+    if (h.hint) h.hint.style.opacity = (a2 * (1 - mp(p, 0.44, 0.52))).toFixed(3);
     /* Rellevament particules -> text real. Les particules s'apaguen just
        quan el text de DOM acaba d'entrar, aixi no hi ha ni salt ni doble
        imatge, i a partir d'aqui el titular es text de veritat. */

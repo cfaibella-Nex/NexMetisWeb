@@ -1,0 +1,12 @@
+NEXMETIS CORE · render de la seccio de Serveis
+
+1. Doble clic a render-preview.bat
+   Fa 72 frames a 960x540 per revisar (uns 10 min amb una grafica NVIDIA).
+   Quan acabi, avisa el Claude: mirara render-preview\ i proposara ajustos.
+
+2. Quan el preview estigui aprovat: doble clic a render-final.bat
+   216 frames a 1920x1080 (1-2 h amb grafica). Es pot deixar treballant.
+
+Les carpetes render-*\ NO es pugen a GitHub (.gitignore): el Claude les
+converteix a WebP optimitzat i les posa a media\core\.
+Si Blender no es troba sol, el .bat demana on es blender.exe.
