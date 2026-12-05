@@ -88,18 +88,41 @@
     .nx-mark-i { transform: none !important; transition: none !important; }
   }
 
-  @keyframes nxTurb { to { transform: rotateY(360deg); } }
-  .nxt { position: absolute; transform-style: preserve-3d; pointer-events: none; }
-  .nxt-ring { border-radius: 50%; border: 2px solid rgba(140,215,255,.92);
-    box-shadow: 0 0 26px rgba(60,165,255,.8), inset 0 0 26px rgba(60,165,255,.5); }
-  .nxt-panel { background: linear-gradient(180deg, rgba(120,190,255,.16), rgba(12,48,104,.22));
-    border: 1px solid rgba(150,220,255,.66); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 14px rgba(46,139,255,.35); }
-  .nxt-blade { border-radius: 3px 12px 12px 3px; transform-origin: 0 50%;
-    background: linear-gradient(100deg, rgba(200,238,255,.85), rgba(46,139,255,.38) 46%, rgba(8,34,78,.24));
-    box-shadow: 0 0 18px rgba(70,175,255,.7), inset 0 1px 0 rgba(255,255,255,.7); }
-  .nxt-hub { border-radius: 50%; box-shadow: 0 0 26px rgba(90,190,255,.5);
-    background: radial-gradient(circle at 38% 32%, #EAF7FF, #4CA3FF 38%, #0B2A5A 78%); }
-  @media (prefers-reduced-motion: reduce) { #nx2-turb-spin { animation: none !important; } }
+  /* ── Turbina 3D (WebGL2) · columna de vidre amb baixada per 5 nivells ── */
+  #nx2-turb-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+  #nx2-turb-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, rgba(3,6,12,.72) 0%, rgba(3,6,12,.72) 22%, rgba(3,6,12,0) 52%); }
+  #nx2-turb-leader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  #nx2-turb-leader path { fill: none; stroke: rgba(127,196,255,.8); stroke-width: 1; }
+  #nx2-turb-leader circle { fill: #EAF4FF; }
+  #nx2-turb-levels { display: none; list-style: none; margin: 0; padding: 0; position: absolute; z-index: 3; top: 50%; height: 0;
+    left: max(40px, calc((100vw - 1360px) / 2 + 40px)); width: min(34vw, 440px); text-align: left; }
+  #nx2-ph2.nxt-on #nx2-turb-levels { display: block; }
+  #nx2-turb-levels li { position: absolute; left: 0; top: 0; transform: translateY(-50%); opacity: 0; transition: opacity 420ms cubic-bezier(0.16,1,0.3,1); }
+  #nx2-turb-levels li.is-on { opacity: 1; }
+  .nxt-n { display: block; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 500; color: #7FC4FF; margin-bottom: 16px; }
+  .nxt-name { display: block; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(38px, 4.6vw, 68px); line-height: 1; color: #FDFAF5; overflow-wrap: break-word; }
+  .nxt-items { display: block; margin-top: 24px; max-width: 34ch; font-family: 'Archivo', sans-serif; font-size: 16px; line-height: 1.5; color: #BBD9FF; }
+  #nx2-turb-rail { display: none; position: absolute; z-index: 3; bottom: 48px; left: max(40px, calc((100vw - 1360px) / 2 + 40px));
+    flex-wrap: wrap; gap: 4px; margin: 0 0 0 -12px; padding: 0; list-style: none; opacity: 0; pointer-events: none; }
+  #nx2-ph2.nxt-on #nx2-turb-rail { display: flex; }
+  #nx2-turb-rail button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 20px auto; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 10px; cursor: pointer; font-family: 'Archivo', sans-serif; font-size: 14px; color: #93A9C4;
+    transition: color 200ms cubic-bezier(0.16,1,0.3,1), background-color 200ms cubic-bezier(0.16,1,0.3,1); }
+  #nx2-turb-rail button span:first-child { color: #7FC4FF; opacity: .7; font-variant-numeric: tabular-nums; }
+  #nx2-turb-rail button:hover { color: #EAF4FF; background-color: rgba(127,196,255,.08); }
+  #nx2-turb-rail button:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 2px; transition: none; }
+  #nx2-turb-rail button:active { background-color: rgba(127,196,255,.14); }
+  #nx2-turb-rail button[aria-current="step"] { color: #FDFAF5; }
+  #nx2-turb-rail button[aria-current="step"] span:first-child { opacity: 1; }
+  @media (max-width: 900px) {
+    #nx2-turb-levels { left: 24px; right: 24px; top: auto; bottom: 22vh; width: auto; }
+    #nx2-turb-levels li { transform: none; top: auto; bottom: 0; }
+    .nxt-items, #nx2-turb-leader { display: none; }
+    #nx2-ph2.nxt-on #nx2-turb-rail { display: none; }
+    #nx2-turb-veil { background: linear-gradient(180deg, rgba(3,6,12,0) 45%, rgba(3,6,12,.72) 72%, #03060C 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) { #nx2-turb-levels li, #nx2-turb-rail button { transition: none; } }
 
   @keyframes nxCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
   @keyframes nxHintPulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
@@ -251,12 +274,25 @@
     <div id="nx2-shards" aria-hidden="true" style="position: absolute; inset: -8%; z-index: 7; opacity: 0; pointer-events: none; background: url('assets/shards-alpha.webp') center/cover no-repeat; mix-blend-mode: screen; filter: saturate(0.15) brightness(1.06);"></div>
 
     <div id="nx2-ph2" style="position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; text-align: center; padding: 90px 24px; opacity: 0;">
-      <div id="nx2-turb-labels" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;"></div>
-      <div id="nx2-turb" aria-hidden="true" style="position: absolute; left: 50%; top: 56%; z-index: 0; width: 1px; height: 1px; transform: translateX(-50%); perspective: 2100px; perspective-origin: 50% 50%; opacity: 0; pointer-events: none;">
-        <div id="nx2-turb-rig" style="position: relative; width: 1px; height: 1px; transform-style: preserve-3d; transform: rotateZ(90deg) rotateX(-11deg);">
-          <div id="nx2-turb-spin" style="position: absolute; inset: 0; transform-style: preserve-3d; animation: nxTurb 44s linear infinite;"></div>
-        </div>
-      </div>
+      <canvas id="nx2-turb-gl" aria-hidden="true"></canvas>
+      <div id="nx2-turb-veil" aria-hidden="true"></div>
+      <svg id="nx2-turb-leader" aria-hidden="true"><path d=""/><circle r="2.5" cx="-10" cy="-10"/></svg>
+      <ol id="nx2-turb-levels" aria-label="Niveles de servicio">
+        <li><span class="nxt-n">Nivel 1 / 5</span><span class="nxt-name">Estrategia digital</span><span class="nxt-items">Consultoría tecnológica, análisis de procesos, arquitectura de sistemas y hoja de ruta por fases.</span></li>
+        <li><span class="nxt-n">Nivel 2 / 5</span><span class="nxt-name">Desarrollo web</span><span class="nxt-items">Webs corporativas, plataformas y apps, comercio electrónico, áreas privadas y portales.</span></li>
+        <li><span class="nxt-n">Nivel 3 / 5</span><span class="nxt-name">Automatización</span><span class="nxt-items">Flujos de trabajo, CRM y formularios, comunicaciones automáticas, gestión documental.</span></li>
+        <li><span class="nxt-n">Nivel 4 / 5</span><span class="nxt-name">Inteligencia artificial</span><span class="nxt-items">Asistentes y agentes, generación de contenido, procesamiento documental, análisis y clasificación.</span></li>
+        <li><span class="nxt-n">Nivel 5 / 5</span><span class="nxt-name">Evolución tecnológica</span><span class="nxt-items">Auditoría técnica, mantenimiento evolutivo, optimización y rendimiento, seguridad y escalabilidad.</span></li>
+      </ol>
+      <nav aria-label="Ir a un nivel de servicio">
+        <ol id="nx2-turb-rail">
+          <li><button type="button" data-k="0"><span>1</span><span>Estrategia</span></button></li>
+          <li><button type="button" data-k="1"><span>2</span><span>Desarrollo web</span></button></li>
+          <li><button type="button" data-k="2"><span>3</span><span>Automatización</span></button></li>
+          <li><button type="button" data-k="3"><span>4</span><span>IA</span></button></li>
+          <li><button type="button" data-k="4"><span>5</span><span>Evolución</span></button></li>
+        </ol>
+      </nav>
 
       <div style="position: relative; z-index: 2;">
         <h1 id="nx2-h1" style="margin: 0;"></h1>
@@ -1976,7 +2012,9 @@ class Component extends DCLogic {
       this.h2Raf = requestAnimationFrame(loop);
       if (!this.alive) return;
       const p = this.heroPhase();
-      if (drawAll) drawAll();
+      const inTurb = this.h2.turbD > 0.01 && this.h2.turbD < 0.99;
+      if (drawAll && !inTurb) drawAll();
+      if (this.turb && this.turb.live) this.turb.draw();
       if (drawBolts && this.h2.boltsOn) drawBolts();
       if (p > 0.5) this.drawMorph();
     };
@@ -2457,101 +2495,397 @@ class Component extends DCLogic {
     this.echoRaf = requestAnimationFrame(tick);
   }
 
-  /* ---------- turbina de fons a la fase del titular ---------- */
+  /* ---------- turbina 3D: columna de vidre i baixada pels 5 nivells ---------- */
 
-  /* La mateixa construccio de la maqueta, pero podada: aquesta va DARRERE el
-     titular i competeix amb les particules i dos shaders. 3 etapes en comptes
-     de 5, 12 pales i 14 panells: de 194 elements a 103.
-     No s'activa al mobil ni amb moviment reduit. */
+  /* Substitueix la turbina de 165 divs en CSS 3D. Ara es un sol shader
+     WebGL2 (raymarching de SDF, sense llibreries): eix, 5 rotors de pales
+     corbades, closca de vidre tornasolat, fragments de vidre que cauen al
+     voltant (els del trencament del hero) i pols lluminosa.
+     L'scroll baixa la camera per l'eix i s'atura a cada nivell; el nom del
+     nivell es text real de DOM (Google i lectors de pantalla el llegeixen),
+     unit a l'etapa amb una cota projectada amb la mateixa camera del shader.
+     No s'activa amb moviment reduit ni sense WebGL2: aleshores el hero
+     queda exactament com abans (sense tram de baixada). */
   initHeroTurbine() {
-    const spin = document.getElementById('nx2-turb-spin');
-    if (!spin || this.reduced) return;
-    /* Al mobil hi es, pero podada i escalada: 1.560px de llarg no caben en
-       una pantalla de 390 i 165 elements son massa capes per a un telefon. */
-    const mob = window.innerWidth <= 900;
+    const ph2 = document.getElementById('nx2-ph2');
+    const cv = document.getElementById('nx2-turb-gl');
+    const track = document.getElementById('nx2-track');
+    if (!ph2 || !cv || !track || this.reduced) return;
+    const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) return;
 
-    const B = mob ? 9 : 16, P = mob ? 12 : 26, ST = 5,
-          R = mob ? 116 : 208, PR = mob ? 132 : 242, H = mob ? 720 : 1560;
-    const TOP = -H / 2, GAP = H / (ST + 1);
-    const el = (cls, css) => {
-      const d = document.createElement('div');
-      d.className = 'nxt ' + cls;
-      d.style.cssText += css;
-      spin.appendChild(d);
+    const mob = window.innerWidth <= 900;
+    const YS = [2.4, 1.2, 0.0, -1.2, -2.4], RC = 1.58, FL = 1.6;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    const mix = (a, b, t) => a + (b - a) * t;
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+    const basis = (ro, ta) => { const f = norm(sub(ta, ro)); const r = norm(cross(f, [0, 1, 0])); return { f, r, u: cross(r, f) }; };
+
+    /* intro: 0..1 mentre entra el titular · D: 0..1 la baixada */
+    const camera = (intro, D, mx) => {
+      const u = D * 4, f = Math.min(4, Math.floor(u));
+      const eased = f + sstep(0.30, 0.70, u - f);
+      const yStage = mix(YS[0], YS[4], eased / 4);
+      const tY = mix(3.9, YS[0], intro) + (yStage - YS[0]);
+      const lift = mix(3.0, mix(1.35, 0.95, D), intro);
+      const ang = 0.55 + D * 2.4 + intro * 0.35 + mx * 0.12;
+      const rad = mix(6.4, mix(6.0, 5.2, D), intro) * (mob ? 1.7 : 1);
+      const ro = [Math.cos(ang) * rad, tY + lift, Math.sin(ang) * rad];
+      const off = mob ? 0 : sstep(0, 0.12, D) * 1.15;
+      const B0 = basis(ro, [0, tY - 0.15, 0]);
+      const ta = [-B0.r[0] * off, tY - 0.15, -B0.r[2] * off];
+      const act = YS.map((y) => Math.exp(-Math.pow((tY - y) / 0.5, 2)) * sstep(0.02, 0.10, D));
+      return { ro, ta, act, eased };
     };
 
-    const rings = [[TOP - 34, PR * 2.04], [TOP + H + 34, PR * 1.66],
-                   [TOP - 76, PR * 1.42], [TOP + H + 76, PR * 1.22]];
-    for (let i = 0; i < ST; i++) rings.push([TOP + GAP * (i + 1), PR * (2.12 - i * 0.05)]);
-    /* anells intermedis: marquen les seccions com les cotes d'un planol */
-    for (let i = 0; i < ST + 1; i++) rings.push([TOP + GAP * (i + 0.5), PR * 1.94]);
-    rings.forEach((r) => {
-      el('nxt-ring', 'width:' + r[1].toFixed(0) + 'px;height:' + r[1].toFixed(0) + 'px;' +
-        'left:' + (-r[1] / 2).toFixed(0) + 'px;top:' + (-r[1] / 2).toFixed(0) + 'px;' +
-        'transform:translateY(' + r[0].toFixed(0) + 'px) rotateX(90deg)');
-    });
+    const VS = '#version 300 es\nin vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+    const FS = [
+      '#version 300 es',
+      'precision highp float;',
+      'out vec4 o;',
+      'uniform vec2 uRes; uniform float uT; uniform vec3 uRo; uniform vec3 uTa; uniform float uAct[5]; uniform int uSteps; uniform float uFade;',
+      '#define PI 3.14159265',
+      'const float YS[5] = float[5](2.4, 1.2, 0.0, -1.2, -2.4);',
+      'const vec3 BLUE = vec3(0.18, 0.545, 1.0);',
+      'const vec3 CYAN = vec3(0.50, 0.77, 1.0);',
+      'const vec3 MIST = vec3(0.92, 0.96, 1.0);',
+      'float gTip; int gK; float gGlowB; float gGlowC;',
+      '',
+      'mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }',
+      'float sdBox(vec3 p, vec3 b){ vec3 q = abs(p) - b; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0); }',
+      'float sdCylY(vec3 p, float r, float h){ vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h); return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)); }',
+      'float sdTorus(vec3 p, float R, float r){ vec2 q = vec2(length(p.xz) - R, p.y); return length(q) - r; }',
+      '',
+      'float blades(vec3 p, int k){',
+      '  float fk = float(k);',
+      '  float N = (k % 2 == 0) ? 30.0 : 36.0;',
+      '  float dir = (k % 2 == 0) ? 1.0 : -1.0;',
+      '  p.xz = rot(uT * (0.45 + 0.12 * fk) * dir) * p.xz;',
+      '  float sec = 2.0 * PI / N;',
+      '  float a = atan(p.z, p.x);',
+      '  float ai = floor(a / sec + 0.5);',
+      '  float r0 = 0.46, r1 = 1.46 - 0.06 * fk;',
+      '  gTip = 0.0;',
+      '  float d = 1e3;',
+      '  for (int j = -1; j <= 1; j++) {',
+      '    float aa = (ai + float(j)) * sec;',
+      '    vec3 q = p; q.xz = rot(aa) * q.xz;',
+      '    float r = length(q.xz);',
+      '    float ang = atan(q.z, q.x);',
+      '    vec3 l = vec3(r * cos(ang), q.y, r * sin(ang));',
+      '    float rr = clamp((l.x - r0) / (r1 - r0), 0.0, 1.0);',
+      '    l.yz = rot((0.95 - 0.55 * rr) * dir) * l.yz;',
+      '    l.z -= 0.03 * sin(rr * PI) * dir;',
+      '    float w = mix(0.085, 0.045, rr);',
+      '    float dj = sdBox(l - vec3((r0 + r1) * 0.5, 0.0, 0.0), vec3((r1 - r0) * 0.5, 0.006, w)) - 0.003;',
+      '    if (dj < d) { d = dj; gTip = rr; }',
+      '  }',
+      '  return d * 0.7;',
+      '}',
+      '',
+      'float hash1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'vec3 hash3(vec2 p){ return fract(sin(vec3(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9)))) * 43758.5453); }',
+      'float sdOct(vec3 p, float s){ p = abs(p); return (p.x + p.y + p.z - s) * 0.57735027; }',
+      '',
+      '/* columna de fragments de vidre que cauen al voltant de l eix */',
+      'float gShardId;',
+      'float shards(vec3 p){',
+      '  float N = 11.0, H = 0.62;',
+      '  float sec = 2.0 * PI / N;',
+      '  float ang = atan(p.z, p.x) + uT * 0.05;',
+      '  float ci = floor(ang / sec + 0.5);',
+      '  float a = ang - ci * sec;',
+      '  float r = length(p.xz);',
+      '  float y = p.y + uT * 0.22;',
+      '  float cj = floor(y / H + 0.5);',
+      '  float ly = y - cj * H;',
+      '  vec2 cell = vec2(mod(ci, N), cj);',
+      '  vec3 h = hash3(cell);',
+      '  gShardId = h.x;',
+      '  float rad = mix(1.85, 2.75, h.y);',
+      '  vec3 q = vec3(r * cos(a) - rad, ly - (h.z - 0.5) * 0.18, r * sin(a) - (h.x - 0.5) * 0.4);',
+      '  q.xy = rot(h.x * 6.28 + uT * (0.3 + h.y * 0.5)) * q.xy;',
+      '  q.yz = rot(h.z * 6.28 + uT * 0.4) * q.yz;',
+      '  float near = smoothstep(1.4, 3.4, length(p - uRo));',
+      '  float sz = mix(0.05, 0.13, h.z) * step(0.42, h.y * 0.7 + h.z * 0.5) * near;',
+      '  float d = sdOct(q * vec3(1.0, 0.6, 3.4), sz) * 0.28;',
+      '  return max(d, abs(p.y) - 3.9);',
+      '}',
+      '',
+      'vec2 map(vec3 p){',
+      '  float d = sdCylY(p, 0.11, 3.45); float id = 0.0;',
+      '  float nose = max(length(p - vec3(0.0, 3.3, 0.0)) - 0.46, -(p.y - 3.3));',
+      '  d = min(d, nose);',
+      '  int k = int(clamp(floor((YS[0] - p.y) / 1.2 + 0.5), 0.0, 4.0));',
+      '  vec3 ph = p - vec3(0.0, YS[k], 0.0);',
+      '  float hub = sdCylY(ph, 0.44, 0.06) - 0.02;',
+      '  if (hub < d) { d = hub; id = 0.0; }',
+      '  float b = blades(ph, k);',
+      '  gK = k;',
+      '  gGlowB = b;',
+      '  if (b < d) { d = b; id = 2.0; }',
+      '  float sr = sdTorus(ph, 1.580, 0.008);',
+      '  gGlowC = sr;',
+      '  if (sr < d) { d = sr; id = 1.0; }',
+      '  float sh = shards(p);',
+      '  if (sh < d) { d = sh; id = 3.0; }',
+      '  return vec2(d, id);',
+      '}',
+      '',
+      'vec3 nrm(vec3 p){',
+      '  const vec2 e = vec2(1.0, -1.0) * 0.0012;',
+      '  return normalize(e.xyy * map(p + e.xyy).x + e.yyx * map(p + e.yyx).x + e.yxy * map(p + e.yxy).x + e.xxx * map(p + e.xxx).x);',
+      '}',
+      '',
+      '/* pellicula fina: el tornasolat del vidre, decantat cap al blau de la marca */',
+      'vec3 irid(float x){',
+      '  vec3 c = 0.5 + 0.5 * cos(6.28318 * (x + vec3(0.0, 0.18, 0.36)));',
+      '  return mix(c, mix(BLUE, CYAN, c.g), 0.38);',
+      '}',
+      '',
+      'vec3 sky(vec3 rd){',
+      '  vec3 c = mix(vec3(0.004, 0.007, 0.016), vec3(0.012, 0.032, 0.075), smoothstep(-0.5, 1.0, rd.y));',
+      '  float n = sin(rd.x * 2.2 + uT * 0.05 + sin(rd.z * 2.7 - uT * 0.04) * 1.6);',
+      '  float band = exp(-pow(rd.y - 0.38 + 0.18 * n, 2.0) * 18.0);',
+      '  c += band * irid(0.55 + 0.12 * n) * 0.06;',
+      '  float edge = exp(-pow(rd.y + 0.18 - 0.08 * sin(rd.x * 1.4 - uT * 0.03), 2.0) * 90.0);',
+      '  c += edge * BLUE * 0.04;',
+      '  return c;',
+      '}',
+      '',
+      '/* pols lluminosa: punts en una graella 3D, només dins la columna */',
+      'float dust(vec3 p){',
+      '  vec3 q = p; q.y += uT * 0.12;',
+      '  vec3 c = floor(q / 0.38);',
+      '  vec3 h = hash3(c.xz + c.y * 7.13);',
+      '  vec3 o = (c + 0.2 + 0.6 * h) * 0.38;',
+      '  float d = length(q - o);',
+      '  float keep = step(0.62, h.z) * smoothstep(3.2, 1.2, length(p.xz));',
+      '  return d / max(keep, 1e-3);',
+      '}',
+      '',
+      '/* closca de vidre: interseccio analitica amb el cilindre, front i darrere */',
+      'vec4 shell(vec3 ro, vec3 rd, float tMax){',
+      '  float a = dot(rd.xz, rd.xz), b = dot(ro.xz, rd.xz), c = dot(ro.xz, ro.xz) - 1.580 * 1.580;',
+      '  float h = b * b - a * c;',
+      '  vec4 acc = vec4(0.0);',
+      '  if (h < 0.0) return acc;',
+      '  h = sqrt(h);',
+      '  for (int i = 0; i < 2; i++) {',
+      '    float t = (-b + (i == 0 ? -h : h)) / a;',
+      '    if (t <= 0.0 || t > tMax) continue;',
+      '    vec3 p = ro + rd * t;',
+      '    if (abs(p.y) > 3.42) continue;',
+      '    vec3 n = normalize(vec3(p.x, 0.0, p.z));',
+      '    float fre = pow(1.0 - abs(dot(n, rd)), 3.0);',
+      '    float al = clamp(fre * 0.22 + 0.006, 0.0, 0.3) * (i == 0 ? 1.0 : 0.5);',
+      '    vec3 col = irid(fre * 0.8 + p.y * 0.04) * (0.4 + fre * 1.2);',
+      '    acc.rgb += col * al * (1.0 - acc.a);',
+      '    acc.a += al * (1.0 - acc.a);',
+      '  }',
+      '  return acc;',
+      '}',
+      '',
+      'void main(){',
+      '  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;',
+      '  vec3 f = normalize(uTa - uRo);',
+      '  vec3 r = normalize(cross(f, vec3(0.0, 1.0, 0.0)));',
+      '  vec3 u = cross(r, f);',
+      '  vec3 rd = normalize(f * 1.6 + r * uv.x + u * uv.y);',
+      '  vec3 ro = uRo;',
+      '',
+      '  float t = 0.0; vec2 h = vec2(1.0, -1.0);',
+      '  vec3 glow = vec3(0.0);',
+      '  bool hit = false;',
+      '  for (int i = 0; i < 128; i++) {',
+      '    if (i >= uSteps) break;',
+      '    vec3 p = ro + rd * t;',
+      '    h = map(p);',
+      '    float act = uAct[gK];',
+      '    glow += exp(-gGlowC * 70.0) * BLUE * 0.006;',
+      '    glow += exp(-gGlowB * 36.0) * mix(BLUE, CYAN, gTip) * 0.02 * act * smoothstep(0.55, 1.0, gTip);',
+      '    glow += exp(-length(p.xz) * 10.0) * CYAN * 0.004 * (0.25 + act);',
+      '    glow += exp(-dust(p) * 90.0) * MIST * 0.06;',
+      '    if (h.x < 0.0012 * t) { hit = true; break; }',
+      '    t += h.x;',
+      '    if (t > 16.0) break;',
+      '  }',
+      '',
+      '  vec3 bg = sky(rd);',
+      '  vec3 col = bg;',
+      '  if (hit) {',
+      '    vec3 p = ro + rd * t;',
+      '    map(p);',
+      '    float act = uAct[gK]; float tip = gTip;',
+      '    vec3 n = nrm(p);',
+      '    vec3 L = normalize(vec3(-0.55, 0.85, 0.35));',
+      '    float dif = max(dot(n, L), 0.0);',
+      '    vec3 hv = normalize(L - rd);',
+      '    float spe = pow(max(dot(n, hv), 0.0), 72.0);',
+      '    float fre = pow(1.0 - max(dot(n, -rd), 0.0), 4.0);',
+      '    vec3 env = sky(reflect(rd, n));',
+      '    vec3 alb = vec3(0.030, 0.036, 0.048);',
+      '    col = alb * (0.15 + 0.9 * dif) + env * (0.25 + 0.75 * fre) * 1.4 + spe * MIST * 0.9;',
+      '    vec3 toAx = normalize(vec3(-p.x, 0.0, -p.z) + 1e-4);',
+      '    col += CYAN * 0.28 * max(dot(n, toAx), 0.0) * exp(-length(p.xz) * 0.9) * (0.4 + act);',
+      '    if (h.y > 2.5) {',
+      '      float sid = gShardId;',
+      '      vec3 film = irid(fre * 1.6 + dot(n, vec3(0.3, 0.6, 0.2)) * 0.8 + sid);',
+      '      float facing = max(dot(n, -rd), 0.0);',
+      '      col = env * 0.18 + film * pow(fre, 0.6) * 1.9 + spe * MIST * 2.4;',
+      '      col += film * pow(max(dot(reflect(rd, n), L), 0.0), 12.0) * 0.9;',
+      '      col *= 0.35 + 0.65 * (1.0 - facing * 0.6);',
+      '      col = mix(col, bg, 0.25);',
+      '    } else if (h.y > 1.5) {',
+      '      col += irid(fre + tip * 0.4 + float(gK) * 0.13) * fre * (0.12 + 0.9 * act);',
+      '      col += BLUE * fre * (0.06 + 0.8 * act);',
+      '      col += CYAN * smoothstep(0.80, 1.0, tip) * (0.03 + 2.6 * act);',
+      '      col += BLUE * smoothstep(0.35, 1.0, tip) * act * 0.35;',
+      '      col *= 0.55 + 0.45 * act + 0.25;',
+      '    } else if (h.y > 0.5) {',
+      '      col = irid(0.6 + p.x * 0.1) * (0.35 + 1.1 * act);',
+      '    }',
+      '    col = mix(col, bg, 1.0 - exp(-t * t * 0.0045));',
+      '  }',
+      '  vec4 sh = shell(ro, rd, hit ? t : 30.0);',
+      '  col = col * (1.0 - sh.a * 0.55) + sh.rgb;',
+      '  col += glow;',
+      '  col *= uFade;',
+      '  col = col * (2.51 * col + 0.03) / (col * (2.43 * col + 0.59) + 0.14);',
+      '  vec2 q = gl_FragCoord.xy / uRes;',
+      '  col *= 0.55 + 0.45 * pow(16.0 * q.x * q.y * (1.0 - q.x) * (1.0 - q.y), 0.22);',
+      '  col = pow(col, vec3(1.0 / 2.2));',
+      '  col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;',
+      '  o = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+    const compile = (type, txt) => {
+      const sh = gl.createShader(type); gl.shaderSource(sh, txt); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.warn('[nx-turb]', gl.getShaderInfoLog(sh)); return null; }
+      return sh;
+    };
+    const vs = compile(gl.VERTEX_SHADER, VS), fsh = compile(gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fsh) return;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fsh); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('[nx-turb]', gl.getProgramInfoLog(prog)); return; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = {};
+    ['uRes', 'uT', 'uRo', 'uTa', 'uAct', 'uSteps', 'uFade'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
-    const pw = 2 * Math.PI * PR / P * 0.86;
-    [[TOP + H * 0.24, H * 0.40], [TOP + H * 0.72, H * 0.32]].forEach((band) => {
-      for (let i = 0; i < P; i++) {
-        el('nxt-panel', 'width:' + pw.toFixed(1) + 'px;height:' + band[1].toFixed(0) + 'px;' +
-          'left:' + (-pw / 2).toFixed(1) + 'px;top:' + (-band[1] / 2).toFixed(0) + 'px;' +
-          'transform:translateY(' + band[0].toFixed(0) + 'px) rotateY(' + (i * 360 / P).toFixed(2) + 'deg) translateZ(' + PR + 'px)');
-      }
-    });
+    /* resolucio adaptativa: 0,62 (0,45 al mobil) i baixa sola si la GPU no arriba */
+    let scale = mob ? 0.45 : 0.62, steps = mob ? 72 : 110;
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(window.innerWidth * dpr * scale);
+      cv.height = Math.round(window.innerHeight * dpr * scale);
+      gl.viewport(0, 0, cv.width, cv.height);
+    };
+    size();
+    window.addEventListener('resize', size);
 
-    for (let j = 0; j < ST; j++) {
-      const y = TOP + GAP * (j + 1), len = R * (1 - j * 0.08), pitch = j % 2 ? -7 : 7;
-      for (let i = 0; i < B; i++) {
-        const a = (i + (j % 2 ? 0.5 : 0)) * 360 / B;
-        el('nxt-blade', 'width:' + len.toFixed(0) + 'px;height:' + (20 - j * 2) + 'px;left:0;' +
-          'top:' + (-(20 - j * 2) / 2) + 'px;opacity:' + (1 - j * 0.08).toFixed(2) + ';' +
-          'transform:translateY(' + y.toFixed(0) + 'px) rotateY(' + a.toFixed(2) + 'deg) rotateX(' + (90 + pitch) + 'deg)');
-      }
-      const hs = 54 - j * 8;
-      el('nxt-hub', 'width:' + hs + 'px;height:' + hs + 'px;left:' + (-hs / 2) + 'px;top:' + (-hs / 2) + 'px;' +
-        'transform:translateY(' + y.toFixed(0) + 'px)');
-    }
+    /* el tram de baixada: 180vh (1,8 pantalles) afegits al track */
+    track.style.height = (520 + 180) + 'vh';
+    ph2.classList.add('nxt-on');
 
-    /* muntants longitudinals de punta a punta */
-    for (let i = 0; i < (mob ? 6 : 12); i++) {
-      el('', 'width:5px;height:' + (H + 60) + 'px;left:-2.5px;top:' + (TOP - 30) + 'px;border-radius:3px;' +
-        'background:linear-gradient(180deg, rgba(200,238,255,.42), rgba(46,139,255,.20), rgba(12,48,104,.34));' +
-        'box-shadow:0 0 10px rgba(70,170,255,.35);' +
-        'transform:rotateY(' + (i * (mob ? 60 : 30)) + 'deg) translateZ(' + (PR + 6) + 'px)');
-    }
+    const items = Array.from(document.querySelectorAll('#nx2-turb-levels li'));
+    const rail = Array.from(document.querySelectorAll('#nx2-turb-rail button'));
+    const railWrap = document.getElementById('nx2-turb-rail');
+    const veil = document.getElementById('nx2-turb-veil');
+    const leader = document.querySelector('#nx2-turb-leader path');
+    const dot = document.querySelector('#nx2-turb-leader circle');
+    const h1 = document.getElementById('nx2-h1');
 
-    /* ── retols de seccio, en 2D ──
-       Van FORA del 3D a posta: dins hi girarien amb la turbina i el text
-       deixaria de ser llegible. Aqui es queden quiets, com les crides d'un
-       plànol, i alternen amunt i avall al llarg de l'eix. */
-    const host = document.getElementById('nx2-turb-labels');
-    if (host) {
-      const NAMES = ['Estrategia', 'Diseño', 'Desarrollo web', 'Automatización & IA', 'Evolución'];
-      host.innerHTML = '';
-      NAMES.forEach((t, i) => {
-        const up = mob ? false : (i % 2 === 0);
-        const x = TOP + GAP * (i + 1);          /* posicio al llarg de l'eix */
-        const d = document.createElement('div');
-        d.style.cssText = 'position:absolute;left:50%;top:50%;white-space:nowrap;' +
-          'transform:translate(-50%,-50%) translateX(' + x.toFixed(0) + 'px) translateY(' +
-          (up ? -PR - 96 : PR + (mob ? 54 : 96)) + 'px);display:grid;justify-items:center;gap:6px;' +
-          'font-family:\'Orbitron\',\'Archivo\',sans-serif;font-size:' + (mob ? 8 : 10) + 'px;font-weight:600;' +
-          'letter-spacing:' + (mob ? '.12em' : '.2em') + ';text-transform:uppercase;color:#CDEBFF;' +
-          'text-shadow:0 0 12px rgba(4,12,30,.9)';
-        const line = '<svg viewBox="0 0 12 64" style="width:12px;height:52px;overflow:visible">' +
-          '<g fill="none" stroke="rgba(150,220,255,.85)" stroke-width="1.4" stroke-linecap="round">' +
-          '<path d="M6 ' + (up ? 4 : 60) + ' L6 ' + (up ? 52 : 12) + '"/>' +
-          '<path d="M2 ' + (up ? 46 : 18) + ' L6 ' + (up ? 58 : 6) + ' L10 ' + (up ? 46 : 18) + '"/>' +
-          '</g><circle cx="6" cy="' + (up ? 4 : 60) + '" r="2.2" fill="#CDEBFF"/></svg>';
-        d.innerHTML = up ? ('<span>' + t + '</span>' + line) : (line + '<span>' + t + '</span>');
-        host.appendChild(d);
-      });
-    }
+    let mx = 0, mxT = 0;
+    window.addEventListener('pointermove', (e) => { mxT = (e.clientX / window.innerWidth - 0.5) * 2; }, { passive: true });
 
-    el('', 'width:12px;height:' + (H + 70) + 'px;left:-6px;top:' + (TOP - 35) + 'px;border-radius:6px;' +
-      'background:linear-gradient(180deg, rgba(190,232,255,.45), rgba(46,139,255,.24), rgba(12,48,104,.36));' +
-      'box-shadow:0 0 16px rgba(70,170,255,.4)');
+    const t0 = performance.now();
+    let last = t0, frames = 0, acc = 0, tuned = false, active = -2, intro = 0, D = 0;
+
+    const T = {
+      at: 0.40,
+      live: false,
+      segPx: () => window.innerHeight * 1.8,
+      phase: (p, d, a2, mp) => {
+        intro = mp(p, 0.24, 0.40);
+        D = d;
+        T.live = a2 > 0.01;
+        const out = sstep(0, 0.06, d);
+        if (h1) h1.style.opacity = (1 - out).toFixed(3);
+        if (veil) veil.style.opacity = out.toFixed(3);
+        if (railWrap) {
+          railWrap.style.opacity = out.toFixed(3);
+          railWrap.style.pointerEvents = (out > 0.9 && a2 > 0.9) ? 'auto' : 'none';
+        }
+      },
+      draw: () => {
+        const now = performance.now();
+        const dt = now - last; last = now;
+        mx += (mxT - mx) * 0.05;
+        const c = camera(intro, D, mx);
+
+        const k = D < 0.02 ? -1 : Math.round(c.eased);
+        if (k !== active) {
+          active = k;
+          items.forEach((li, i) => li.classList.toggle('is-on', i === k));
+          rail.forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+        }
+
+        const W = window.innerWidth, H = window.innerHeight;
+        if (k >= 0 && !mob && leader) {
+          const B = basis(c.ro, c.ta);
+          const pt = [-B.r[0] * RC, YS[k], -B.r[2] * RC];
+          const v = sub(pt, c.ro);
+          const z = dot3(v, B.f);
+          const sx = W / 2 + (dot3(v, B.r) / z) * FL * H;
+          const sy = H / 2 - (dot3(v, B.u) / z) * FL * H;
+          const nm = items[k].querySelector('.nxt-name').getBoundingClientRect();
+          const x0 = Math.min(nm.right + 24, sx - 40), y0 = nm.top + nm.height / 2;
+          const kx = mix(x0, sx, 0.55);
+          const op = clamp(1 - Math.abs(c.eased - k) * 2, 0, 1).toFixed(3);
+          leader.setAttribute('d', 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' L' + kx.toFixed(1) + ' ' + y0.toFixed(1) + ' L' + sx.toFixed(1) + ' ' + sy.toFixed(1));
+          leader.style.opacity = op;
+          dot.setAttribute('cx', sx.toFixed(1)); dot.setAttribute('cy', sy.toFixed(1));
+          dot.style.opacity = op;
+        } else if (leader) {
+          leader.style.opacity = '0'; dot.style.opacity = '0';
+        }
+
+        gl.uniform2f(U.uRes, cv.width, cv.height);
+        gl.uniform1f(U.uT, (now - t0) / 1000);
+        gl.uniform3fv(U.uRo, c.ro);
+        gl.uniform3fv(U.uTa, c.ta);
+        gl.uniform1fv(U.uAct, c.act);
+        gl.uniform1i(U.uSteps, steps);
+        gl.uniform1f(U.uFade, 1.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        if (!tuned && dt < 200) {
+          frames++; acc += dt;
+          if (frames === 90) {
+            tuned = true;
+            if (acc / frames > 22) { scale *= 0.72; steps = Math.round(steps * 0.8); size(); }
+          }
+        }
+      },
+    };
+    this.turb = T;
+
+    /* carril: cada boto porta la camera al seu nivell */
+    rail.forEach((b) => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      const den = track.offsetHeight - window.innerHeight;
+      const seg = T.segPx(), oden = den - seg;
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + T.at * oden + (k / 4) * seg, behavior: 'smooth' });
+    }));
   }
 
   /* ---------- hero: video de biblioteca + text a maquina ---------- */
@@ -2742,7 +3076,22 @@ class Component extends DCLogic {
     if (!h) return 0;
     const r = h.track.getBoundingClientRect();
     const den = h.track.offsetHeight - window.innerHeight;
-    const p = Math.max(0, Math.min(1, den > 0 ? -r.top / den : 0));
+    /* La baixada per la turbina s'insereix com un tram propi de scroll
+       (segPx) quan el titular ja es a pantalla (TURB_AT). Durant aquest
+       tram la resta del hero queda congelada; abans i despres, el hero
+       avança exactament com abans. Sense turbina (moviment reduit, sense
+       WebGL) segPx es 0 i tot queda igual que sempre. */
+    const T = this.turb;
+    const seg = T ? T.segPx() : 0;
+    const oden = Math.max(1, den - seg);
+    const s = Math.max(0, Math.min(den, -r.top));
+    const s0 = (T ? T.at : 0) * oden;
+    let p, d;
+    if (s < s0) { p = s / oden; d = 0; }
+    else if (s < s0 + seg) { p = T.at; d = (s - s0) / seg; }
+    else { p = (s - seg) / oden; d = seg ? 1 : 0; }
+    p = Math.max(0, Math.min(1, den > 0 ? p : 0));
+    h.turbD = d;
     const mp = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
 
     const a1 = 1 - mp(p, 0.10, 0.26);
@@ -2788,11 +3137,8 @@ class Component extends DCLogic {
     h.ph2.style.opacity = a2.toFixed(3);
     /* la turbina entra amb el titular i se'n va amb ell, un pel mes tard
        perque no arribi alhora que el text */
-    const turb = document.getElementById('nx2-turb');
-    if (turb) turb.style.opacity = (a2 * 0.88).toFixed(3);
-    const tlab = document.getElementById('nx2-turb-labels');
-    if (tlab) tlab.style.opacity = (a2 * 0.9).toFixed(3);
-    if (h.hint) h.hint.style.opacity = (a2 * (1 - mp(p, 0.44, 0.52))).toFixed(3);
+    if (T) T.phase(p, d, a2, mp);
+    if (h.hint) h.hint.style.opacity = (a2 * (1 - mp(p, 0.44, 0.52)) * (1 - Math.min(1, d * 14))).toFixed(3);
     /* Rellevament particules -> text real. Les particules s'apaguen just
        quan el text de DOM acaba d'entrar, aixi no hi ha ni salt ni doble
        imatge, i a partir d'aqui el titular es text de veritat. */
