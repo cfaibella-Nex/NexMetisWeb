@@ -122,6 +122,10 @@
   #nx2-turb-levels > li { pointer-events: none; }
   #nx2-turb-levels > li.is-on { pointer-events: auto; }
   html.nx-turb #nx-torre { display: none; }
+  /* amb la turbina fent de serveis: ni pluja de ratlles (anava lligada a la torre)
+     ni hèlix de targetes; el bloc queda només com la graella dels 5 serveis */
+  html.nx-turb #nx-streaks { display: none !important; }
+  html.nx-turb #nx-scroll { height: 170vh !important; }
   #nx2-turb-rail { display: none; position: absolute; z-index: 3; bottom: 48px; left: max(40px, calc((100vw - 1360px) / 2 + 40px));
     flex-wrap: wrap; gap: 4px; margin: 0 0 0 -12px; padding: 0; list-style: none; opacity: 0; pointer-events: none; }
   #nx-servicios.nxt-on #nx2-turb-rail { display: flex; }
@@ -3402,7 +3406,7 @@ class Component extends DCLogic {
     const rect = track.getBoundingClientRect();
     const span = Math.max(rect.height - vh, 1);
     let p = Math.min(Math.max(-rect.top / span, 0), 1);
-    if (this.reduced) p = 1;
+    if (this.reduced || document.documentElement.classList.contains('nx-turb')) p = 1;
 
     const UF = unfold ? 0.54 : 1.0001;
     const travel = Math.min(p / UF, 1);
