@@ -31,7 +31,7 @@ precision highp float;
 in vec2 vUv; in vec3 vN; in vec3 vW;
 out vec4 o;
 uniform sampler2D uTex; uniform float uWin; uniform float uOff; uniform float uZoom;
-uniform float uAct; uniform float uT; uniform vec3 uCam; uniform float uHover; uniform float uReady;
+uniform float uAct; uniform float uT; uniform vec3 uCam; uniform float uHover; uniform float uReady; uniform float uFade;
 const vec3 BLUE = vec3(0.18, 0.545, 1.0);
 const vec3 CYAN = vec3(0.50, 0.77, 1.0);
 vec3 irid(float x){ vec3 c = 0.5 + 0.5 * cos(6.28318 * (x + vec3(0.0, 0.18, 0.36))); return mix(c, mix(BLUE, CYAN, c.g), 0.38); }
@@ -60,7 +60,7 @@ void main(){
   vec2 q = vUv - 0.5;
   col *= 1.0 - dot(q, q) * 0.55;
   col += irid(vUv.x * 0.9 + vUv.y * 0.4 + uT * 0.04) * rim * (0.45 + 0.9 * uAct);
-  o = vec4(col, mask);
+  o = vec4(col, mask * uFade * (0.72 + 0.28 * uAct));
 }`;
 
   const PVS = `#version 300 es
@@ -88,6 +88,7 @@ in vec2 aP; out vec2 vP; void main(){ vP = aP; gl_Position = vec4(aP, 0.999, 1.0
 precision highp float;
 in vec2 vP; out vec4 o;
 uniform float uT; uniform float uAsp; uniform float uShift;
+uniform sampler2D uVid; uniform float uVidOn; uniform float uVidAsp; uniform float uPan;
 const vec3 BLUE = vec3(0.18, 0.545, 1.0);
 const vec3 CYAN = vec3(0.50, 0.77, 1.0);
 vec3 irid(float x){ vec3 c = 0.5 + 0.5 * cos(6.28318 * (x + vec3(0.0, 0.18, 0.36))); return mix(c, mix(BLUE, CYAN, c.g), 0.38); }
@@ -109,7 +110,18 @@ void main(){
     float d = tri(q, 0.05 + 0.08 * h1(id + 1.3));
     float edge = smoothstep(0.012, 0.0, abs(d));
     float body = smoothstep(0.0, -0.01, d);
-    c += irid(hs * 3.0 + q.x * 2.0 + uT * 0.05) * (edge * 0.5 + body * 0.05) * (0.5 + 0.5 * sin(uT + hs * 9.0));
+    c += irid(hs * 3.0 + q.x * 2.0 + uT * 0.05) * (edge * 0.5 + body * 0.05) * (0.5 + 0.5 * sin(uT + hs * 9.0)) * (1.0 - uVidOn);
+  }
+  if (uVidOn > 0.0) {
+    /* vídeo de fons (ADN): cover, una mica ampliat, i es desplaça amb el carrusel */
+    vec2 q = vP * 0.5;
+    float k = uAsp / uVidAsp;
+    if (k > 1.0) q.y /= k; else q.x *= k;
+    q /= 1.18;
+    q.x += uPan;
+    vec3 v = texture(uVid, vec2(0.5 + q.x, 0.5 - q.y)).rgb;
+    float vig = smoothstep(1.35, 0.25, length(vP * vec2(0.85, 1.0)));
+    c = mix(c, c * 0.4 + v * (0.30 + 0.32 * vig), uVidOn);
   }
   o = vec4(c, 1.0);
 }`;
@@ -145,9 +157,25 @@ void main(){
     const P = prog(VS, FS), PP = prog(PVS, PFS), PB = prog(BVS, BFS);
     if (!P || !PP || !PB) return null;
     const U = (p, names) => { const u = {}; names.forEach((n) => { u[n] = gl.getUniformLocation(p, n); }); return u; };
-    const u = U(P, ['uVP', 'uM', 'uBend', 'uTex', 'uWin', 'uOff', 'uZoom', 'uAct', 'uT', 'uCam', 'uHover', 'uReady']);
+    const u = U(P, ['uVP', 'uM', 'uBend', 'uTex', 'uWin', 'uOff', 'uZoom', 'uAct', 'uT', 'uCam', 'uHover', 'uReady', 'uFade']);
     const up = U(PP, ['uVP', 'uT', 'uPx']);
-    const ub = U(PB, ['uT', 'uAsp', 'uShift']);
+    const ub = U(PB, ['uT', 'uAsp', 'uShift', 'uVid', 'uVidOn', 'uVidAsp', 'uPan']);
+
+    /* vídeo de fons opcional: <canvas data-bg-video="ruta.mp4"> */
+    let vid = null, vidTex = null, vidOn = 0, vidReady = false;
+    if (canvas.dataset.bgVideo) {
+      vid = document.createElement('video');
+      vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'none';
+      vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
+      vid.src = canvas.dataset.bgVideo;
+      vidTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vidTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([3, 6, 12, 255]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      vid.addEventListener('playing', () => { vidReady = true; });
+    }
 
     /* malla de la pantalla: 32x1 segments per corbar-la */
     const SEG = 32, verts = [];
@@ -220,6 +248,7 @@ void main(){
     const io = new IntersectionObserver((e) => {
       visible = e[0].isIntersecting;
       if (visible) { cases.forEach((_, i) => load(i)); if (!raf) raf = requestAnimationFrame(frame); }
+      if (vid) { if (visible) { const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } else vid.pause(); }
     }, { rootMargin: '400px 0px' });
     io.observe(track);
 
@@ -315,6 +344,19 @@ void main(){
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.useProgram(PB); gl.bindVertexArray(vaoB);
       gl.uniform1f(ub.uT, t); gl.uniform1f(ub.uAsp, asp); gl.uniform1f(ub.uShift, cur);
+      if (vid && vidReady && vid.readyState >= 2) {
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, vidTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid);
+        vidOn = Math.min(1, vidOn + 0.03);
+      }
+      if (vid) {
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, vidTex);
+        gl.uniform1i(ub.uVid, 1); gl.uniform1f(ub.uVidOn, vidOn);
+        /* l'hèlix del vídeo llisca amb el carrusel: una hèlix que avança pel seu eix es veu girar */
+        gl.uniform1f(ub.uPan, clamp((cur - (N - 1) / 2) * 0.017, -0.072, 0.072));
+        gl.uniform1f(ub.uVidAsp, vid.videoWidth ? vid.videoWidth / vid.videoHeight : 16 / 9);
+        gl.activeTexture(gl.TEXTURE0);
+      } else gl.uniform1f(ub.uVidOn, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
@@ -330,21 +372,25 @@ void main(){
       gl.uniform3fv(u.uCam, cam); gl.uniform1f(u.uT, t);
       const order = cases.map((_, i) => i).sort((a, b) => Math.abs(b - cur) - Math.abs(a - cur));
       projected = [];
-      const R = mob() ? 2.6 : 3.4, SP = mob() ? 0.62 : 0.4;
+      /* les pantalles fan una hèlix al voltant de l'eix de l'ADN: cada projecte és
+         un pas de la cadena, i en avançar el carrusel tota la cadena gira */
+      const HX = mob() ? 1.0 : 1.3, HR = mob() ? 0.6 : 0.78, HA = 1.9;
       for (const i of order) {
         const rel = i - cur;
-        if (Math.abs(rel) > 4.2) continue;
-        const th = rel * SP;
+        if (Math.abs(rel) > 2.9) continue;
+        const ph = rel * HA;
         const act = Math.max(0, 1 - Math.abs(rel));
-        const x = Math.sin(th) * R;
-        const z = (Math.cos(th) - 1) * R - (1 - act) * 0.35;
-        const y = Math.sin(t * 0.6 + i * 1.7) * 0.02;
-        const ry = -th * 0.92 + (act > 0.5 ? hx * 0.1 * act : 0);
-        const rx = act > 0.5 ? -hy * 0.06 * act : 0;
-        const s = (mob() ? 0.92 : 0.94) * (0.86 + 0.14 * act);
+        const x = rel * HX;
+        const y = Math.sin(ph) * HR + Math.sin(t * 0.6 + i * 1.7) * 0.02;
+        const z = (Math.cos(ph) - 1) * HR - (1 - act) * 0.2;
+        const ry = -rel * 0.16 + (act > 0.5 ? hx * 0.1 * act : 0);
+        const rx = -Math.sin(ph) * 0.55 + (act > 0.5 ? -hy * 0.06 * act : 0);
+        const s = (mob() ? 0.92 : 0.94) * (0.8 + 0.2 * act);
         const M = m4.model(x, y, z, ry, rx, s);
         const T = tex[i];
+        const fade = clamp(1 - (Math.abs(rel) - 1.7) / 1.1, 0, 1);
         const ready = T.readyAt ? clamp((now - T.readyAt) / 600, 0, 1) : 0;
+        gl.uniform1f(u.uFade, fade);
         let win = 1, off = 0, zoom = 1;
         if (T.full) {
           win = Math.min(1, (1.0 / 1.6) * T.aspect);
@@ -383,7 +429,7 @@ void main(){
       next: () => scrollToIndex(Math.round(cur) + 1),
       prev: () => scrollToIndex(Math.round(cur) - 1),
       go: scrollToIndex,
-      destroy() { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); removeEventListener('resize', onResize); removeEventListener('scroll', onScroll); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); },
+      destroy() { if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); } io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); removeEventListener('resize', onResize); removeEventListener('scroll', onScroll); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); },
     };
   }
 
