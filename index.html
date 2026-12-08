@@ -60,6 +60,34 @@
 <script src="./nx-gallery.js" defer></script>
 <script src="./nx-cases.js" defer></script>
 <script>
+/* vores fosses: quan una escena fixada entra o surt de la pantalla, l'escena sencera
+   es difumina per la vora en lloc de tallar en sec */
+(function () {
+  var sel = ['#nx2-turb-gl', '#nx-cases-gl'], last = {};
+  function tick() {
+    var H = window.innerHeight;
+    sel.forEach(function (q) {
+      var c = document.querySelector(q);
+      if (!c || !c.parentElement) return;
+      var r = c.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > H) return;
+      var ft = Math.max(0, Math.min(1, r.top / (H * 0.6))) * 26;
+      var fb = Math.max(0, Math.min(1, (H - r.bottom) / (H * 0.6))) * 26;
+      var key = ft.toFixed(1) + '|' + fb.toFixed(1);
+      if (last[q] === key) return;
+      last[q] = key;
+      var m = 'linear-gradient(to bottom, transparent 0, #000 ' + ft.toFixed(1) + 'vh, #000 calc(100% - ' + fb.toFixed(1) + 'vh), transparent 100%)';
+      var st = c.parentElement; st.style.webkitMaskImage = m; st.style.maskImage = m;
+    });
+  }
+  var queued = false;
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; tick(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', tick);
+})();
+</script>
+<script>
 /* llum dels CTA de vidre: segueix el cursor */
 document.addEventListener('pointermove', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('.nx-cta') : null;
@@ -161,6 +189,17 @@ document.addEventListener('pointermove', function (e) {
   #nx-cases-track { position: relative; }
   html.gal-on #nx-cases-track { height: calc(100vh + var(--n, 9) * 32vh); }
   html.gal-on #nx-cases-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; outline: none; }
+  /* Projectes: el títol va dins l'escena de l'ADN, sense bloc a part; sense columnes d'entrada */
+  #nx-wipe { display: none !important; }
+  .nxp-sub { display: none; }
+  html.gal-on #nx-proyectos { padding: 0 !important; }
+  html.gal-on #nxp-head { position: absolute; top: 0; left: 0; right: 0; z-index: 4; margin: 0 auto !important; padding: 92px 40px 0 !important; justify-content: center !important; text-align: center; pointer-events: none; }
+  html.gal-on #nxp-head h2 { margin: 0 auto !important; max-width: 34ch !important; font-size: clamp(26px, 2.7vw, 42px) !important; text-shadow: 0 8px 36px rgba(3,6,12,.85); }
+  html.gal-on .nxp-sub { display: block; margin: 16px 0 0; font-family: 'Archivo', sans-serif; font-size: 15px; color: #93A9C4; }
+  html.gal-on .nxp-hint { display: none !important; }
+  @media (max-width: 760px) { html.gal-on #nxp-head { padding: 76px 20px 0 !important; } }
+  /* Serveis: sense fons propi, perquè la vora del remolí es fongui amb la pàgina */
+  #nxs-stage { background: transparent !important; }
   html.gal-on #nx-cases-stage:focus-visible { box-shadow: inset 0 0 0 2px #7FC4FF; }
   #nx-cases-gl { display: none; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
   html.gal-on #nx-cases-gl { display: block; }
@@ -344,7 +383,7 @@ document.addEventListener('pointermove', function (e) {
       <span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #9B9189;">Barcelona</span>
     </a>
     <nav style="display: flex; align-items: center; gap: 32px;">
-      <a href="#nx-torre" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Servicios</a>
+      <a href="servicios.html" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Servicios</a>
       <a href="#nx-proyectos" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Proyectos</a>
       <a href="#nx-contacto" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Contacto</a>
       <a href="#nx-contacto" class="nx-neon nx-cta">Crear proyecto</a>
@@ -451,11 +490,11 @@ document.addEventListener('pointermove', function (e) {
         <div id="nx2-turb-veil" aria-hidden="true"></div>
         <svg id="nx2-turb-leader" aria-hidden="true"><path d=""/><circle r="2.5" cx="-10" cy="-10"/></svg>
         <ol id="nx2-turb-levels" aria-label="Niveles de servicio">
-          <li><span class="nxt-n">Nivel 1 / 5</span><span class="nxt-name">Estrategia digital</span><span class="nxt-desc">Analizamos procesos, definimos la arquitectura tecnológica y trazamos una hoja de ruta realista para crecer sin deuda técnica.</span><ul class="nxt-list"><li>Consultoría tecnológica</li><li>Análisis de procesos</li><li>Arquitectura de sistemas</li><li>Hoja de ruta por fases</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 2 / 5</span><span class="nxt-name">Desarrollo web</span><span class="nxt-desc">Construimos webs corporativas, plataformas y aplicaciones a medida con rendimiento, seguridad y mantenimiento previsible.</span><ul class="nxt-list"><li>Webs corporativas</li><li>Plataformas y apps</li><li>Comercio electrónico</li><li>Áreas privadas y portales</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 3 / 5</span><span class="nxt-name">Automatización</span><span class="nxt-desc">Eliminamos el trabajo repetitivo conectando flujos, datos y comunicaciones entre las herramientas que ya usáis.</span><ul class="nxt-list"><li>Flujos de trabajo</li><li>CRM y formularios</li><li>Comunicaciones automáticas</li><li>Gestión documental</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 4 / 5</span><span class="nxt-name">Inteligencia artificial</span><span class="nxt-desc">Aplicamos IA donde aporta margen real: asistentes, agentes operativos y procesamiento documental con control humano.</span><ul class="nxt-list"><li>Asistentes y agentes</li><li>Generación de contenido</li><li>Procesamiento documental</li><li>Análisis y clasificación</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 5 / 5</span><span class="nxt-name">Evolución tecnológica</span><span class="nxt-desc">Auditamos, mantenemos y optimizamos lo construido para que el sistema siga siendo rápido, seguro y escalable.</span><ul class="nxt-list"><li>Auditoría técnica</li><li>Mantenimiento evolutivo</li><li>Optimización y rendimiento</li><li>Seguridad y escalabilidad</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 1 / 5</span><span class="nxt-name">Estrategia digital</span><span class="nxt-desc">Analizamos procesos, definimos la arquitectura tecnológica y trazamos una hoja de ruta realista para crecer sin deuda técnica.</span><ul class="nxt-list"><li>Consultoría tecnológica</li><li>Análisis de procesos</li><li>Arquitectura de sistemas</li><li>Hoja de ruta por fases</li></ul><a class="nxt-cta nx-cta" href="servicios.html#estrategia">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 2 / 5</span><span class="nxt-name">Desarrollo web</span><span class="nxt-desc">Construimos webs corporativas, plataformas y aplicaciones a medida con rendimiento, seguridad y mantenimiento previsible.</span><ul class="nxt-list"><li>Webs corporativas</li><li>Plataformas y apps</li><li>Comercio electrónico</li><li>Áreas privadas y portales</li></ul><a class="nxt-cta nx-cta" href="servicios.html#desarrollo-web">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 3 / 5</span><span class="nxt-name">Automatización</span><span class="nxt-desc">Eliminamos el trabajo repetitivo conectando flujos, datos y comunicaciones entre las herramientas que ya usáis.</span><ul class="nxt-list"><li>Flujos de trabajo</li><li>CRM y formularios</li><li>Comunicaciones automáticas</li><li>Gestión documental</li></ul><a class="nxt-cta nx-cta" href="servicios.html#automatizacion">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 4 / 5</span><span class="nxt-name">Inteligencia artificial</span><span class="nxt-desc">Aplicamos IA donde aporta margen real: asistentes, agentes operativos y procesamiento documental con control humano.</span><ul class="nxt-list"><li>Asistentes y agentes</li><li>Generación de contenido</li><li>Procesamiento documental</li><li>Análisis y clasificación</li></ul><a class="nxt-cta nx-cta" href="servicios.html#inteligencia-artificial">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 5 / 5</span><span class="nxt-name">Evolución tecnológica</span><span class="nxt-desc">Auditamos, mantenemos y optimizamos lo construido para que el sistema siga siendo rápido, seguro y escalable.</span><ul class="nxt-list"><li>Auditoría técnica</li><li>Mantenimiento evolutivo</li><li>Optimización y rendimiento</li><li>Seguridad y escalabilidad</li></ul><a class="nxt-cta nx-cta" href="servicios.html#evolucion">Consultar este servicio</a></li>
         </ol>
         <nav aria-label="Ir a un nivel de servicio">
           <ol id="nx2-turb-rail">
@@ -648,11 +687,11 @@ document.addEventListener('pointermove', function (e) {
       <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 637ms;"></span>
       <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 728ms;"></span>
     </div>
-    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1360px; margin: 0 auto 44px; padding: 0 40px;">
+    <div id="nxp-head" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1360px; margin: 0 auto 44px; padding: 0 40px;">
       <div>
         <h2 data-reveal style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.06; margin: 18px 0 0; max-width: 26ch;">Los proyectos que ya hemos hecho para ti son parte de nuestro ADN</h2>
+        <p class="nxp-sub">Desliza o arrastra para recorrer los proyectos</p>
       </div>
-      <a href="#nx-contacto" data-cursor="Ver" style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid var(--nx-accent, #2E8BFF); padding-bottom: 6px;">Ver todos los casos</a>
     </div>
     <div id="nx-cases-track">
       <div id="nx-cases-stage" role="group" aria-roledescription="carrusel" aria-label="Proyectos">
@@ -737,11 +776,11 @@ document.addEventListener('pointermove', function (e) {
       </div>
       <div style="display: grid; gap: 12px; align-content: start;">
         <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #C4BDB4;">Servicios</span>
-        <a href="#nx-torre" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Estrategia digital</a>
-        <a href="#nx-torre" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Desarrollo web</a>
-        <a href="#nx-torre" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Automatización</a>
-        <a href="#nx-torre" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Inteligencia artificial</a>
-        <a href="#nx-torre" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Evolución tecnológica</a>
+        <a href="servicios.html#estrategia" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Estrategia digital</a>
+        <a href="servicios.html#desarrollo-web" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Desarrollo web</a>
+        <a href="servicios.html#automatizacion" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Automatización</a>
+        <a href="servicios.html#inteligencia-artificial" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Inteligencia artificial</a>
+        <a href="servicios.html#evolucion" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Evolución tecnológica</a>
       </div>
       <div style="display: grid; gap: 12px; align-content: start;">
         <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #C4BDB4;">Empresa</span>

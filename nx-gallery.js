@@ -334,6 +334,8 @@ void main(){
       const asp = W / H;
       const fov = mob() ? 0.95 : 0.62;
       const proj = m4.persp(fov, asp, 0.1, 40);
+      /* l'escena baixa una mica per deixar lloc al títol de la secció */
+      proj[9] = mob() ? 0.08 : 0.11;
       const cam = [hx * 0.08, -hy * 0.05 + 0.02, mob() ? 3.3 : 3.0];
       const view = m4.look(cam, [0, -0.16, 0]);
       const vp = m4.mul(proj, view);
