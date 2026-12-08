@@ -51,9 +51,11 @@
   ::selection { background: #12467F; color: var(--ink); }
 
   /* fons futurista fix, amb un vel fosc perquè el text es llegeixi */
-  .sv-bg { position: fixed; inset: 0; z-index: 0; background: url('assets/services-bg.webp') center / cover no-repeat; }
-  .sv-bg::after { content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 40%, rgba(3,6,12,.35) 0%, rgba(3,6,12,.72) 70%), linear-gradient(180deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,.2) 30%, rgba(10,10,10,.75) 100%); }
+  /* fons de pàgina: les bandes de llum de la portada, amb un moviment molt lent */
+  .sv-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #0B1A2A; }
+  .sv-bg::before { content: ''; position: absolute; inset: -6%; background: url('assets/servicios-bg.webp') center / cover no-repeat; animation: svDrift 40s ease-in-out infinite alternate; }
+  .sv-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,.45) 100%); }
+  @keyframes svDrift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-2%, 1.5%, 0); } }
   main, header, footer { position: relative; z-index: 1; }
 
   header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 40px;
@@ -102,7 +104,7 @@
   .sv-item { scroll-margin-top: 110px; display: grid; }
   .sv-item:nth-child(even) .sv-card { justify-self: end; }
   .sv-card { position: relative; width: min(760px, 100%); padding: 48px 52px 44px; border-radius: 18px; overflow: hidden;
-    background: linear-gradient(160deg, rgba(14,24,40,.86) 0%, rgba(6,10,18,.9) 100%);
+    background: linear-gradient(160deg, rgba(8,16,30,.6) 0%, rgba(4,8,16,.8) 100%), url('assets/services-bg.webp') center / cover no-repeat;
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border: 1px solid rgba(110,180,255,.55);
     box-shadow: 0 0 0 1px rgba(46,139,255,.15), 0 0 40px rgba(46,139,255,.28), 0 30px 80px rgba(0,0,0,.5), inset 0 0 40px rgba(46,139,255,.08); }
@@ -159,6 +161,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .sv-card { opacity: 1; transform: none; transition: none; }
+    .sv-bg::before { animation: none; }
     .cta, .cta::before, .field, .sv-jump a, header nav a { transition: none; }
     .cta:hover { transform: none; }
   }
