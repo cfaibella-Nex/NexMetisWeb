@@ -59,6 +59,16 @@
 <script src="./support.js"></script>
 <script src="./nx-gallery.js" defer></script>
 <script src="./nx-cases.js" defer></script>
+<script>
+/* llum dels CTA de vidre: segueix el cursor */
+document.addEventListener('pointermove', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('.nx-cta') : null;
+  if (!b) return;
+  var r = b.getBoundingClientRect();
+  b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  b.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
+</script>
 </head>
 <body>
 <x-dc>
@@ -125,7 +135,7 @@
   /* amb la turbina fent de serveis: ni pluja de ratlles (anava lligada a la torre)
      ni hèlix de targetes; el bloc queda només com la graella dels 5 serveis */
   html.nx-turb #nx-streaks { display: none !important; }
-  html.nx-turb #nx-scroll { height: 170vh !important; }
+  html.nx-turb #nx-scroll { display: none !important; }
   #nx2-turb-rail { display: none; position: absolute; z-index: 3; bottom: 48px; left: max(40px, calc((100vw - 1360px) / 2 + 40px));
     flex-wrap: wrap; gap: 4px; margin: 0 0 0 -12px; padding: 0; list-style: none; opacity: 0; pointer-events: none; }
   #nx-servicios.nxt-on #nx2-turb-rail { display: flex; }
@@ -158,6 +168,7 @@
   html.gal-on .nxp-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px;
     max-width: 1360px; margin: 0 auto; padding: 0 40px 40px; pointer-events: none; }
   html.gal-on .nxp-bar::before { content: ''; position: absolute; top: -80px; bottom: 0; left: -50vw; right: -50vw; z-index: -1; background: linear-gradient(180deg, rgba(3,6,12,0), rgba(3,6,12,.82) 70%); }
+  .nxp-tag, .nxt-n { display: none !important; }
   .nxp-tag { display: block; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 500; color: #7FC4FF; margin-bottom: 8px; }
   .nxp-title { margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.05; color: #FDFAF5; overflow-wrap: break-word; min-width: 0; }
   .nxp-desc { margin: 12px 0 0; max-width: 52ch; font-family: 'Archivo', sans-serif; font-size: 16px; line-height: 1.5; color: #BBD9FF; }
@@ -231,6 +242,25 @@
   .nx-neon:hover { color: #FFFFFF; background: rgba(46, 139, 255, 0.16); border-color: rgba(46, 139, 255, 1); transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(46, 139, 255, 0.6), 0 0 30px rgba(46, 139, 255, 0.7), inset 0 0 22px rgba(46, 139, 255, 0.25); animation: none; }
   @keyframes nxNeonPulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(46, 139, 255, 0.22), 0 0 12px rgba(46, 139, 255, 0.3), inset 0 0 12px rgba(46, 139, 255, 0.1); } 50% { box-shadow: 0 0 0 1px rgba(46, 139, 255, 0.55), 0 0 26px rgba(46, 139, 255, 0.6), inset 0 0 20px rgba(46, 139, 255, 0.2); } }
   @media (prefers-reduced-motion: reduce) { .nx-neon { animation: none; } }
+  /* CTA de vidre: translúcids, i s'il·luminen on passa el cursor */
+  .nx-cta { position: relative; isolation: isolate; overflow: hidden;
+    color: #F4F8FF !important; text-shadow: none !important; animation: none !important;
+    background: linear-gradient(165deg, rgba(190,225,255,.16) 0%, rgba(90,160,240,.07) 50%, rgba(20,60,120,.12) 100%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgba(190,228,255,.38) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(100,180,255,.18), 0 10px 30px rgba(3,8,20,.35) !important;
+    transition: border-color 280ms cubic-bezier(0.16,1,0.3,1), box-shadow 280ms cubic-bezier(0.16,1,0.3,1), transform 280ms cubic-bezier(0.16,1,0.3,1) !important; }
+  .nx-cta::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(150,210,255,.55), rgba(46,139,255,.18) 45%, rgba(46,139,255,0) 70%);
+    transition: opacity 280ms cubic-bezier(0.16,1,0.3,1); }
+  .nx-cta:hover { border-color: rgba(200,235,255,.9) !important; transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(46,139,255,.35), 0 0 26px rgba(46,139,255,.5), 0 0 70px rgba(46,139,255,.2) !important; }
+  .nx-cta:hover::before { opacity: 1; }
+  .nx-cta:active { transform: translateY(0); }
+  .nx-cta:active::before { opacity: 1; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(170,220,255,.7), rgba(46,139,255,.25) 50%, rgba(46,139,255,0) 75%); }
+  .nx-cta:focus-visible { outline: 2px solid #7FC4FF !important; outline-offset: 3px; transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { .nx-cta, .nx-cta::before { transition: none !important; } .nx-cta:hover { transform: none; } }
+
   .nx-neon-lg { padding: 16px 34px; font-size: 12px; }
   .nx-field { width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; color: #FDFAF5; font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; line-height: 1.5; outline: none; transition: border-color 200ms, box-shadow 200ms, background 200ms; resize: vertical; }
   .nx-field::placeholder { color: #8C847B; }
@@ -317,7 +347,7 @@
       <a href="#nx-torre" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Servicios</a>
       <a href="#nx-proyectos" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Proyectos</a>
       <a href="#nx-contacto" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Contacto</a>
-      <a href="#nx-contacto" class="nx-neon">Crear proyecto</a>
+      <a href="#nx-contacto" class="nx-neon nx-cta">Crear proyecto</a>
     </nav>
   </header>
 
@@ -386,8 +416,8 @@
         <div id="nx2-below" style="position: absolute; left: 50%; top: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 80px; width: 100%; max-width: 1100px;">
           <div id="nx2-chips" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px;"><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Estrategia</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Diseño</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Desarrollo web</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Automatización &amp; IA</span></div>
           <div id="nx2-cta" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; pointer-events: none;">
-          <a href="#nx-contacto" data-cursor="Analizar" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Analiza mi proyecto</a>
-          <a href="#nx-torre" data-cursor="Servicios" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Ver servicios</a>
+          <a href="#nx-contacto" class="nx-cta" data-cursor="Analizar" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Analiza mi proyecto</a>
+          <a href="#nx-torre" class="nx-cta" data-cursor="Servicios" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Ver servicios</a>
           </div>
         </div>
       </div>
@@ -421,11 +451,11 @@
         <div id="nx2-turb-veil" aria-hidden="true"></div>
         <svg id="nx2-turb-leader" aria-hidden="true"><path d=""/><circle r="2.5" cx="-10" cy="-10"/></svg>
         <ol id="nx2-turb-levels" aria-label="Niveles de servicio">
-          <li><span class="nxt-n">Nivel 1 / 5</span><span class="nxt-name">Estrategia digital</span><span class="nxt-desc">Analizamos procesos, definimos la arquitectura tecnológica y trazamos una hoja de ruta realista para crecer sin deuda técnica.</span><ul class="nxt-list"><li>Consultoría tecnológica</li><li>Análisis de procesos</li><li>Arquitectura de sistemas</li><li>Hoja de ruta por fases</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 2 / 5</span><span class="nxt-name">Desarrollo web</span><span class="nxt-desc">Construimos webs corporativas, plataformas y aplicaciones a medida con rendimiento, seguridad y mantenimiento previsible.</span><ul class="nxt-list"><li>Webs corporativas</li><li>Plataformas y apps</li><li>Comercio electrónico</li><li>Áreas privadas y portales</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 3 / 5</span><span class="nxt-name">Automatización</span><span class="nxt-desc">Eliminamos el trabajo repetitivo conectando flujos, datos y comunicaciones entre las herramientas que ya usáis.</span><ul class="nxt-list"><li>Flujos de trabajo</li><li>CRM y formularios</li><li>Comunicaciones automáticas</li><li>Gestión documental</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 4 / 5</span><span class="nxt-name">Inteligencia artificial</span><span class="nxt-desc">Aplicamos IA donde aporta margen real: asistentes, agentes operativos y procesamiento documental con control humano.</span><ul class="nxt-list"><li>Asistentes y agentes</li><li>Generación de contenido</li><li>Procesamiento documental</li><li>Análisis y clasificación</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
-          <li><span class="nxt-n">Nivel 5 / 5</span><span class="nxt-name">Evolución tecnológica</span><span class="nxt-desc">Auditamos, mantenemos y optimizamos lo construido para que el sistema siga siendo rápido, seguro y escalable.</span><ul class="nxt-list"><li>Auditoría técnica</li><li>Mantenimiento evolutivo</li><li>Optimización y rendimiento</li><li>Seguridad y escalabilidad</li></ul><a class="nxt-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 1 / 5</span><span class="nxt-name">Estrategia digital</span><span class="nxt-desc">Analizamos procesos, definimos la arquitectura tecnológica y trazamos una hoja de ruta realista para crecer sin deuda técnica.</span><ul class="nxt-list"><li>Consultoría tecnológica</li><li>Análisis de procesos</li><li>Arquitectura de sistemas</li><li>Hoja de ruta por fases</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 2 / 5</span><span class="nxt-name">Desarrollo web</span><span class="nxt-desc">Construimos webs corporativas, plataformas y aplicaciones a medida con rendimiento, seguridad y mantenimiento previsible.</span><ul class="nxt-list"><li>Webs corporativas</li><li>Plataformas y apps</li><li>Comercio electrónico</li><li>Áreas privadas y portales</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 3 / 5</span><span class="nxt-name">Automatización</span><span class="nxt-desc">Eliminamos el trabajo repetitivo conectando flujos, datos y comunicaciones entre las herramientas que ya usáis.</span><ul class="nxt-list"><li>Flujos de trabajo</li><li>CRM y formularios</li><li>Comunicaciones automáticas</li><li>Gestión documental</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 4 / 5</span><span class="nxt-name">Inteligencia artificial</span><span class="nxt-desc">Aplicamos IA donde aporta margen real: asistentes, agentes operativos y procesamiento documental con control humano.</span><ul class="nxt-list"><li>Asistentes y agentes</li><li>Generación de contenido</li><li>Procesamiento documental</li><li>Análisis y clasificación</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
+          <li><span class="nxt-n">Nivel 5 / 5</span><span class="nxt-name">Evolución tecnológica</span><span class="nxt-desc">Auditamos, mantenemos y optimizamos lo construido para que el sistema siga siendo rápido, seguro y escalable.</span><ul class="nxt-list"><li>Auditoría técnica</li><li>Mantenimiento evolutivo</li><li>Optimización y rendimiento</li><li>Seguridad y escalabilidad</li></ul><a class="nxt-cta nx-cta" href="#nx-contacto">Consultar este servicio</a></li>
         </ol>
         <nav aria-label="Ir a un nivel de servicio">
           <ol id="nx2-turb-rail">
@@ -620,7 +650,6 @@
     </div>
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1360px; margin: 0 auto 44px; padding: 0 40px;">
       <div>
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #9B9189;">Proyectos</span>
         <h2 data-reveal style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.06; margin: 18px 0 0; max-width: 26ch;">Los proyectos que ya hemos hecho para ti son parte de nuestro ADN</h2>
       </div>
       <a href="#nx-contacto" data-cursor="Ver" style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid var(--nx-accent, #2E8BFF); padding-bottom: 6px;">Ver todos los casos</a>
@@ -634,12 +663,12 @@
             <span class="nxp-tag" id="nxp-tag"></span>
             <h3 class="nxp-title" id="nxp-title"></h3>
             <p class="nxp-desc" id="nxp-desc"></p>
-            <button type="button" class="nxp-open" id="nxp-open">Ver el proyecto</button>
+            <button type="button" class="nxp-open nx-cta" id="nxp-open">Ver el proyecto</button>
           </div>
           <div class="nxp-nav">
-            <button type="button" class="nxp-btn" id="nxp-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="nxp-btn nx-cta" id="nxp-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <span class="nxp-count" id="nxp-count">01 / 09</span>
-            <button type="button" class="nxp-btn" id="nxp-next" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" class="nxp-btn nx-cta" id="nxp-next" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
       </div>
@@ -664,13 +693,13 @@
           <span class="nxp-tag" id="nxd-tag"></span>
           <h3 id="nxd-title"></h3>
           <p id="nxd-desc"></p>
-          <div class="nxd-actions"><a class="nxd-visit" id="nxd-visit" target="_blank" rel="noopener">Visitar la web</a></div>
+          <div class="nxd-actions"><a class="nxd-visit nx-cta" id="nxd-visit" target="_blank" rel="noopener">Visitar la web</a></div>
           <div class="nxd-steps">
-            <button type="button" class="nxp-btn" id="nxd-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="nxp-btn" id="nxd-next" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" class="nxp-btn nx-cta" id="nxd-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="nxp-btn nx-cta" id="nxd-next" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
-        <button type="button" class="nxp-btn nxd-close" id="nxd-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="nxp-btn nxd-close nx-cta" id="nxd-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
   </section>
@@ -694,7 +723,7 @@
         <span>Acepto que Nexmetis trate estos datos para responder a mi consulta.</span>
       </label>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 4px;">
-        <button type="submit" class="nx-neon nx-neon-lg" style="border-radius: 999px; cursor: pointer;">Enviar consulta</button>
+        <button type="submit" class="nx-neon nx-neon-lg nx-cta" style="border-radius: 999px; cursor: pointer;">Enviar consulta</button>
         <span id="nx-form-msg" style="font-size: 14px; color: #9B9189;"></span>
       </div>
     </form>
