@@ -339,6 +339,26 @@
     .dw-panel { padding: 30px 24px; }
   }
   @media (prefers-reduced-motion: reduce) { .dw-case { transition: none; } }
+
+  /* footer comú */
+  .nx-foot, .nx-foot * { box-sizing: border-box; }
+  .nx-foot { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,.08); background: rgba(8,9,12,.92); font-family: 'Archivo', sans-serif; }
+  .nx-foot-in { max-width: 1280px; margin: 0 auto; padding: 64px 40px 40px; display: grid; grid-template-columns: minmax(0,1.6fr) repeat(3, minmax(0,1fr)); gap: 40px; }
+  .nx-foot-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nx-foot-brand img { width: 46px; height: 46px; display: block; mix-blend-mode: screen; }
+  .nx-foot-brand span { font-weight: 500; font-size: 24px; color: #FDFAF5; line-height: 1; }
+  .nx-foot-brand b { font-weight: 700; color: #3D97FF; }
+  .nx-foot-brand small { display: block; margin-top: 5px; font-size: 9px; font-weight: 500; letter-spacing: 6px; color: #8A8279; }
+  .nx-foot p { margin: 16px 0 0; max-width: 34ch; font-size: 14px; line-height: 1.6; color: #9B9189; }
+  .nx-foot h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: #C4BDB4; }
+  .nx-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .nx-foot a { color: #9B9189; font-size: 14px; text-decoration: none; transition: color .2s ease; }
+  .nx-foot a:hover { color: #FDFAF5; }
+  .nx-foot a:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 3px; transition: none; }
+  .nx-foot-mail { display: inline-block; margin-top: 14px; color: #7FC4FF !important; }
+  .nx-foot-bot { border-top: 1px solid rgba(255,255,255,.07); }
+  .nx-foot-bot div { max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: #8A8279; }
+  @media (max-width: 900px) { .nx-foot-in { grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 48px 24px 32px; } .nx-foot-in > div:first-child { grid-column: 1 / -1; } .nx-foot-bot div { padding: 18px 24px; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -352,8 +372,7 @@
     <a href="diseno-web-badalona.html" aria-current="page">Diseño web</a>
     <a href="servicios.html">Servicios</a>
     <a href="proyectos.html">Proyectos</a>
-    <a href="index.html#nx-contacto">Contacto</a>
-    <a href="index.html#nx-contacto" class="cta">Crear proyecto</a>
+    <a href="index.html#nx-contacto" class="cta">Contacto</a>
   </nav>
   <button type="button" id="nx-mbtn" aria-expanded="false" aria-controls="nx-mmenu" aria-label="Abrir menú"><span></span></button>
 </header>
@@ -362,8 +381,7 @@
     <a href="diseno-web-badalona.html" aria-current="page">Diseño web</a>
     <a href="servicios.html">Servicios</a>
     <a href="proyectos.html">Proyectos</a>
-    <a href="index.html#nx-contacto">Contacto</a>
-    <a class="mm-cta" href="index.html#nx-contacto">Crear proyecto</a>
+    <a class="mm-cta" href="index.html#nx-contacto">Contacto</a>
   </nav>
 
 <main>
@@ -476,11 +494,27 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span>
-    <span><a href="index.html">Inicio</a> &nbsp; <a href="proyectos.html">Proyectos</a> &nbsp; <a href="mailto:nexmetis@nexsocial.org">nexmetis@nexsocial.org</a> &nbsp; <a href="https://nexsocial.org/index.es.html#aviso-legal" target="_blank" rel="noopener">Aviso legal</a> &nbsp; <a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener">Privacidad</a> &nbsp; <a href="https://nexsocial.org/index.es.html#cookies" target="_blank" rel="noopener">Cookies</a></span>
+<footer class="nx-foot">
+  <div class="nx-foot-in">
+    <div>
+      <a class="nx-foot-brand" href="index.html" aria-label="Nexmetis Tech, ir al inicio"><img src="media/logo-icon.webp" alt="" width="512" height="512"><span>Nex<b>metis</b><small>TECH</small></span></a>
+      <p>Diseño web y consultoría digital para negocios y entidades de Badalona.</p>
+      <a class="nx-foot-mail" href="mailto:nexmetis@nexsocial.org">nexmetis@nexsocial.org</a>
+    </div>
+    <div>
+      <h2>Servicios</h2>
+      <ul><li><a href="diseno-web-badalona.html">Diseño web</a></li><li><a href="servicios.html#consultoria">Consultoría digital</a></li><li><a href="servicios.html#automatizacion-ia">Automatización e IA</a></li><li><a href="servicios.html#mantenimiento">Mantenimiento y soporte</a></li></ul>
+    </div>
+    <div>
+      <h2>Nexmetis</h2>
+      <ul><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="index.html#nx-contacto">Contacto</a></li></ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul><li><a href="https://nexsocial.org/index.es.html#aviso-legal" target="_blank" rel="noopener">Aviso legal</a></li><li><a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener">Privacidad</a></li><li><a href="https://nexsocial.org/index.es.html#cookies" target="_blank" rel="noopener">Cookies</a></li></ul>
+    </div>
   </div>
+  <div class="nx-foot-bot"><div><span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span><span>08912 Badalona</span></div></div>
 </footer>
 
 <script src="nx-lines.js"></script>

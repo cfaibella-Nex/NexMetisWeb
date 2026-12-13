@@ -481,6 +481,26 @@ document.addEventListener('pointermove', function (e) {
   html.nx-mm-open header { z-index: 1000 !important; }
   @media (max-width: 1240px) { header a[href="#nx-top"] > span:last-child { display: none; } header nav { gap: 24px !important; } }
   @media (max-width: 520px) { header nav .cta, header nav .nx-neon { display: none !important; } }
+
+  /* footer comú */
+  .nx-foot, .nx-foot * { box-sizing: border-box; }
+  .nx-foot { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,.08); background: rgba(8,9,12,.92); font-family: 'Archivo', sans-serif; }
+  .nx-foot-in { max-width: 1280px; margin: 0 auto; padding: 64px 40px 40px; display: grid; grid-template-columns: minmax(0,1.6fr) repeat(3, minmax(0,1fr)); gap: 40px; }
+  .nx-foot-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nx-foot-brand img { width: 46px; height: 46px; display: block; mix-blend-mode: screen; }
+  .nx-foot-brand span { font-weight: 500; font-size: 24px; color: #FDFAF5; line-height: 1; }
+  .nx-foot-brand b { font-weight: 700; color: #3D97FF; }
+  .nx-foot-brand small { display: block; margin-top: 5px; font-size: 9px; font-weight: 500; letter-spacing: 6px; color: #8A8279; }
+  .nx-foot p { margin: 16px 0 0; max-width: 34ch; font-size: 14px; line-height: 1.6; color: #9B9189; }
+  .nx-foot h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: #C4BDB4; }
+  .nx-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .nx-foot a { color: #9B9189; font-size: 14px; text-decoration: none; transition: color .2s ease; }
+  .nx-foot a:hover { color: #FDFAF5; }
+  .nx-foot a:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 3px; transition: none; }
+  .nx-foot-mail { display: inline-block; margin-top: 14px; color: #7FC4FF !important; }
+  .nx-foot-bot { border-top: 1px solid rgba(255,255,255,.07); }
+  .nx-foot-bot div { max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: #8A8279; }
+  @media (max-width: 900px) { .nx-foot-in { grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 48px 24px 32px; } .nx-foot-in > div:first-child { grid-column: 1 / -1; } .nx-foot-bot div { padding: 18px 24px; } }
 </style>
 </helmet>
 
@@ -513,8 +533,7 @@ document.addEventListener('pointermove', function (e) {
       <a href="diseno-web-badalona.html" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Diseño web</a>
       <a href="servicios.html" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Servicios</a>
       <a href="proyectos.html" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Proyectos</a>
-      <a href="#nx-contacto" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Contacto</a>
-      <a href="#nx-contacto" class="nx-neon nx-cta">Crear proyecto</a>
+      <a href="#nx-contacto" class="nx-neon nx-cta">Contacto</a>
     </nav>
     <button type="button" id="nx-mbtn" aria-expanded="false" aria-controls="nx-mmenu" aria-label="Abrir menú"><span></span></button>
   </header>
@@ -523,8 +542,7 @@ document.addEventListener('pointermove', function (e) {
       <a href="diseno-web-badalona.html">Diseño web</a>
       <a href="servicios.html">Servicios</a>
       <a href="proyectos.html">Proyectos</a>
-      <a href="#nx-contacto">Contacto</a>
-      <a class="mm-cta" href="#nx-contacto">Crear proyecto</a>
+      <a class="mm-cta" href="#nx-contacto">Contacto</a>
     </nav>
 
   <canvas id="nx2-lines-all" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0.20; mix-blend-mode: screen; pointer-events: none;"></canvas>
@@ -607,7 +625,7 @@ document.addEventListener('pointermove', function (e) {
       <h2 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 46px); margin: 0 0 26px;">Áreas de trabajo</h2>
       <div id="nx2-vshell" style="position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.13); background: #04070F; aspect-ratio: 16/9;">
         <video id="nx2-video-el" poster="media/corp-poster.webp" muted="muted" playsinline="playsinline" loop="loop" preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <source src="media/corp-720.mp4?v=2" type="video/mp4">
+          <source src="media/corp-720.mp4?v=3" type="video/mp4">
         </video>
         <button id="nx2-full" type="button" data-cursor="Pantalla" style="position: absolute; right: 16px; top: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; cursor: pointer; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.6px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(4,12,30,0.4);">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px;"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></g></svg>
@@ -913,41 +931,28 @@ document.addEventListener('pointermove', function (e) {
     </form>
   </section>
 
-  <footer style="border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02);">
-    <div style="max-width: 1360px; margin: 0 auto; padding: 72px 40px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 48px;">
-      <div style="display: grid; gap: 16px; align-content: start;">
-        <span class="nx-mark" style="display:inline-flex;align-items:center;gap:13px;text-decoration:none;"><img class="nx-mark-i" src="media/logo-icon.webp" alt="" width="512" height="512" style="width:52px;height:52px;display:block;mix-blend-mode:screen;will-change:transform,filter;transition:filter .35s ease;"><span style="font-family:'Archivo',sans-serif;font-weight:500;font-size:27px;letter-spacing:.2px;color:#FDFAF5;line-height:1;white-space:nowrap;">Nex<b style="font-weight:700;color:#3D97FF;">metis</b><span style="display:block;margin-top:5px;font-size:10px;font-weight:500;letter-spacing:6px;color:#8A8279;">TECH</span></span></span>
-        <p style="font-size: 13px; line-height: 1.65; color: #9B9189; margin: 0; max-width: 34ch;">Ingeniería digital en Barcelona. Estrategia, desarrollo, automatización e inteligencia artificial para hacer crecer tu empresa.</p>
-      </div>
-      <div style="display: grid; gap: 12px; align-content: start;">
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #C4BDB4;">Servicios</span>
-        <a href="diseno-web-badalona.html" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Diseño web</a>        <a href="servicios.html#consultoria" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Consultoría digital</a>        <a href="servicios.html#automatizacion-ia" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Automatización e IA</a>        <a href="servicios.html#mantenimiento" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Mantenimiento y soporte</a>      </div>
-      <div style="display: grid; gap: 12px; align-content: start;">
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #C4BDB4;">Empresa</span>
-        <a href="proyectos.html" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Proyectos</a>
-        <a href="#nx-contacto" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Contacto</a>
-        <a href="https://nexsocial.org/index.es.html#aviso-legal" target="_blank" rel="noopener" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Aviso legal</a>
-        <a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Política de privacidad</a>
-        <a href="https://nexsocial.org/index.es.html#cookies" target="_blank" rel="noopener" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Cookies</a>
-      </div>
-      <div style="display: grid; gap: 12px; align-content: start;">
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #C4BDB4;">Contacto</span>
-        <a href="#nx-contacto" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Formulario de contacto</a>
-        <span style="font-size: 13px; color: #9B9189;">Barcelona, España</span>
-        <div style="display: flex; gap: 14px; margin-top: 4px;">
-          <a href="#" aria-label="LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, 0.18); color: #C4BDB4;" style-hover="border-color: #7FC4FF; color: #7FC4FF;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.06c.61-1.16 2.1-2.38 4.33-2.38 4.63 0 5.49 3.05 5.49 7.02v8.16h-4.6v-7.23c0-1.73-.03-3.95-2.41-3.95-2.41 0-2.78 1.88-2.78 3.82v7.36H7.8V8z"></path></svg></a>
-          <a href="#" aria-label="X" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, 0.18); color: #C4BDB4;" style-hover="border-color: #7FC4FF; color: #7FC4FF;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"></path></svg></a>
-          <a href="#" aria-label="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, 0.18); color: #C4BDB4;" style-hover="border-color: #7FC4FF; color: #7FC4FF;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
-        </div>
-      </div>
+<footer class="nx-foot">
+  <div class="nx-foot-in">
+    <div>
+      <a class="nx-foot-brand" href="#nx-top" aria-label="Nexmetis Tech, ir al inicio"><img src="media/logo-icon.webp" alt="" width="512" height="512"><span>Nex<b>metis</b><small>TECH</small></span></a>
+      <p>Diseño web y consultoría digital para negocios y entidades de Badalona.</p>
+      <a class="nx-foot-mail" href="mailto:nexmetis@nexsocial.org">nexmetis@nexsocial.org</a>
     </div>
-    <div style="border-top: 1px solid rgba(255, 255, 255, 0.07);">
-      <div style="max-width: 1360px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 12px; color: #9B9189;">
-        <span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica. Todos los derechos reservados.</span>
-        <span style="letter-spacing: 0.18em; text-transform: uppercase;">Diseño web y consultoría digital</span>
-      </div>
+    <div>
+      <h2>Servicios</h2>
+      <ul><li><a href="diseno-web-badalona.html">Diseño web</a></li><li><a href="servicios.html#consultoria">Consultoría digital</a></li><li><a href="servicios.html#automatizacion-ia">Automatización e IA</a></li><li><a href="servicios.html#mantenimiento">Mantenimiento y soporte</a></li></ul>
     </div>
-  </footer>
+    <div>
+      <h2>Nexmetis</h2>
+      <ul><li><a href="#nx-top">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="#nx-contacto">Contacto</a></li></ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul><li><a href="https://nexsocial.org/index.es.html#aviso-legal" target="_blank" rel="noopener">Aviso legal</a></li><li><a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener">Privacidad</a></li><li><a href="https://nexsocial.org/index.es.html#cookies" target="_blank" rel="noopener">Cookies</a></li></ul>
+    </div>
+  </div>
+  <div class="nx-foot-bot"><div><span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span><span>08912 Badalona</span></div></div>
+</footer>
 
 </div>
 </x-dc>
