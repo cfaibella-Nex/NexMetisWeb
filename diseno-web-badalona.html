@@ -327,6 +327,8 @@
   .dw-case:hover { border-color: rgba(200,235,255,.9); box-shadow: 0 0 0 1px rgba(46,139,255,.35), 0 0 40px rgba(46,139,255,.45), 0 30px 80px rgba(0,0,0,.45); }
   .dw-case:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; transition: none; }
   .dw-case .shot { aspect-ratio: 16 / 10; overflow: hidden; }
+  .dw-cases .dw-case:first-child { grid-column: 1 / -1; }
+  .dw-cases .dw-case:first-child .shot { aspect-ratio: 21 / 9; }
   .dw-case img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .dw-case .cap { padding: 18px 22px 20px; }
   .dw-case b { display: block; font-family: var(--serif); font-size: 26px; }
@@ -440,6 +442,18 @@
   <section class="dw-sec wrap" aria-labelledby="dw-hechas">
     <h2 id="dw-hechas">Webs hechas en Badalona</h2>
     <div class="dw-cases">
+      <a class="dw-case" href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/web-feb.webp" alt="Web de Flamenco &amp; Events Barcelona" loading="lazy"></div>
+        <div class="cap"><b>Flamenco &amp; Events Barcelona</b><span>Clases y espectáculos de flamenco, con clases en Badalona. Se abre en una pestaña nueva.</span></div>
+      </a>
+      <a class="dw-case" href="https://nexsocial.cat" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/web-nexsocial.webp" alt="Web de NexSocial" loading="lazy"></div>
+        <div class="cap"><b>NexSocial</b><span>Cooperativa de acompañamiento sociovital de Badalona. Se abre en una pestaña nueva.</span></div>
+      </a>
+      <a class="dw-case" href="https://abdnplanxaipintura.com" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/web-abdn.webp" alt="Web de A BDN Planxa i Pintura" loading="lazy"></div>
+        <div class="cap"><b>A BDN Planxa i Pintura</b><span>Taller de chapa y pintura en Badalona. Se abre en una pestaña nueva.</span></div>
+      </a>
       <a class="dw-case" href="https://avvcanyado.nexsocial.org" target="_blank" rel="noopener">
         <div class="shot"><img src="assets/web-canyado.webp" alt="Web de la AVV Canyadó" loading="lazy"></div>
         <div class="cap"><b>AVV Canyadó</b><span>Web de la asociación vecinal. Se abre en una pestaña nueva.</span></div>
