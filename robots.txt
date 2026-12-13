@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /_render/
+
+Sitemap: https://nexmetis.nexsocial.org/sitemap.xml

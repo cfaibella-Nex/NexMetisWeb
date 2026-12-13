@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proyectos — NexMetis | Webs, plataformas y herramientas a medida</title>
+<title>Proyectos | NexMetis: Webs, plataformas y herramientas a medida</title>
 <meta name="description" content="Proyectos de NexMetis: webs corporativas y asociativas, plataformas de reservas, CRM, intranets y herramientas automatizadas con IA.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nexmetis.nexsocial.org/proyectos.html">
@@ -79,6 +79,15 @@
   .cta:disabled { opacity: .6; cursor: progress; }
   .cta-sm { padding: 11px 20px; font-size: 14px; }
 
+  /* banner de contacte: porta al formulari de l'inici */
+  .cbanner { padding: 18vh 0 130px; }
+  .cbanner .box { width: min(900px, 100%); margin: 0 auto; padding: 56px 52px; border-radius: 18px; text-align: center;
+    background: linear-gradient(160deg, rgba(14,24,40,.82) 0%, rgba(4,8,16,.9) 100%); border: 1px solid rgba(110,180,255,.45);
+    box-shadow: 0 0 50px rgba(46,139,255,.25), 0 30px 80px rgba(0,0,0,.5); }
+  .cbanner h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4.4vw, 62px); line-height: 1.05; }
+  .cbanner p { margin: 16px auto 0; max-width: 46ch; font-size: 18px; line-height: 1.55; color: var(--soft); }
+  .cbanner .cta { margin-top: 30px; }
+  @media (max-width: 860px) { .cbanner .box { padding: 38px 24px; } }
   .wrap { width: min(1240px, 100% - 80px); margin: 0 auto; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cta svg { width: 16px; height: 16px; }
@@ -146,6 +155,32 @@
     .cta, .cta::before, .pj-filter button, header nav a { transition: none; }
     .cta:hover { transform: none; }
   }
+  /* menú del mòbil */
+  #nx-mbtn { display: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; place-items: center; cursor: pointer; color: #F4F8FF;
+    background: linear-gradient(165deg, rgba(190,225,255,.16), rgba(20,60,120,.12)); border: 1px solid rgba(190,228,255,.38);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  #nx-mbtn:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 3px; }
+  #nx-mbtn span { position: relative; display: block; width: 18px; height: 1.5px; background: currentColor; transition: background-color 200ms; }
+  #nx-mbtn span::before, #nx-mbtn span::after { content: ''; position: absolute; left: 0; width: 18px; height: 1.5px; background: currentColor; transition: transform 260ms cubic-bezier(0.16,1,0.3,1); }
+  #nx-mbtn span::before { transform: translateY(-6px); }
+  #nx-mbtn span::after { transform: translateY(6px); }
+  #nx-mbtn[aria-expanded="true"] span { background: transparent; }
+  #nx-mbtn[aria-expanded="true"] span::before { transform: rotate(45deg); }
+  #nx-mbtn[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+  #nx-mmenu { position: fixed; inset: 0; z-index: 950; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 90px 24px 40px;
+    background: rgba(5,10,20,.9); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; transition: opacity 300ms cubic-bezier(0.16,1,0.3,1); }
+  #nx-mmenu.on { opacity: 1; }
+  #nx-mmenu[hidden] { display: none; }
+  #nx-mmenu a { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: clamp(32px, 9vw, 48px); line-height: 1.25; color: #FDFAF5; text-decoration: none; padding: 4px 12px; border-radius: 10px; }
+  #nx-mmenu a[aria-current] { color: #7FC4FF; }
+  #nx-mmenu a:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 2px; }
+  #nx-mmenu a.mm-cta { margin-top: 22px; font-family: 'Archivo', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; padding: 15px 28px; border-radius: 999px;
+    background: linear-gradient(165deg, rgba(190,225,255,.16), rgba(20,60,120,.12)); border: 1px solid rgba(190,228,255,.45); }
+  html.nx-mm-open, html.nx-mm-open body { overflow: hidden; }
+  @media (max-width: 960px) { #nx-mbtn { display: grid; } }
+  @media (prefers-reduced-motion: reduce) { #nx-mmenu, #nx-mbtn span, #nx-mbtn span::before, #nx-mbtn span::after { transition: none; } }
+  html.nx-mm-open header { z-index: 1000 !important; }
+  @media (max-width: 520px) { header nav .cta, header nav .nx-neon { display: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -155,17 +190,26 @@
 <header>
   <a class="brand" href="index.html" aria-label="NexMetis Tech, ir al inicio"><span class="mk"><img src="media/logo-icon.webp" alt="" width="512" height="512"><span class="nm">Nex<b>metis</b><span class="tech">TECH</span></span></span><span class="city">Barcelona</span></a>
   <nav aria-label="Principal">
+    <a href="index.html">Inicio</a>
     <a href="servicios.html">Servicios</a>
     <a href="proyectos.html" aria-current="page">Proyectos</a>
-    <a href="servicios.html#presupuesto">Contacto</a>
-    <a href="servicios.html#presupuesto" class="cta">Crear proyecto</a>
+    <a href="index.html#nx-contacto">Contacto</a>
+    <a href="index.html#nx-contacto" class="cta">Crear proyecto</a>
   </nav>
+  <button type="button" id="nx-mbtn" aria-expanded="false" aria-controls="nx-mmenu" aria-label="Abrir menú"><span></span></button>
 </header>
+<nav id="nx-mmenu" aria-label="Menú" hidden="hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="proyectos.html" aria-current="page">Proyectos</a>
+    <a href="index.html#nx-contacto">Contacto</a>
+    <a class="mm-cta" href="index.html#nx-contacto">Crear proyecto</a>
+  </nav>
 
 <main>
   <section class="pj-hero wrap">
     <h1>Proyectos</h1>
-    <p>Webs, plataformas y herramientas a medida que ya están funcionando. Cada una forma parte de nuestro ADN.</p>
+    <p>Webs, plataformas y herramientas que hemos hecho y que ya están en marcha.</p>
     <div class="pj-filter" role="group" aria-label="Filtrar proyectos">
       <button type="button" data-f="all" aria-pressed="true">Todos</button>
       <button type="button" data-f="web" aria-pressed="false">Webs</button>
@@ -190,14 +234,14 @@
     <li class="pj" data-k="web">
       <div class="pj-screen is-full">
         <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">flamencoeventsbarcelona.com</span></div>
-        <div class="pj-view"><img src="assets/web-feb.webp" alt="Captura de Flamenco &amp; Events — Web" loading="lazy" decoding="async"></div>
+        <div class="pj-view"><img src="assets/web-feb.webp" alt="Captura de Flamenco &amp; Events Barcelona" loading="lazy" decoding="async"></div>
       </div>
       <div class="pj-txt">
         <span class="pj-n" aria-hidden="true">02</span>
         <p class="pj-cat">Web corporativa</p>
-        <h2>Flamenco &amp; Events — Web</h2>
+        <h2>Flamenco &amp; Events Barcelona</h2>
         <p class="pj-d">Web corporativa multiidioma con agenda de espectáculos, clases, talleres y reserva online.</p>
-        <a class="cta" href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener">Visitar la web<span class="sr"> Flamenco &amp; Events — Web (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="cta" href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener">Visitar la web<span class="sr"> Flamenco &amp; Events Barcelona (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </li>
     <li class="pj" data-k="web">
@@ -229,14 +273,14 @@
     <li class="pj" data-k="plat">
       <div class="pj-screen is-full">
         <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">booking.flamencoeventsbarcelona.com</span></div>
-        <div class="pj-view"><img src="assets/web-booking.webp" alt="Captura de Flamenco &amp; Events — Reservas" loading="lazy" decoding="async"></div>
+        <div class="pj-view"><img src="assets/web-booking.webp" alt="Captura de Reservas Flamenco &amp; Events" loading="lazy" decoding="async"></div>
       </div>
       <div class="pj-txt">
         <span class="pj-n" aria-hidden="true">05</span>
         <p class="pj-cat">Plataforma de eventos</p>
-        <h2>Flamenco &amp; Events — Reservas</h2>
+        <h2>Reservas Flamenco &amp; Events</h2>
         <p class="pj-d">Gestor de eventos y reservas con venta de entradas y agenda multiidioma.</p>
-        <a class="cta" href="https://booking.flamencoeventsbarcelona.com" target="_blank" rel="noopener">Visitar la web<span class="sr"> Flamenco &amp; Events — Reservas (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="cta" href="https://booking.flamencoeventsbarcelona.com" target="_blank" rel="noopener">Visitar la web<span class="sr"> Reservas Flamenco &amp; Events (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </li>
     <li class="pj" data-k="plat">
@@ -249,7 +293,7 @@
         <p class="pj-cat">Gestor automatizado de licitaciones</p>
         <h2>NexlicitIA</h2>
         <p class="pj-d">Detección, análisis y seguimiento automático de licitaciones públicas.</p>
-        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+        <a class="cta" href="index.html?servicio=demo#nx-contacto">Pedir una demo</a>
       </div>
     </li>
     <li class="pj" data-k="plat">
@@ -262,7 +306,7 @@
         <p class="pj-cat">Gestor de ayudas y subvenciones públicas</p>
         <h2>AppAjudes</h2>
         <p class="pj-d">Buscador y cribador de ayudas públicas con alertas de plazos y cobertura local.</p>
-        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+        <a class="cta" href="index.html?servicio=demo#nx-contacto">Pedir una demo</a>
       </div>
     </li>
     <li class="pj" data-k="plat">
@@ -275,7 +319,7 @@
         <p class="pj-cat">Intranet corporativa y CRM</p>
         <h2>Portal Corporativo</h2>
         <p class="pj-d">Portal de equipo con gestión de casos, documentos compartidos y accesos por rol.</p>
-        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+        <a class="cta" href="index.html?servicio=demo#nx-contacto">Pedir una demo</a>
       </div>
     </li>
     <li class="pj" data-k="plat">
@@ -288,26 +332,29 @@
         <p class="pj-cat">CRM a medida</p>
         <h2>TraçaNex</h2>
         <p class="pj-d">CRM a medida: casos, personas, facturación y cuadro de mando en tiempo real.</p>
-        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+        <a class="cta" href="index.html?servicio=demo#nx-contacto">Pedir una demo</a>
       </div>
     </li>
   </ol>
 
-  <section class="pj-end wrap">
-    <h2>¿El siguiente es el tuyo?</h2>
-    <p>Cuéntanos qué necesitas y te preparamos una propuesta con alcance, fases y precio.</p>
-    <a class="cta" href="servicios.html#presupuesto">Pedir presupuesto</a>
+  <section class="cbanner wrap" aria-labelledby="cb-h">
+    <div class="box">
+      <h2 id="cb-h">¿Hablamos de tu proyecto?</h2>
+      <p>Si tienes una idea o un proceso que quieres mejorar, cuéntanoslo y lo vemos juntos.</p>
+      <a class="cta" href="index.html#nx-contacto">Escríbenos</a>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>NexMetis Tech · NexSocial SCCL · Barcelona</span>
+    <span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span>
     <span><a href="index.html">Inicio</a> &nbsp; <a href="servicios.html">Servicios</a> &nbsp; <a href="mailto:nexmetis@nexsocial.org">nexmetis@nexsocial.org</a> &nbsp; <a href="https://nexsocial.org/index.es.html#aviso-legal" target="_blank" rel="noopener">Aviso legal</a> &nbsp; <a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener">Privacidad</a> &nbsp; <a href="https://nexsocial.org/index.es.html#cookies" target="_blank" rel="noopener">Cookies</a></span>
   </div>
 </footer>
 
 <script src="nx-lines.js"></script>
+<script src="nx-menu.js"></script>
 <script>
 (function () {
   /* llum dels botons de vidre */
