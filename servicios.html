@@ -92,7 +92,16 @@
 
   .wrap { width: min(1180px, 100% - 80px); margin: 0 auto; }
 
-  .sv-hero { min-height: 82vh; min-height: 82svh; display: grid; align-content: center; justify-items: center; text-align: center; padding: 140px 0 60px; }
+  /* hero de vídeo a pantalla completa */
+  .sv-vid { position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; background: #03060C; }
+  .sv-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sv-vid::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,0) 22%, rgba(10,10,10,0) 62%, rgba(11,26,42,.6) 86%, rgba(11,26,42,0) 100%); }
+  .sv-vid-ui { position: absolute; z-index: 2; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center; align-items: center; gap: 12px; }
+  .sv-down { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; }
+  .sv-down svg { width: 18px; height: 18px; }
+  @media (max-width: 860px) { .sv-vid-ui { bottom: 28px; } }
+  .sv-hero { min-height: 82vh; min-height: 82svh; display: grid; align-content: center; justify-items: center; text-align: center; padding: 110px 0 60px; scroll-margin-top: 0; }
   .sv-hero h1 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(44px, 7vw, 104px); line-height: 1; text-shadow: 0 10px 40px rgba(3,6,12,.9); overflow-wrap: break-word; min-width: 0; }
   .sv-hero p { margin: 22px 0 0; max-width: 46ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #E3F0FF; text-shadow: 0 2px 14px rgba(3,6,12,.95), 0 0 30px rgba(3,6,12,.8); }
   .sv-jump { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -184,7 +193,17 @@
 </header>
 
 <main>
-  <section class="sv-hero wrap">
+  <section class="sv-vid" aria-label="Vídeo de NexMetis">
+    <video id="sv-video" poster="media/corp-poster.webp" muted playsinline loop preload="metadata">
+      <source src="media/corp-720.mp4" type="video/mp4">
+    </video>
+    <div class="sv-vid-ui">
+      <button type="button" class="cta cta-sm" id="sv-sound" aria-pressed="false">Activar sonido</button>
+      <a class="cta sv-down" href="#servicios" aria-label="Ir a los servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sv-hero wrap" id="servicios">
     <h1>Nuestros servicios</h1>
     <p>Cinco formas de ayudarte a crecer con tecnología. Elige por dónde empezar y te preparamos un presupuesto.</p>
     <nav class="sv-jump" aria-label="Servicios">
@@ -377,6 +396,22 @@
     b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     b.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
+
+  /* vídeo del hero: sense so fins que el visitant ho demana; s'atura fora de pantalla */
+  var v = document.getElementById('sv-video'), snd = document.getElementById('sv-sound');
+  if (v) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var play = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (!still || !v.muted) play(); } else v.pause(); }, { threshold: 0.25 }).observe(v);
+    } else if (!still) play();
+    snd.addEventListener('click', function () {
+      v.muted = !v.muted;
+      snd.textContent = v.muted ? 'Activar sonido' : 'Silenciar';
+      snd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+      if (!v.muted) { v.currentTime = v.currentTime || 0; play(); }
+    });
+  }
 
   /* aparició de les targetes */
   var cards = document.querySelectorAll('.sv-card');
