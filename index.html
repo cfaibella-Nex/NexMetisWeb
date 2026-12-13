@@ -63,13 +63,15 @@
 /* vores fosses: quan una escena fixada entra o surt de la pantalla, l'escena sencera
    es difumina per la vora en lloc de tallar en sec */
 (function () {
-  var sel = ['#nx2-turb-gl', '#nx-cases-gl'], last = {};
+  var sel = ['#nx2-turb-gl', '#nx-cases-gl', '#nx2-stage'], last = {};
   function tick() {
     var H = window.innerHeight;
     sel.forEach(function (q) {
       var c = document.querySelector(q);
       if (!c || !c.parentElement) return;
-      var r = c.parentElement.getBoundingClientRect();
+      /* d'un canvas es difumina l'escena que el conté; d'una escena, ella mateixa */
+      var st = c.tagName === 'CANVAS' ? c.parentElement : c;
+      var r = st.getBoundingClientRect();
       if (r.bottom < 0 || r.top > H) return;
       var ft = Math.max(0, Math.min(1, r.top / (H * 0.6))) * 26;
       var fb = Math.max(0, Math.min(1, (H - r.bottom) / (H * 0.6))) * 26;
@@ -77,7 +79,7 @@
       if (last[q] === key) return;
       last[q] = key;
       var m = 'linear-gradient(to bottom, transparent 0, #000 ' + ft.toFixed(1) + 'vh, #000 calc(100% - ' + fb.toFixed(1) + 'vh), transparent 100%)';
-      var st = c.parentElement; st.style.webkitMaskImage = m; st.style.maskImage = m;
+      st.style.webkitMaskImage = m; st.style.maskImage = m;
     });
   }
   var queued = false;
@@ -197,6 +199,8 @@ document.addEventListener('pointermove', function (e) {
   html.gal-on #nxp-head h2 { margin: 0 auto !important; max-width: 34ch !important; font-size: clamp(26px, 2.7vw, 42px) !important; text-shadow: 0 8px 36px rgba(3,6,12,.85); }
   html.gal-on .nxp-sub { display: block; margin: 16px 0 0; font-family: 'Archivo', sans-serif; font-size: 15px; color: #93A9C4; }
   html.gal-on .nxp-hint { display: none !important; }
+  /* el vídeo corporatiu ara és el hero de servicios.html */
+  #nx2-video { display: none !important; }
   .nxp-all { display: inline-flex; align-items: center; margin: 18px 0 0 10px; padding: 12px 20px; border-radius: 999px; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; pointer-events: auto; }
   @media (max-width: 760px) { .nxp-all { margin: 12px 0 0; } }
   @media (max-width: 760px) { html.gal-on #nxp-head { padding: 76px 20px 0 !important; } }
@@ -386,7 +390,7 @@ document.addEventListener('pointermove', function (e) {
     </a>
     <nav style="display: flex; align-items: center; gap: 32px;">
       <a href="servicios.html" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Servicios</a>
-      <a href="#nx-proyectos" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Proyectos</a>
+      <a href="proyectos.html" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Proyectos</a>
       <a href="#nx-contacto" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Contacto</a>
       <a href="#nx-contacto" class="nx-neon nx-cta">Crear proyecto</a>
     </nav>
@@ -458,7 +462,7 @@ document.addEventListener('pointermove', function (e) {
           <div id="nx2-chips" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px;"><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Estrategia</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Diseño</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Desarrollo web</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Automatización &amp; IA</span></div>
           <div id="nx2-cta" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; pointer-events: none;">
           <a href="#nx-contacto" class="nx-cta" data-cursor="Analizar" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Analiza mi proyecto</a>
-          <a href="#nx-torre" class="nx-cta" data-cursor="Servicios" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Ver servicios</a>
+          <a href="servicios.html" class="nx-cta" data-cursor="Servicios" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Ver servicios</a>
           </div>
         </div>
       </div>
@@ -787,7 +791,7 @@ document.addEventListener('pointermove', function (e) {
       </div>
       <div style="display: grid; gap: 12px; align-content: start;">
         <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #C4BDB4;">Empresa</span>
-        <a href="#nx-proyectos" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Proyectos</a>
+        <a href="proyectos.html" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Proyectos</a>
         <a href="#nx-contacto" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Contacto</a>
         <a href="#" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Aviso legal</a>
         <a href="#" style="font-size: 13px; color: #9B9189;" style-hover="color: #FDFAF5;">Política de privacidad</a>
