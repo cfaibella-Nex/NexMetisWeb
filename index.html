@@ -197,6 +197,8 @@ document.addEventListener('pointermove', function (e) {
   html.gal-on #nxp-head h2 { margin: 0 auto !important; max-width: 34ch !important; font-size: clamp(26px, 2.7vw, 42px) !important; text-shadow: 0 8px 36px rgba(3,6,12,.85); }
   html.gal-on .nxp-sub { display: block; margin: 16px 0 0; font-family: 'Archivo', sans-serif; font-size: 15px; color: #93A9C4; }
   html.gal-on .nxp-hint { display: none !important; }
+  .nxp-all { display: inline-flex; align-items: center; margin: 18px 0 0 10px; padding: 12px 20px; border-radius: 999px; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; pointer-events: auto; }
+  @media (max-width: 760px) { .nxp-all { margin: 12px 0 0; } }
   @media (max-width: 760px) { html.gal-on #nxp-head { padding: 76px 20px 0 !important; } }
   /* Serveis: sense fons propi, perquè la vora del remolí es fongui amb la pàgina */
   #nxs-stage { background: transparent !important; }
@@ -703,6 +705,7 @@ document.addEventListener('pointermove', function (e) {
             <h3 class="nxp-title" id="nxp-title"></h3>
             <p class="nxp-desc" id="nxp-desc"></p>
             <button type="button" class="nxp-open nx-cta" id="nxp-open">Ver el proyecto</button>
+            <a class="nx-cta nxp-all" href="proyectos.html">Ver todos los proyectos</a>
           </div>
           <div class="nxp-nav">
             <button type="button" class="nxp-btn nx-cta" id="nxp-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>

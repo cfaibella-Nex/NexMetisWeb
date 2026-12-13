@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos — NexMetis | Webs, plataformas y herramientas a medida</title>
+<meta name="description" content="Proyectos de NexMetis: webs corporativas y asociativas, plataformas de reservas, CRM, intranets y herramientas automatizadas con IA.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nexmetis.nexsocial.org/proyectos.html">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NexMetis">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Proyectos — NexMetis">
+<meta property="og:description" content="Webs, plataformas y herramientas a medida que ya funcionan.">
+<meta property="og:url" content="https://nexmetis.nexsocial.org/proyectos.html">
+<meta property="og:image" content="https://nexmetis.nexsocial.org/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400..700&display=swap">
+<style>
+  :root {
+    --bg: #0A0A0A; --ink: #FDFAF5; --soft: #BBD9FF; --muted: #93A9C4; --blue: #2E8BFF; --sky: #7FC4FF; --line: rgba(127,196,255,.28);
+    --serif: 'Bodoni Moda', Georgia, serif; --sans: 'Archivo', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; }
+  ::selection { background: #12467F; color: var(--ink); }
+
+  /* fons futurista fix, amb un vel fosc perquè el text es llegeixi */
+  /* fons de pàgina: les bandes de llum de la portada, amb un moviment molt lent */
+  .sv-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #0B1A2A; }
+  .sv-bg::before { content: ''; position: absolute; inset: -6%; background: url('assets/servicios-bg.webp') center / cover no-repeat; animation: svDrift 40s ease-in-out infinite alternate; }
+  #sv-lines { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1200ms cubic-bezier(0.16,1,0.3,1); }
+  #sv-lines.on { opacity: 1; }
+  .sv-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,.45) 100%); }
+  @keyframes svDrift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-2%, 1.5%, 0); } }
+  main, header, footer { position: relative; z-index: 1; }
+
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 40px;
+    background: rgba(10,10,10,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; display: block; mix-blend-mode: screen; }
+  .brand span { font-weight: 500; font-size: 21px; line-height: 1; white-space: nowrap; }
+  .brand b { font-weight: 700; color: #3D97FF; }
+  header nav { display: flex; align-items: center; gap: 28px; }
+  header nav a { font-size: 14px; font-weight: 500; color: #C4BDB4; text-decoration: none; transition: color 200ms cubic-bezier(0.16,1,0.3,1); }
+  header nav a:hover, header nav a[aria-current] { color: var(--ink); }
+  header nav a:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; transition: none; }
+
+  /* CTA de vidre (igual que a la portada) */
+  .cta { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 26px; border-radius: 999px; font: 500 15px/1 var(--sans); color: #F4F8FF; text-decoration: none; cursor: pointer;
+    background: linear-gradient(165deg, rgba(190,225,255,.16) 0%, rgba(90,160,240,.07) 50%, rgba(20,60,120,.12) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgba(190,228,255,.38);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(100,180,255,.18), 0 10px 30px rgba(3,8,20,.35);
+    transition: border-color 280ms cubic-bezier(0.16,1,0.3,1), box-shadow 280ms cubic-bezier(0.16,1,0.3,1), transform 280ms cubic-bezier(0.16,1,0.3,1); }
+  .cta::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(150,210,255,.55), rgba(46,139,255,.18) 45%, rgba(46,139,255,0) 70%);
+    transition: opacity 280ms cubic-bezier(0.16,1,0.3,1); }
+  .cta:hover { border-color: rgba(200,235,255,.9); transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(46,139,255,.35), 0 0 26px rgba(46,139,255,.5), 0 0 70px rgba(46,139,255,.2); }
+  .cta:hover::before, .cta:active::before { opacity: 1; }
+  .cta:active { transform: translateY(0); }
+  .cta:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; transition: none; }
+  .cta:disabled { opacity: .6; cursor: progress; }
+  .cta-sm { padding: 11px 20px; font-size: 14px; }
+
+  .wrap { width: min(1240px, 100% - 80px); margin: 0 auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cta svg { width: 16px; height: 16px; }
+
+  .pj-hero { min-height: 78vh; min-height: 78svh; display: grid; align-content: center; justify-items: center; text-align: center; padding: 130px 0 50px; }
+  .pj-hero h1 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(46px, 7.5vw, 110px); line-height: 1; text-shadow: 0 10px 40px rgba(3,6,12,.9); overflow-wrap: break-word; min-width: 0; }
+  .pj-hero p { margin: 22px 0 0; max-width: 44ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #E3F0FF; text-shadow: 0 2px 14px rgba(3,6,12,.95), 0 0 30px rgba(3,6,12,.8); }
+  .pj-filter { margin-top: 34px; display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(3,8,20,.5); border: 1px solid rgba(127,196,255,.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .pj-filter button { all: unset; cursor: pointer; padding: 10px 18px; border-radius: 999px; font-size: 14px; color: var(--soft);
+    transition: background-color 220ms cubic-bezier(0.16,1,0.3,1), color 220ms cubic-bezier(0.16,1,0.3,1); }
+  .pj-filter button:hover { color: var(--ink); }
+  .pj-filter button[aria-pressed="true"] { background: rgba(46,139,255,.28); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(127,196,255,.5); }
+  .pj-filter button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; transition: none; }
+
+  /* cada projecte: una pantalla gran de vidre i el text al costat, alternant */
+  .pj-list { list-style: none; margin: 0 auto; padding: 0 0 40px; display: grid; gap: 16vh; }
+  .pj { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: 64px; }
+  .pj:nth-child(even) .pj-screen { order: 2; }
+  .pj[hidden] { display: none; }
+  .pj-screen { position: relative; border-radius: 16px; overflow: hidden; transform-origin: 50% 100%;
+    transform: perspective(1400px) rotateX(var(--rx, 0deg)) scale(var(--sc, 1));
+    background: #050A14; border: 1px solid rgba(150,205,255,.45);
+    box-shadow: 0 0 0 1px rgba(46,139,255,.15), 0 0 50px rgba(46,139,255,.3), 0 40px 90px rgba(0,0,0,.55); }
+  .pj-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(115deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(127,196,255,.10) 100%); }
+  .pj-bar { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; background: rgba(14,24,40,.92); border-bottom: 1px solid rgba(127,196,255,.18); }
+  .pj-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(127,196,255,.35); }
+  .pj-url { margin-left: 10px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #9DB3CC; padding: 5px 12px; border-radius: 999px; background: rgba(3,8,20,.6); }
+  .pj-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+  .pj-view img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; transform: translate3d(0, var(--sy, 0px), 0); }
+  .pj-screen:not(.is-full) .pj-view img { height: 100%; object-fit: cover; object-position: top; }
+
+  .pj-txt { position: relative; isolation: isolate; }
+  .pj-txt::before { content: ''; position: absolute; inset: -60px -70px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(3,6,12,.62), rgba(3,6,12,0)); }
+  .pj-n { position: absolute; top: -78px; left: -6px; font-weight: 700; font-size: 120px; line-height: 1; color: rgba(46,139,255,.16); pointer-events: none; user-select: none; }
+  .pj-cat { position: relative; margin: 0; font-size: 15px; color: var(--sky); }
+  .pj-txt h2 { position: relative; margin: 12px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.05; text-shadow: 0 6px 30px rgba(3,6,12,.9); overflow-wrap: break-word; min-width: 0; }
+  .pj-d { position: relative; margin: 16px 0 0; max-width: 42ch; font-size: 17px; line-height: 1.6; color: #E3F0FF; text-shadow: 0 2px 14px rgba(3,6,12,.95); }
+  .pj-txt .cta { margin-top: 28px; }
+
+  .js .pj-txt { opacity: 0; transform: translateY(30px); transition: opacity 900ms cubic-bezier(0.16,1,0.3,1), transform 900ms cubic-bezier(0.16,1,0.3,1); }
+  .js .pj.in .pj-txt { opacity: 1; transform: none; }
+
+  .pj-end { padding: 18vh 0 130px; text-align: center; }
+  .pj-end h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(36px, 5vw, 72px); line-height: 1.05; text-shadow: 0 10px 40px rgba(3,6,12,.9); }
+  .pj-end p { margin: 18px auto 0; max-width: 44ch; font-size: 18px; line-height: 1.55; color: #E3F0FF; text-shadow: 0 2px 14px rgba(3,6,12,.95); }
+  .pj-end .cta { margin-top: 32px; }
+
+  @media (max-width: 960px) {
+    header { padding: 12px 20px; }
+    header nav a:not(.cta) { display: none; }
+    .wrap { width: calc(100% - 40px); }
+    .pj { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .pj:nth-child(even) .pj-screen { order: 0; }
+    .pj-list { gap: 11vh; }
+    .pj-n { font-size: 90px; top: -60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .pj-txt { opacity: 1; transform: none; transition: none; }
+    .pj-screen { transform: none; }
+    .pj-view img { transform: none; }
+    .cta, .cta::before, .pj-filter button, header nav a { transition: none; }
+    .cta:hover { transform: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="sv-bg" aria-hidden="true"><canvas id="sv-lines"></canvas></div>
+
+<header>
+  <a class="brand" href="index.html" aria-label="NexMetis, ir al inicio"><img src="media/logo-icon.webp" alt="" width="512" height="512"><span>Nex<b>metis</b></span></a>
+  <nav aria-label="Principal">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="proyectos.html" aria-current="page">Proyectos</a>
+    <a href="servicios.html#presupuesto" class="cta cta-sm">Pedir presupuesto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="pj-hero wrap">
+    <h1>Proyectos</h1>
+    <p>Webs, plataformas y herramientas a medida que ya están funcionando. Cada una forma parte de nuestro ADN.</p>
+    <div class="pj-filter" role="group" aria-label="Filtrar proyectos">
+      <button type="button" data-f="all" aria-pressed="true">Todos</button>
+      <button type="button" data-f="web" aria-pressed="false">Webs</button>
+      <button type="button" data-f="plat" aria-pressed="false">Plataformas y herramientas</button>
+    </div>
+  </section>
+
+  <ol class="pj-list wrap">
+    <li class="pj" data-k="web">
+      <div class="pj-screen is-full">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">nexsocial.cat</span></div>
+        <div class="pj-view"><img src="assets/web-nexsocial.webp" alt="Captura de NexSocial" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">01</span>
+        <p class="pj-cat">Web corporativa</p>
+        <h2>NexSocial</h2>
+        <p class="pj-d">Web corporativa multiidioma para una cooperativa de acompañamiento sociovital.</p>
+        <a class="cta" href="https://nexsocial.cat" target="_blank" rel="noopener">Visitar la web<span class="sr"> NexSocial (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </li>
+    <li class="pj" data-k="web">
+      <div class="pj-screen is-full">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">flamencoeventsbarcelona.com</span></div>
+        <div class="pj-view"><img src="assets/web-feb.webp" alt="Captura de Flamenco &amp; Events — Web" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">02</span>
+        <p class="pj-cat">Web corporativa</p>
+        <h2>Flamenco &amp; Events — Web</h2>
+        <p class="pj-d">Web corporativa multiidioma con agenda de espectáculos, clases, talleres y reserva online.</p>
+        <a class="cta" href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener">Visitar la web<span class="sr"> Flamenco &amp; Events — Web (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </li>
+    <li class="pj" data-k="web">
+      <div class="pj-screen is-full">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">avvcanyado.nexsocial.org</span></div>
+        <div class="pj-view"><img src="assets/web-canyado.webp" alt="Captura de AVV Canyadó" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">03</span>
+        <p class="pj-cat">Web asociativa</p>
+        <h2>AVV Canyadó</h2>
+        <p class="pj-d">Web de la asociación vecinal de Canyadó (Badalona): agenda de actividades, espacios del barrio y alta de socios.</p>
+        <a class="cta" href="https://avvcanyado.nexsocial.org" target="_blank" rel="noopener">Visitar la web<span class="sr"> AVV Canyadó (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </li>
+    <li class="pj" data-k="web">
+      <div class="pj-screen is-full">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">lamoral.nexsocial.org</span></div>
+        <div class="pj-view"><img src="assets/web-lamoral.webp" alt="Captura de Cooperativa La Moral" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">04</span>
+        <p class="pj-cat">Web cultural</p>
+        <h2>Cooperativa La Moral</h2>
+        <p class="pj-d">Web del ateneo cooperativo de 1904 en Badalona: agenda, salas para entidades y alta de socios.</p>
+        <a class="cta" href="https://lamoral.nexsocial.org" target="_blank" rel="noopener">Visitar la web<span class="sr"> Cooperativa La Moral (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </li>
+    <li class="pj" data-k="plat">
+      <div class="pj-screen is-full">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">booking.flamencoeventsbarcelona.com</span></div>
+        <div class="pj-view"><img src="assets/web-booking.webp" alt="Captura de Flamenco &amp; Events — Reservas" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">05</span>
+        <p class="pj-cat">Plataforma de eventos</p>
+        <h2>Flamenco &amp; Events — Reservas</h2>
+        <p class="pj-d">Gestor de eventos y reservas con venta de entradas y agenda multiidioma.</p>
+        <a class="cta" href="https://booking.flamencoeventsbarcelona.com" target="_blank" rel="noopener">Visitar la web<span class="sr"> Flamenco &amp; Events — Reservas (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </li>
+    <li class="pj" data-k="plat">
+      <div class="pj-screen">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">Herramienta interna</span></div>
+        <div class="pj-view"><img src="assets/case-nexlicitia.webp" alt="Captura de NexlicitIA" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">06</span>
+        <p class="pj-cat">Gestor automatizado de licitaciones</p>
+        <h2>NexlicitIA</h2>
+        <p class="pj-d">Detección, análisis y seguimiento automático de licitaciones públicas.</p>
+        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+      </div>
+    </li>
+    <li class="pj" data-k="plat">
+      <div class="pj-screen">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">Herramienta interna</span></div>
+        <div class="pj-view"><img src="assets/case-appajudes.webp" alt="Captura de AppAjudes" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">07</span>
+        <p class="pj-cat">Gestor de ayudas y subvenciones públicas</p>
+        <h2>AppAjudes</h2>
+        <p class="pj-d">Buscador y cribador de ayudas públicas con alertas de plazos y cobertura local.</p>
+        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+      </div>
+    </li>
+    <li class="pj" data-k="plat">
+      <div class="pj-screen">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">Herramienta interna</span></div>
+        <div class="pj-view"><img src="assets/case-intranet.webp" alt="Captura de Portal Corporativo" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">08</span>
+        <p class="pj-cat">Intranet corporativa y CRM</p>
+        <h2>Portal Corporativo</h2>
+        <p class="pj-d">Portal de equipo con gestión de casos, documentos compartidos y accesos por rol.</p>
+        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+      </div>
+    </li>
+    <li class="pj" data-k="plat">
+      <div class="pj-screen">
+        <div class="pj-bar"><i></i><i></i><i></i><span class="pj-url">Herramienta interna</span></div>
+        <div class="pj-view"><img src="assets/case-crm.webp" alt="Captura de TraçaNex" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pj-txt">
+        <span class="pj-n" aria-hidden="true">09</span>
+        <p class="pj-cat">CRM a medida</p>
+        <h2>TraçaNex</h2>
+        <p class="pj-d">CRM a medida: casos, personas, facturación y cuadro de mando en tiempo real.</p>
+        <a class="cta" href="servicios.html#presupuesto">Pedir una demo</a>
+      </div>
+    </li>
+  </ol>
+
+  <section class="pj-end wrap">
+    <h2>¿El siguiente es el tuyo?</h2>
+    <p>Cuéntanos qué necesitas y te preparamos una propuesta con alcance, fases y precio.</p>
+    <a class="cta" href="servicios.html#presupuesto">Pedir presupuesto</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NexMetis Tech · Barcelona</span>
+    <span><a href="index.html">Inicio</a> &nbsp; <a href="servicios.html">Servicios</a> &nbsp; <a href="mailto:nexmetis@nexsocial.org">nexmetis@nexsocial.org</a></span>
+  </div>
+</footer>
+
+<script src="nx-lines.js"></script>
+<script>
+(function () {
+  /* llum dels botons de vidre */
+  document.addEventListener('pointermove', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.cta') : null;
+    if (!b) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    b.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  var items = [].slice.call(document.querySelectorAll('.pj'));
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* aparició del text */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.2 });
+    items.forEach(function (it) { io.observe(it); });
+  } else items.forEach(function (it) { it.classList.add('in'); });
+
+  /* filtre */
+  var btns = [].slice.call(document.querySelectorAll('.pj-filter button'));
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      items.forEach(function (it) { it.hidden = f !== 'all' && it.getAttribute('data-k') !== f; if (!it.hidden) it.classList.add('in'); });
+      tick();
+    });
+  });
+
+  /* en fer scroll: la pantalla s'aixeca (s'inclina i es redreça) i la web
+     de dins es recorre de dalt a baix mentre el projecte passa per la pantalla */
+  var queued = false;
+  function tick() {
+    queued = false;
+    if (still) return;
+    var H = window.innerHeight;
+    items.forEach(function (it) {
+      if (it.hidden) return;
+      var sc = it.querySelector('.pj-screen'), r = sc.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > H + 200) return;
+      var enter = Math.max(0, Math.min(1, (H - r.top) / (H * 0.55)));
+      var e = 1 - Math.pow(1 - enter, 3);
+      sc.style.setProperty('--rx', (14 * (1 - e)).toFixed(2) + 'deg');
+      sc.style.setProperty('--sc', (0.92 + 0.08 * e).toFixed(4));
+      if (sc.classList.contains('is-full')) {
+        var img = sc.querySelector('img'), view = sc.querySelector('.pj-view');
+        var shift = Math.max(0, img.offsetHeight - view.offsetHeight);
+        var p = Math.max(0, Math.min(1, (H * 0.85 - r.top) / (H * 0.85 + r.height * 0.2)));
+        img.style.setProperty('--sy', (-shift * p).toFixed(1) + 'px');
+      }
+    });
+  }
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', tick);
+  [].forEach.call(document.querySelectorAll('.pj-view img'), function (im) { im.addEventListener('load', onScroll); });
+  tick();
+})();
+</script>
+</body>
+</html>
