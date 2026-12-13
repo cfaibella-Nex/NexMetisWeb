@@ -607,7 +607,7 @@ document.addEventListener('pointermove', function (e) {
       <h2 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 46px); margin: 0 0 26px;">Áreas de trabajo</h2>
       <div id="nx2-vshell" style="position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.13); background: #04070F; aspect-ratio: 16/9;">
         <video id="nx2-video-el" poster="media/corp-poster.webp" muted="muted" playsinline="playsinline" loop="loop" preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <source src="media/corp-720.mp4" type="video/mp4">
+          <source src="media/corp-720.mp4?v=2" type="video/mp4">
         </video>
         <button id="nx2-full" type="button" data-cursor="Pantalla" style="position: absolute; right: 16px; top: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; cursor: pointer; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.6px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(4,12,30,0.4);">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px;"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></g></svg>
@@ -899,7 +899,6 @@ document.addEventListener('pointermove', function (e) {
         <option value="Consultoría digital">Consultoría digital</option>
         <option value="Automatización e IA">Automatización e IA</option>
         <option value="Mantenimiento y soporte">Mantenimiento y soporte</option>
-        <option value="Demo de una herramienta">Demo de una herramienta</option>
         <option value="Varios o aún no lo sé">Varios o aún no lo sé</option>
       </select>
       <textarea class="nx-field" name="mensaje" required="required" rows="4" placeholder="¿Qué queréis construir o automatizar?"></textarea>
@@ -1015,7 +1014,7 @@ class Component extends DCLogic {
     const msg = document.getElementById('nx-form-msg');
     if (!form) return;
     const q = new URLSearchParams(location.search);
-    const names = { 'diseno-web': 'Diseño web', 'consultoria': 'Consultoría digital', 'automatizacion-ia': 'Automatización e IA', 'mantenimiento': 'Mantenimiento y soporte', 'demo': 'Demo de una herramienta' };
+    const names = { 'diseno-web': 'Diseño web', 'consultoria': 'Consultoría digital', 'automatizacion-ia': 'Automatización e IA', 'mantenimiento': 'Mantenimiento y soporte' };
     const sel = document.getElementById('nx-servicio');
     if (sel && names[q.get('servicio')]) sel.value = names[q.get('servicio')];
     const next = document.getElementById('nx-next');
