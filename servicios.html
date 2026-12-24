@@ -7,7 +7,7 @@
 <meta name="description" content="Diseño web, consultoría digital, automatización sencilla y mantenimiento para negocios y entidades de Badalona.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nexmetis.nexsocial.org/servicios.html">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#071423">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -91,46 +91,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400..700&display=swap">
 <link rel="stylesheet" href="nx-base.css">
+<link rel="stylesheet" href="nx-llum.css">
 <style>
-  /* ===== Servicios · ambient «taller»: blau gel, clar, tot es pot tocar ===== */
-  :root { --ice: #E3EEFB; --navy: #0B1B33; --act: #1450B8; --mid: #3C5474; --rule: #A9C3E3; --btn-bg: #1450B8; --btn-ink: #FFFFFF; --btn-hover: #0B1B33; --focus: #1450B8; }
+  /* ===== Serveis · la llum arriba embolicada i es va ordenant servei a servei ===== */
   html { background: #03060C; }
-  body { background: var(--ice); color: var(--navy); }
-  ::selection { background: #1450B8; color: #fff; }
-  main h1, main h2, main h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
-  main p { text-wrap: pretty; }
-
-  header { background: rgba(6,12,24,.95); }
   .sv-vid { position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; background: #03060C; }
   .sv-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sv-vid-ui .cta { min-height: 44px; }
-  .sv-vid-ui { position: absolute; z-index: 2; right: 40px; bottom: 34px; }
-  .intro { padding: clamp(80px, 13vh, 140px) 0 clamp(50px, 8vh, 90px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 30px 60px; align-items: end; }
-  .intro h1 { font-size: clamp(50px, 8.4vw, 132px); line-height: .92; letter-spacing: -.03em; }
-  .intro p { margin: 0 0 12px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5; color: var(--mid); max-width: 44ch; }
+  .sv-vid-ui { position: absolute; z-index: 2; right: 40px; bottom: 34px; } .sv-vid-ui .cta { min-height: 44px; background: rgba(5,13,24,.78); }
+  .intro { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 9fr); gap: 30px 60px; align-items: end; align-content: end; padding: 0 0 clamp(60px, 10vh, 110px); }
+  .intro h1 { font-size: clamp(56px, 11vw, 178px); line-height: .84; letter-spacing: -.05em; }
+  .intro p { margin: 0 0 14px; max-width: 34ch; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.48; color: var(--text); }
+  .wide { width: min(1680px, 100% - 80px); margin-inline: auto; }
 
-  .svc { padding: clamp(70px, 11vh, 120px) 0; border-top: 1px solid var(--rule); scroll-margin-top: 60px; }
-  .svc h2 { font-size: clamp(38px, 5vw, 76px); line-height: .98; letter-spacing: -.02em; }
-  .svc .lead { margin: 18px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.55; color: var(--mid); }
-  .svc ul.has { list-style: none; margin: 24px 0 0; padding: 0; font-size: 16px; line-height: 1.4; }
-  .svc ul.has li { padding: 10px 0; border-top: 1px solid var(--rule); }
-  .svc ul.has li:last-child { border-bottom: 1px solid var(--rule); }
-  .acts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
-  .txt { font-size: 16px; font-weight: 600; color: var(--act); text-underline-offset: 5px; min-height: 44px; display: inline-flex; align-items: center; }
-  .txt:hover { color: var(--navy); } .txt:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .try { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: var(--act); }
+  .svc { padding: clamp(120px, 19vh, 210px) 0 clamp(70px, 10vh, 110px); scroll-margin-top: 0; }
+  .cap2 { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 10fr); gap: 24px 60px; align-items: end; } .cap2 .lead { margin: 0 0 8px; }
+  ul.has { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 34px; font-size: 17px; line-height: 1.5; color: var(--text); }
+  .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+  .try { margin: 0 0 18px; font-size: 18px; font-weight: 500; color: #fff; }
 
-  /* 1 · Diseño web: una web que es recol·loca mentre l'estires */
-  .web-h { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 30px 60px; align-items: end; margin-bottom: 46px; }
-  .web-h ul.has { margin: 0; }
-  .rz { position: relative; background: #C9DCF3; overflow: hidden; touch-action: pan-y; }
-  .rz-in { position: relative; width: var(--w, 100%); height: 560px; container: mini / inline-size; background: #FFFDF7; }
-  .rz-h { position: absolute; z-index: 5; top: 0; bottom: 0; left: var(--w, 100%); width: 46px; margin-left: -46px; border: 0; padding: 0; cursor: ew-resize; background: var(--act); touch-action: none; display: grid; place-items: center; }
-  .rz-h::before { content: ''; width: 14px; height: 40px; background: linear-gradient(90deg, #fff 0 2px, transparent 2px 6px, #fff 6px 8px, transparent 8px 12px, #fff 12px 14px); }
-  .rz-h:focus-visible { outline: 3px solid var(--navy); outline-offset: -6px; }
-  .rz-l { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 12px 0 0; font-size: 16px; color: var(--mid); }
-  .rz-l b { color: var(--navy); font-variant-numeric: tabular-nums; }
-  .mini { position: absolute; inset: 0 46px 0 0; overflow: hidden; color: #2B1430; font-family: var(--sans); }
+  /* 1 · una web que es recol·loca mentre l'estires amb un raig de llum */
+  .web-h { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 10fr); gap: 30px 60px; align-items: end; margin-bottom: 70px; }
+  .web-h h2 { font-size: clamp(52px, 8vw, 128px); }
+  .web-h ul.has { display: grid; gap: 8px; }
+  .rz { position: relative; overflow: visible; touch-action: pan-y; }
+  .rz::before { content: ''; position: absolute; inset: 0; border-radius: 14px; border: 1px dashed rgba(140,205,255,.45); }
+  .rz-in { position: relative; width: var(--w, 100%); height: 600px; container: mini / inline-size; }
+  .rz-h { position: absolute; z-index: 5; top: -26px; bottom: -26px; left: var(--w, 100%); width: 56px; margin-left: -56px; border: 0; padding: 0; cursor: ew-resize; background: none; touch-action: none; }
+  .rz-h::before { content: ''; position: absolute; left: 26px; top: 0; bottom: 0; width: 4px; border-radius: 4px; background: #F2FBFF; box-shadow: 0 0 14px 3px #7FD4FF, 0 0 70px 14px rgba(60,160,255,.8); }
+  .rz-h::after { content: ''; position: absolute; left: 0; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: linear-gradient(#071423,#071423) 21px 50% / 2px 18px no-repeat, linear-gradient(#071423,#071423) 27px 50% / 2px 18px no-repeat, linear-gradient(#071423,#071423) 33px 50% / 2px 18px no-repeat, #F2FBFF; box-shadow: 0 0 30px rgba(90,190,255,.9); transition: transform 200ms var(--ease); }
+  .rz-h:hover::after { transform: scale(1.08); }
+  .rz-h:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+  .rz-l { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 40px 0 0; font-size: 17px; color: var(--text); } .rz-l b { color: #fff; }
+  .mini { position: absolute; inset: 0 28px 0 0; overflow: hidden; border-radius: 14px; background: #FFFDF7; color: #2B1430; font-family: var(--sans); }
   .mini .mn { display: flex; justify-content: space-between; align-items: center; padding: 20px 34px; font-size: 15px; }
   .mini .mn b { font-family: var(--serif); font-size: 24px; } .mini .mn span { display: flex; gap: 26px; } .mini .mn i { display: none; width: 22px; height: 9px; border-block: 2px solid #2B1430; }
   .mini .mh { position: absolute; left: 34px; top: 104px; width: 47%; }
@@ -154,71 +146,86 @@
 
   .rz-b, .t-m { display: none; }
 
-  /* 2 · Consultoría: marques què et passa i es dibuixa un pla */
-  .con { background: var(--navy); color: #EAF3FF; --rule: #35507A; --mid: #BFD3EE; --act: #9CC8FF; --btn-bg: #FFFFFF; --btn-ink: #0B1B33; --btn-hover: #BBD9FF; --focus: #9CC8FF; border: 0; }
-  .con-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 60px; align-items: start; margin-top: 54px; }
+  /* 2 · notes escampades: les que marques es posen rectes i passen al pla */
+  .con-g { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 10fr); gap: 70px; align-items: start; margin-top: 74px; }
   .con fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .con legend { padding: 0; margin-bottom: 12px; font-size: 20px; font-weight: 600; }
-  .ck { display: flex; gap: 14px; align-items: center; min-height: 56px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.35; cursor: pointer; }
-  .ck:last-child { border-bottom: 1px solid var(--rule); }
-  .ck input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #7FC4FF; cursor: pointer; }
-  .ck input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .has4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 30px; } .svc ul.has4 li, .svc ul.has4 li:last-child { border-bottom: 0; }
-  .plan { background: #EAF3FF; color: var(--navy); padding: clamp(24px, 3vw, 40px); }
-  .plan h3 { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05; }
-  .ph { position: relative; display: grid; grid-template-columns: 8.4em minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid #A9C3E3; margin-top: 0; }
-  .plan .ph:first-of-type { margin-top: 22px; }
-  .ph h4 { margin: 0; font: 600 17px/1.4 var(--sans); }
-  .ph ul { list-style: none; margin: 0; padding: 0; min-height: 26px; }
-  .ph li { display: grid; grid-template-rows: 0fr; opacity: 0; font-size: 17px; line-height: 1.45; transition: grid-template-rows 420ms var(--ease), opacity 300ms var(--ease); }
+  .con legend, .plan h3 { padding: 0; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.05; }
+  .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; padding-top: 34px; }
+  .nt { position: relative; display: block; cursor: pointer; transform: rotate(var(--g, 0deg)) translate(var(--dx, 0), var(--dy, 0)); transition: transform 520ms var(--ease); }
+  .nt:nth-child(1) { --g: -5deg; --dx: 6px; } .nt:nth-child(2) { --g: 4deg; --dy: 12px; } .nt:nth-child(3) { --g: 3deg; --dy: 6px; } .nt:nth-child(4) { --g: -4deg; --dx: -10px; --dy: 20px; } .nt:nth-child(5) { --g: -3deg; --dy: 6px; } .nt:nth-child(6) { --g: 6deg; --dx: -6px; --dy: 22px; }
+  .nt:hover { transform: rotate(calc(var(--g) * .4)) translate(var(--dx, 0), var(--dy, 0)); }
+  .nt:has(input:checked) { transform: none; }
+  .nt input { position: absolute; z-index: 2; right: 16px; bottom: 16px; width: 32px; height: 32px; margin: 0; appearance: none; border: 2px solid #12202F; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; }
+  .nt input:checked { background: #1050C4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 24px no-repeat; border-color: #1050C4; }
+  .nt input:focus-visible { outline: 3px solid #1050C4; outline-offset: 3px; }
+  .nt .in { display: flex; flex-direction: column; min-height: 172px; padding: 22px 24px 58px; color: #12202F; background: #fff; border-radius: 6px; font-size: 21px; line-height: 1.24; font-weight: 500; box-shadow: 0 22px 50px rgba(1,6,14,.45); transition: box-shadow 400ms var(--ease); }
+  .nt { color: #12202F; } .nt:has(input:checked) .in { box-shadow: 0 0 0 3px #7FD4FF, 0 0 50px rgba(80,180,255,.75); }
+  .nt small { display: block; margin: -22px -24px 16px; padding: 9px 24px; font-size: 15px; font-weight: 500; }
+  .nt.pap .in { background: repeating-linear-gradient(#FFFDF2 0 35px, #BFD3E6 35px 36px); font-family: var(--serif); font-size: 27px; line-height: 36px; font-optical-sizing: none; font-variation-settings: 'opsz' 14; padding-top: 0; } .nt.pap .tx { margin-top: 36px; }
+  .nt.xl .in { background: linear-gradient(#D5DEE8,#D5DEE8) 0 88px / 100% 1px no-repeat, linear-gradient(#D5DEE8,#D5DEE8) 0 130px / 100% 1px no-repeat, #fff; } .nt.xl small { background: #1E7145; color: #fff; border-radius: 6px 6px 0 0; }
+  .nt.chat .in { background: #CDF3D3; border-radius: 26px 26px 26px 4px; }
+  .nt.web .in { background: #DFE7F0; } .nt.web small { background: #C2CEDC; color: #24364A; border-radius: 6px 6px 0 0; }
+  .nt.inf .in { background: #FFF; } .nt.inf small { color: #4A5B6E; padding-bottom: 0; margin-bottom: 8px; }
+  .nt.post .in { background: #FFDB57; border-radius: 2px 2px 26px 2px; }
+
+  .plan { position: sticky; top: 110px; }
+  .plan h3 { margin-bottom: 10px; }
+  .ph { padding: 22px 0 0; }
+  .ph h4 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; font-weight: 500; color: #9BE2FF; letter-spacing: -.01em; }
+  .ph ul { list-style: none; margin: 0; padding: 0; }
+  .ph li { display: grid; grid-template-rows: 0fr; opacity: 0; font-size: 20px; font-weight: 500; line-height: 1.38; color: #fff; transition: grid-template-rows 460ms var(--ease), opacity 320ms var(--ease); }
   .ph li > span { overflow: hidden; min-height: 0; } .ph li > span > i { display: block; font-style: normal; padding-bottom: 8px; }
   .ph li.on { grid-template-rows: 1fr; opacity: 1; }
-  .ph .no { display: none; color: #3C5474; font-size: 16px; line-height: 1.6; margin: 0; } .ph.empty .no { display: block; } .ph.empty ul { display: none; }
-  .plan .acts { margin-top: 20px; --btn-bg: #1450B8; --btn-ink: #fff; --btn-hover: #0B1B33; --focus: #1450B8; }
-  .plan small { display: block; font-size: 15px; line-height: 1.5; color: #3C5474; margin-top: 16px; }
+  .ph .no { display: none; margin: 0; font-size: 18px; line-height: 1.5; color: var(--text); } .ph.empty .no { display: block; } .ph.empty ul { display: none; }
+  .plan small { display: block; margin-top: 18px; max-width: 44ch; font-size: 16px; line-height: 1.5; color: var(--text); }
 
-  /* 3 i 4 · dues demos més petites, de costat */
-  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--rule); }
-  .duo > section { padding: clamp(60px, 9vh, 100px) max(40px, calc(50vw - 620px)) clamp(60px, 9vh, 100px) 56px; scroll-margin-top: 60px; display: flex; flex-direction: column; }
-  .duo > section:first-child { padding: clamp(60px, 9vh, 100px) 56px clamp(60px, 9vh, 100px) max(40px, calc(50vw - 620px)); border-right: 1px solid var(--rule); }
-  .duo h2 { font-size: clamp(32px, 3.3vw, 50px); line-height: 1; letter-spacing: -.015em; min-height: 1em; }
-  .duo .lead { margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: var(--mid); }
-  .duo ul.has { list-style: none; margin: 24px 0 0; padding: 0; font-size: 16px; } .duo ul.has li { padding: 9px 0; border-top: 1px solid var(--rule); }
-  .box { margin-top: 26px; background: #fff; padding: 24px; min-height: 418px; display: flex; flex-direction: column; }
-  .box .row { display: flex; gap: 10px; align-items: end; }
-  .box label { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; display: grid; gap: 6px; }
-  .box input[type=text] { width: 100%; height: 48px; padding: 0 12px; border: 1px solid #6E8BB0; border-radius: 0; background: #fff; color: var(--navy); font: 16px var(--sans); }
-  .box input[type=text]:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
-  .box button.b { all: unset; box-sizing: border-box; cursor: pointer; min-height: 48px; padding: 0 18px; background: var(--act); color: #fff; font: 600 15px/1.2 var(--sans); display: inline-flex; align-items: center; justify-content: center; text-align: center; transition: background-color 180ms var(--ease); }
-  .box button.b:hover { background: var(--navy); } .box button.b:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-  .box button.b[disabled] { background: #C9DCF3; color: #3C5474; cursor: default; }
-  .flow { list-style: none; margin: 20px 0 0; padding: 0; flex: 1; }
-  .flow li { position: relative; padding: 0 0 14px 34px; font-size: 16px; line-height: 1.4; color: #3C5474; }
-  .flow li::before { content: ''; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border: 2px solid #A9C3E3; border-radius: 50%; background: #fff; z-index: 1; transition: background-color 250ms, border-color 250ms; }
-  .flow li:not(:last-child)::after { content: ''; position: absolute; left: 10px; top: 20px; bottom: -4px; width: 2px; background: linear-gradient(var(--act), var(--act)) top/100% 0 no-repeat, #D5E3F5; transition: background-size 480ms var(--ease); }
-  .flow li.on { color: var(--navy); } .flow li.on::before { background: var(--act); border-color: var(--act); } .flow li.on:not(:last-child)::after { background-size: 100% 100%, auto; }
-  .flow b { display: block; } .flow q { quotes: none; display: block; margin-top: 4px; padding: 10px 12px; background: var(--ice); }
-  .flow .det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ease); } .flow .det > span { overflow: hidden; min-height: 0; } .flow li.on .det { grid-template-rows: 1fr; }
-  .shop { border: 1px solid #A9C3E3; padding: 16px 18px; } .shop strong { font-family: var(--serif); font-size: 23px; display: block; }
-  .shop dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; font-size: 16px; } .shop dt { color: #3C5474; } .shop dd { margin: 0; font-weight: 600; transition: background-color 900ms; } .shop dd.new { background: #BFE0FF; transition: none; }
-  .ask { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .log { list-style: none; margin: 16px 0 0; padding: 0; font-size: 15px; line-height: 1.4; color: #3C5474; } .log li { padding: 7px 0; border-top: 1px solid #D5E3F5; } .log li:first-child { color: var(--navy); font-weight: 600; }
+  /* 3 · la llum, ja ordenada, porta la sol·licitud d'un pas al següent */
+  .row { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: baseline; margin: 80px 0 0; font-size: clamp(30px, 3.3vw, 52px); line-height: 1.15; }
+  .row input { width: 5.4em; padding: 0; border: 0; border-bottom: 3px solid var(--llum); border-radius: 0; background: transparent; color: #fff; font: inherit; letter-spacing: inherit; font-optical-sizing: none; font-variation-settings: 'opsz' 18; }
+  .row input:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+  .row .btn { align-self: center; margin-left: 10px; letter-spacing: 0; } .row .btn[disabled] { opacity: .75; cursor: progress; }
+  .flow { list-style: none; margin: 130px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .flow li { position: relative; padding-top: 58px; min-height: 260px; }
+  .flow li::before { content: ''; position: absolute; left: 0; top: -9px; width: 30px; height: 30px; border-radius: 50%; background: #0B2440; border: 3px solid #9BE2FF; transition: background-color 300ms, box-shadow 400ms; }
+  .flow li.on::before { background: #F2FBFF; box-shadow: 0 0 0 7px rgba(127,212,255,.28), 0 0 46px 10px rgba(80,180,255,.9); }
+  .flow b { display: block; font-size: clamp(24px, 2vw, 31px); line-height: 1.08; letter-spacing: -.025em; color: var(--text); transition: color 300ms; } .flow li.on b { color: #fff; }
+  .flow .det { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--text); clip-path: inset(0 0 100% 0); opacity: 0; transition: clip-path 520ms var(--ease), opacity 300ms; } .flow li.on .det { clip-path: inset(0); opacity: 1; }
+  .peu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: 30px; }
 
-  .end { background: var(--act); color: #fff; --btn-bg: #fff; --btn-ink: #0B1B33; --btn-hover: #BBD9FF; --focus: #fff; }
-  .end .wrap { padding: clamp(80px, 13vh, 140px) 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 34px; }
-  .end h2 { font-size: clamp(42px, 7vw, 108px); max-width: 9ch; line-height: .95; letter-spacing: -.025em; }
-  .end p { margin: 0 0 22px; max-width: 34ch; font-size: 19px; line-height: 1.5; }
+  /* 4 · cada canvi deixa la versió d'abans guardada al darrere */
+  .man-g { display: grid; grid-template-columns: minmax(0, 12fr) minmax(0, 11fr); gap: 90px; align-items: center; }
+  .man h2 { font-size: clamp(40px, 5.2vw, 82px); }
+  .sub { margin: 44px 0 0; font-size: 27px; line-height: 1.1; }
+  .ask { display: grid; justify-items: start; gap: 10px; margin: 18px 0 44px; }
+  .ask button { min-height: 52px; padding: 10px 22px; border: 0; border-radius: 22px 22px 22px 4px; background: #CDF3D3; color: #0B2418; font: 500 18px/1.3 var(--sans); text-align: left; cursor: pointer; transition: transform 200ms var(--ease), background-color 200ms; }
+  .ask button:hover { background: #fff; } .ask button:active { transform: scale(.98); } .ask button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .ask #mt-u { margin-top: 6px; border-radius: 999px; background: #1050C4; color: #fff; } .ask #mt-u:hover { background: #2B6FE6; } .ask #mt-u[disabled] { background: #17324F; color: #C3D6EC; cursor: default; }
+  .man .txt { margin-top: 18px; }
+  .shop { position: relative; aspect-ratio: 5 / 5.2; margin: 60px 0 0 60px; }
+  .shop > div { position: absolute; inset: 0; border-radius: 14px; }
+  .copia { background: #8FB9DC; transition: transform 620ms var(--ease), opacity 400ms; opacity: 0; } .shop.v .copia { transform: translate(-46px, -46px); opacity: 1; }
+  .copia::after { content: 'Versión anterior, guardada'; position: absolute; left: 22px; top: 11px; font: 600 16px/1.3 var(--sans); color: #071423; }
+  .cara { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 3vw, 44px); background: #FFF6E3; color: #3A1712; overflow: hidden; box-shadow: 0 0 90px rgba(80,180,255,.35), 0 50px 110px rgba(1,6,14,.6); }
+  .cara .av { position: absolute; left: 0; right: 0; top: 0; padding: 18px clamp(24px, 3vw, 44px); font-size: 22px; line-height: 1.2; background: #F0D9B0; color: #3A1712; transition: background-color 900ms, color 900ms; } .cara .av.ple { background: #B8321F; color: #fff; }
+  .cara strong { font-size: clamp(46px, 5.4vw, 84px); line-height: .9; letter-spacing: -.045em; }
+  .cara .hr { margin: 26px 0 0; font-size: 18px; line-height: 1.4; } .cara .hr .bod { font-size: clamp(24px, 2.2vw, 33px); letter-spacing: -.02em; line-height: 1.15; }
+  .cara .new { animation: nou 1100ms var(--ease); } @keyframes nou { from { background-color: #7FD4FF; color: #071423; } }
+  .log { list-style: none; margin: 26px 0 0 60px; padding: 0; min-height: 5.2em; font-size: 18px; line-height: 1.6; color: var(--text); } .log li:first-child { color: #fff; font-weight: 600; }
 
   @media (max-width: 960px) {
     .sv-vid { height: auto; padding-top: 66px; } .sv-vid video { position: relative; height: auto; aspect-ratio: 16/9; } .sv-vid-ui { position: relative; right: auto; bottom: auto; padding: 14px 20px; }
-    .intro, .web-h, .con-g { grid-template-columns: minmax(0, 1fr); gap: 24px; } .con-g { margin-top: 34px; gap: 34px; }
-    .rz-h { display: none; } .mini { right: 0; } .rz { height: calc(560px * var(--s, 1)); } .rz-in { width: var(--vw, 100%); height: 560px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
-    .rz-b { display: flex; gap: 8px; margin: 0 0 12px; } .rz-b button { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 46px; text-align: center; font-size: 15px; font-weight: 600; border: 1px solid #6E8BB0; } .rz-b button[aria-pressed=true] { background: var(--act); color: #fff; border-color: var(--act); } .rz-b button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-    .t-d { display: none; } .t-m { display: inline !important; } .has4 { grid-template-columns: 1fr 1fr; } .duo { grid-template-columns: minmax(0, 1fr); }
-    .duo > section, .duo > section:first-child { padding: 70px 20px; border-right: 0; } .duo > section + section { border-top: 1px solid var(--rule); }
-    .ph { grid-template-columns: minmax(0, 1fr); gap: 6px; } .box { padding: 18px; }
+    .intro, .cap2, .web-h, .con-g, .man-g { grid-template-columns: minmax(0, 1fr); gap: 26px; } .intro { min-height: 0; padding: 46vh 0 50px; }
+    .wide { width: calc(100% - 40px); } .svc { padding: 100px 0 50px; } .web-h { margin-bottom: 44px; } .web-h h2 { font-size: 58px; }
+    .rz-h, .rz::before { display: none; } .mini { right: 0; } .rz { height: calc(560px * var(--s, 1)); overflow: hidden; border-radius: 14px; } .rz-in { width: var(--vw, 100%); height: 560px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
+    .rz-b { display: flex; gap: 8px; margin: 0 0 14px; } .rz-b button { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 48px; text-align: center; font-size: 16px; font-weight: 600; color: #fff; background: #0F2A48; border-radius: 999px; } .rz-b button[aria-pressed=true] { background: #FDFAF5; color: #071423; } .rz-b button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .rz-l { margin-top: 16px; } .t-d { display: none; } .t-m { display: inline !important; }
+    .con-g { margin-top: 44px; gap: 60px; } .notes { gap: 18px 12px; padding-top: 22px; } .nt .in { font-size: 17px; min-height: 178px; padding: 18px 16px 56px; } .nt small { margin: -18px -16px 12px; padding: 8px 16px; font-size: 14px; } .nt.pap .in { font-size: 21px; line-height: 30px; background: repeating-linear-gradient(#FFFDF2 0 29px, #BFD3E6 29px 30px); padding-top: 0; } .nt.pap .tx { margin-top: 30px; }
+    .plan { position: static; }
+    .row { margin-top: 50px; } .row .btn { margin-left: 0; }
+    .flow { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 60px; } .flow li { min-height: 156px; padding: 0 0 24px 46px; } .flow li::before { left: -11px; top: 0; } .flow b { font-size: 26px; }
+    .shop { margin: 46px 0 0 30px; } .shop.v .copia { transform: translate(-30px, -42px); } .log { margin-left: 0; } .ask { margin-bottom: 30px; }
   }
-  @media (prefers-reduced-motion: reduce) { .ph li, .flow li, .flow li::before, .flow li::after, .flow .det, .shop dd { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .nt, .ph li, .flow *, .flow li::before, .copia, .cara .av { transition: none !important; } .cara .new { animation: none; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -242,6 +249,7 @@
     <a class="mm-cta" href="index.html#nx-contacto">Contacto</a>
   </nav>
 
+<div class="fons" aria-hidden="true"><canvas id="llum"></canvas></div>
 <main>
   <section class="sv-vid" aria-label="Vídeo de Nexmetis">
     <video id="sv-video" poster="media/corp-poster.webp?v=2" muted playsinline loop preload="metadata">
@@ -253,12 +261,12 @@
     </div>
   </section>
 
-  <section class="intro wrap" id="servicios">
+  <section class="intro wrap" id="servicios" data-llum="-.06 .1 80 .9 1; .3 .2 110 1 1; .72 .14 120 1 1; .97 .34 100 1 1; 1.12 .62 80 .8 .8; 1.16 .98 70 .6 .6" data-llum-m="-.1 .06 40 .8 1; .5 .16 60 .9 1; 1.05 .26 46 .7 1; 1.15 .7 40 .4 .8">
     <h1>Nuestros servicios</h1>
     <p>Sobre todo hacemos webs y ayudamos a negocios y entidades de Badalona a ordenar su parte digital. Aquí puedes probar cada servicio antes de preguntar.</p>
   </section>
 
-  <section class="svc" id="diseno-web" aria-labelledby="h-web">
+  <section class="svc web" id="diseno-web" aria-labelledby="h-web" data-llum="1.16 .15 60 .7 .5; 1.12 .33 66 .9 .45; .6 .54 140 1 .45; .2 .7 120 1 .4; -.09 .88 70 .9 .3" data-llum-m="1.15 .1 30 .3 .6; .5 .6 60 .8 .5; -.1 1 40 .4 .4">
     <div class="wrap">
       <div class="web-h">
         <div>
@@ -268,7 +276,9 @@
         </div>
         <ul class="has"><li>Webs corporativas y de comercio</li><li>Formularios de contacto</li><li>Castellano, catalán e inglés</li><li>Módulos sencillos: reservas, formularios, área privada</li></ul>
       </div>
-      <p class="try" id="rz-t"><span class="t-d">Arrastra la barra azul: la web se recoloca sola para cada pantalla.</span><span class="t-m">Elige una pantalla: la web se recoloca sola.</span></p>
+    </div>
+    <div class="wide">
+      <p class="try" id="rz-t"><span class="t-d">Arrastra el rayo de luz: la web se recoloca sola para cada pantalla.</span><span class="t-m">Elige una pantalla: la web se recoloca sola.</span></p>
       <div class="rz-b" id="rz-b" role="group" aria-label="Pantalla"><button type="button" data-v="0" aria-pressed="true">Móvil</button><button type="button" data-v="700" aria-pressed="false">Tableta</button><button type="button" data-v="1180" aria-pressed="false">Ordenador</button></div>
       <div class="rz" id="rz">
         <div class="rz-in" aria-hidden="true">
@@ -285,68 +295,82 @@
     </div>
   </section>
 
-  <section class="svc con" id="consultoria" aria-labelledby="h-con">
+  <section class="svc con" id="consultoria" aria-labelledby="h-con" data-llum="-.12 .1 60 .7 .3; -.1 .36 80 .9 .24; .26 .56 160 1 .2; .33 .7 150 1 .14; -.03 .9 90 1 .08" data-llum-m="-.1 .02 40 .5 .4; 1.1 .1 40 .4 .3; .5 .42 70 .8 .2; -.1 .6 40 .4 .15; -.12 1 30 .3 .1">
     <div class="wrap">
-      <h2 id="h-con">Consultoría digital</h2>
-      <p class="lead">Revisamos cómo trabajáis y qué herramientas usáis, y os proponemos un plan claro, por fases y a vuestro ritmo, sin vender lo que no necesitáis.</p>
+      <div class="cap2">
+        <h2 id="h-con">Consultoría digital</h2>
+        <p class="lead">Revisamos cómo trabajáis y qué herramientas usáis, y os proponemos un plan claro, por fases y a vuestro ritmo, sin vender lo que no necesitáis.</p>
+      </div>
       <div class="con-g">
         <form id="con-f">
           <fieldset>
-            <legend>Marca lo que te suene</legend>
-            <label class="ck"><input type="checkbox" value="0" checked><span>Apunto citas o pedidos en papel</span></label>
-            <label class="ck"><input type="checkbox" value="1"><span>Los datos de clientes están repartidos en varios Excel</span></label>
-            <label class="ck"><input type="checkbox" value="2" checked><span>Contesto lo mismo cada día por WhatsApp</span></label>
-            <label class="ck"><input type="checkbox" value="3"><span>No tenemos web, o ya no nos representa</span></label>
-            <label class="ck"><input type="checkbox" value="4"><span>Cada mes rehago los mismos informes</span></label>
-            <label class="ck"><input type="checkbox" value="5"><span>Solo una persona sabe las contraseñas</span></label>
+            <legend class="bod">Marca lo que te suene</legend>
+            <div class="notes">
+              <label class="nt pap"><input type="checkbox" value="0" checked><span class="in"><span class="tx">Apunto citas o pedidos en papel</span></span></label>
+              <label class="nt xl"><input type="checkbox" value="1"><span class="in"><small aria-hidden="true">clientes_final_v3.xlsx</small><span class="tx">Los datos de clientes están repartidos en varios Excel</span></span></label>
+              <label class="nt chat"><input type="checkbox" value="2" checked><span class="in"><span class="tx">Contesto lo mismo cada día por WhatsApp</span></span></label>
+              <label class="nt web"><input type="checkbox" value="3"><span class="in"><small aria-hidden="true">Página no encontrada</small><span class="tx">No tenemos web, o ya no nos representa</span></span></label>
+              <label class="nt inf"><input type="checkbox" value="4"><span class="in"><small aria-hidden="true">Informe de enero, febrero, marzo</small><span class="tx">Cada mes rehago los mismos informes</span></span></label>
+              <label class="nt post"><input type="checkbox" value="5"><span class="in"><span class="tx">Solo una persona sabe las contraseñas</span></span></label>
+            </div>
           </fieldset>
         </form>
         <div class="plan" aria-live="polite">
           <h3>Por dónde empezaríamos</h3>
-          <div class="ph"><h4>Primero</h4><div><ul><li data-i="5"><span><i>Accesos ordenados y copias de seguridad</i></span></li><li data-i="0"><span><i>Una sola agenda, que se consulte también desde el móvil</i></span></li></ul><p class="no">Nada urgente por aquí.</p></div></div>
-          <div class="ph"><h4>Después</h4><div><ul><li data-i="1"><span><i>Los datos de clientes, en un solo sitio</i></span></li><li data-i="3"><span><i>Una web que explique qué hacéis y facilite el contacto</i></span></li></ul><p class="no">Sin cambios en esta fase.</p></div></div>
-          <div class="ph"><h4>Con todo en orden</h4><div><ul><li data-i="2"><span><i>Respuestas y avisos preparados para las preguntas de siempre</i></span></li><li data-i="4"><span><i>Informes que se rellenan con los datos que ya tenéis</i></span></li></ul><p class="no">Sin cambios en esta fase.</p></div></div>
+          <div class="ph"><h4 class="bod">Primero</h4><div><ul><li data-i="5"><span><i>Accesos ordenados y copias de seguridad</i></span></li><li data-i="0"><span><i>Una sola agenda, que se consulte también desde el móvil</i></span></li></ul><p class="no">Nada urgente por aquí.</p></div></div>
+          <div class="ph"><h4 class="bod">Después</h4><div><ul><li data-i="1"><span><i>Los datos de clientes, en un solo sitio</i></span></li><li data-i="3"><span><i>Una web que explique qué hacéis y facilite el contacto</i></span></li></ul><p class="no">Sin cambios en esta fase.</p></div></div>
+          <div class="ph"><h4 class="bod">Con todo en orden</h4><div><ul><li data-i="2"><span><i>Respuestas y avisos preparados para las preguntas de siempre</i></span></li><li data-i="4"><span><i>Informes que se rellenan con los datos que ya tenéis</i></span></li></ul><p class="no">Sin cambios en esta fase.</p></div></div>
           <div class="acts"><a class="btn" id="con-go" href="index.html?servicio=consultoria#nx-contacto">Envíanos este punto de partida</a></div>
           <small>Es una orientación. El plan de verdad sale de hablar con vosotros y ver cómo trabajáis.</small>
         </div>
       </div>
-      <ul class="has has4" style="margin-top:46px"><li>Diagnóstico de la situación actual</li><li>Elección de herramientas</li><li>Plan por fases con prioridades</li><li>Acompañamiento en la puesta en marcha</li></ul>
     </div>
   </section>
 
-  <div class="duo">
-    <section id="automatizacion-ia" aria-labelledby="h-aut">
-      <h2 id="h-aut">Automatización e IA</h2>
-      <p class="lead">Automatizamos tareas repetitivas con las herramientas que ya tenéis y usamos IA solo donde os ahorra tiempo de verdad.</p>
-      <div class="box">
-        <form class="row" id="au-f"><label>Escribe un nombre y envía una solicitud<input type="text" id="au-n" maxlength="24" value="Marta" autocomplete="off"></label><button class="b" id="au-b">Enviar</button></form>
-        <ol class="flow" id="au-l" aria-live="polite">
-          <li><b>Te llega el aviso al correo</b><div class="det"><span>Nueva solicitud de <span data-au></span>.</span></div></li>
-          <li><b>Se apunta en tu hoja de cálculo</b><div class="det"><span><span data-au></span>, <span id="au-d"></span>, pendiente de respuesta.</span></div></li>
-          <li><b>La IA prepara un borrador</b><div class="det"><span><q>Hola, <span data-au></span>. Gracias por escribirnos. ¿Te va bien que te llamemos mañana?</q></span></div></li>
-          <li><b>Tú lo lees y decides si se envía</b></li>
-        </ol>
+  <section class="svc aut" id="automatizacion-ia" aria-labelledby="h-aut">
+    <div class="wrap">
+      <div class="cap2">
+        <h2 id="h-aut">Automatización e IA</h2>
+        <p class="lead">Automatizamos tareas repetitivas con las herramientas que ya tenéis y usamos IA solo donde os ahorra tiempo de verdad.</p>
       </div>
-      <ul class="has"><li>Informes y tareas repetitivas</li><li>Formularios y avisos automáticos</li><li>Asistentes con IA</li><li>Puesta en marcha guiada</li></ul>
-      <div class="acts"><a class="txt" href="index.html?servicio=automatizacion-ia#nx-contacto">Consultar este servicio</a></div>
-    </section>
-    <section id="mantenimiento" aria-labelledby="h-man">
-      <h2 id="h-man">Mantenimiento y soporte</h2>
-      <p class="lead">Nos ocupamos de que vuestra web siga funcionando: actualizaciones, copias de seguridad, pequeños cambios y una persona al otro lado.</p>
-      <div class="box">
-        <div class="shop"><strong>Vuestro negocio</strong><dl><dt>Horario</dt><dd id="mt-h">Lunes a viernes, 9:00 a 19:00</dd><dt>Aviso</dt><dd id="mt-a">Ninguno</dd></dl></div>
-        <div class="ask"><button type="button" class="b" data-m="a">Avisad de que cerramos el 6 de enero</button><button type="button" class="b" data-m="h">Ahora abrimos los sábados</button><button type="button" class="b" data-m="u" id="mt-u" disabled>Volver a la versión anterior</button></div>
-        <ul class="log" id="mt-l" aria-live="polite"><li>Pide un cambio y mira qué hacemos.</li></ul>
-      </div>
-      <ul class="has"><li>Mantenimiento mensual</li><li>Copias y seguridad</li><li>Pequeños cambios y mejoras</li><li>Soporte directo</li></ul>
-      <div class="acts"><a class="txt" href="index.html?servicio=mantenimiento#nx-contacto">Consultar este servicio</a></div>
-    </section>
-  </div>
+      <form class="row bod" id="au-f"><label for="au-n">Entra una solicitud de</label><input type="text" id="au-n" maxlength="24" value="Marta" autocomplete="off"><button class="btn" id="au-b">Enviar</button></form>
+      <ol class="flow" id="au-l" aria-live="polite" data-llum="-.05 -.18 60 .9 .04; .06 .02 24 1 0; .3 .02 16 1 0; .7 .02 16 1 0; .94 .02 24 1 0; 1.1 .12 60 .9 0" data-llum-m="-.05 -.03 30 .7 .05; .062 .03 8 1 0; .062 .5 8 1 0; .062 .86 8 1 0; -.12 .97 20 .7 0">
+        <li><b class="bod">Te llega el aviso al correo</b><div class="det"><span>Nueva solicitud de <span data-au></span>.</span></div></li>
+        <li><b class="bod">Se apunta en tu hoja de cálculo</b><div class="det"><span><span data-au></span>, <span id="au-d"></span>, pendiente de respuesta.</span></div></li>
+        <li><b class="bod">La IA prepara un borrador</b><div class="det"><span>Hola, <span data-au></span>. Gracias por escribirnos. ¿Te va bien que te llamemos mañana?</span></div></li>
+        <li><b class="bod">Tú lo lees y decides</b><div class="det"><span>Nada se envía sin que alguien lo mire.</span></div></li>
+      </ol>
+      <div class="peu"><ul class="has"><li>Informes y tareas repetitivas</li><li>Formularios y avisos automáticos</li><li>Asistentes con IA</li><li>Puesta en marcha guiada</li></ul>
+      <a class="txt" href="index.html?servicio=automatizacion-ia#nx-contacto">Consultar este servicio</a></div>
+    </div>
+  </section>
 
-  <section class="end" aria-labelledby="cb-h">
+  <section class="svc man" id="mantenimiento" aria-labelledby="h-man" data-llum="1.1 .04 80 .9 0; .8 .14 100 1 0; .66 .42 120 1 0; .52 .7 50 1 0; .56 .93 60 1 0" data-llum-m="-.16 0 20 0 0; 1.16 .01 20 0 0; 1.13 .06 34 .8 0; .5 .62 60 .8 0; -.1 .95 40 .4 0">
+    <div class="wrap man-g">
+      <div>
+        <h2 id="h-man">Mantenimiento y soporte</h2>
+        <p class="lead">Nos ocupamos de que vuestra web siga funcionando: actualizaciones, copias de seguridad, pequeños cambios y una persona al otro lado.</p>
+        <p class="sub bod">Pide un cambio</p>
+        <div class="ask"><button type="button" data-m="a">«Avisad de que cerramos el 6 de enero»</button><button type="button" data-m="h">«Ahora abrimos los sábados»</button><button type="button" data-m="u" id="mt-u" disabled>Volver a la versión anterior</button></div>
+        <ul class="has"><li>Mantenimiento mensual</li><li>Copias y seguridad</li><li>Pequeños cambios y mejoras</li><li>Soporte directo</li></ul>
+        <a class="txt" href="index.html?servicio=mantenimiento#nx-contacto">Consultar este servicio</a>
+      </div>
+      <div class="shop-w">
+        <div class="shop" id="shop"><div class="copia" aria-hidden="true"></div>
+          <div class="cara"><p class="av bod" id="mt-a">Sin avisos</p><strong class="bod">Vuestro negocio</strong><p class="hr">Abrimos de<br><span class="bod" id="mt-h">lunes a viernes, 9:00 a 19:00</span></p></div>
+        </div>
+        <ul class="log" id="mt-l" aria-live="polite"><li>Vuestra web, publicada y al día</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="cb-h" data-llum=".9 .03 80 .9; 1 .2 80 1; .93 .42 46 1" data-llum-m="1.14 .02 60 .9; .9 .1 60 1; 1.12 .3 40 .8; 1.12 .55 30 .8">
     <div class="wrap">
       <h2 id="cb-h">¿Hablamos de tu proyecto?</h2>
-      <div><p>Cuéntanos qué necesitas y te respondemos con una propuesta.</p><a class="btn" href="index.html#nx-contacto">Escríbenos</a></div>
+      <div class="end-f">
+        <p>Cuéntanos qué necesitas y te respondemos con una propuesta.</p>
+        <a class="btn" href="index.html#nx-contacto" data-llum="@.5 -2.6 12 1; @.5 .5 3 1" data-llum-m="@1.7 .5 10 1; @.9 .5 3 1">Escríbenos</a>
+      </div>
     </div>
   </section>
 </main>
@@ -374,6 +398,7 @@
   <div class="nx-foot-bot"><div><span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span><span>08912 Badalona</span></div></div>
 </footer>
 
+<script src="nx-llum.js"></script>
 <script src="nx-menu.js"></script>
 <script src="nx-cursor.js"></script>
 <script>
@@ -409,7 +434,7 @@
     pos = Math.max(0, Math.min(1, p)); if (u) touched = true;
     var W = rz.clientWidth, min = Math.min(330, W), w = min + (W - min) * pos;
     rz.style.setProperty('--w', w.toFixed(1) + 'px');
-    var n = w - 46 > 714 ? 'ordenador' : w - 46 > 454 ? 'tableta' : 'móvil';
+    var n = w - 28 > 732 ? 'ordenador' : w - 28 > 472 ? 'tableta' : 'móvil';
     if ($('rz-n').textContent !== n) $('rz-n').textContent = n;
     h.setAttribute('aria-valuenow', Math.round(pos * 100)); h.setAttribute('aria-valuetext', n);
   }
@@ -443,9 +468,9 @@
     li.forEach(function (l) { l.classList.toggle('on', on.indexOf(l.getAttribute('data-i')) >= 0); });
     [].forEach.call(document.querySelectorAll('.ph'), function (p) { p.classList.toggle('empty', !p.querySelector('li.on')); });
   }
-  cf.addEventListener('change', plan); cf.addEventListener('submit', function (e) { e.preventDefault(); }); plan();
+  cf.addEventListener('change', function (e) { plan(); if (e.target.checked && window.nxLlum) nxLlum.pols(document.querySelector('.plan')); }); cf.addEventListener('submit', function (e) { e.preventDefault(); }); plan();
   $('con-go').addEventListener('click', function () {
-    var t = [].map.call(cf.querySelectorAll('input:checked'), function (i) { return '- ' + i.nextElementSibling.textContent; });
+    var t = [].map.call(cf.querySelectorAll('input:checked'), function (i) { return '- ' + i.parentNode.querySelector('.tx').textContent; });
     try { if (t.length) sessionStorage.setItem('nx-idea', 'Nos pasa esto:\n' + t.join('\n') + '\n'); } catch (err) {}
   });
 
@@ -457,19 +482,23 @@
     [].forEach.call(document.querySelectorAll('[data-au]'), function (s) { s.textContent = n; });
     $('au-d').textContent = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
     al.forEach(function (l) { l.classList.remove('on'); });
-    $('au-b').disabled = true;
+    $('au-b').disabled = true; window.nxLlum && nxLlum.corre(al[0], al[al.length - 1], 350 + al.length * 850);
     al.forEach(function (l, i) { tm.push(setTimeout(function () { l.classList.add('on'); if (i === al.length - 1) { $('au-b').disabled = false; } }, still ? 0 : 350 + i * 850)); });
   }
   $('au-f').addEventListener('submit', function (e) { e.preventDefault(); run(); });
-  if ('IntersectionObserver' in window) { var ia = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ia.disconnect(); run(); } }, { threshold: .5 }); ia.observe($('au-l')); } else run();
+  if ('IntersectionObserver' in window) { var ia = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ia.disconnect(); run(); } }, { threshold: .4 }); ia.observe($('au-l')); } else run();
 
   /* 4 · canvis petits, amb còpia abans de tocar res */
-  var st = { h: $('mt-h').textContent, a: $('mt-a').textContent }, prev = null, log = $('mt-l'), M = { a: ['a', 'Cerrado el 6 de enero', 'Aviso publicado en la web'], h: ['h', 'Lunes a sábado, 9:00 a 19:00', 'Horario cambiado en la web'] };
-  function show() { [['h', 'mt-h'], ['a', 'mt-a']].forEach(function (x) { var el = $(x[1]); if (el.textContent !== st[x[0]]) { el.textContent = st[x[0]]; el.classList.add('new'); setTimeout(function () { el.classList.remove('new'); }, 60); } }); $('mt-u').disabled = !prev; }
+  var st = { h: $('mt-h').textContent, a: $('mt-a').textContent }, prev = null, log = $('mt-l'), M = { a: ['a', 'Cerrado el 6 de enero', 'Aviso publicado en la web'], h: ['h', 'lunes a sábado, 9:00 a 19:00', 'Horario cambiado en la web'] }, sense = st.a;
+  function show() {
+    [['h', 'mt-h'], ['a', 'mt-a']].forEach(function (x) { var el = $(x[1]); if (el.textContent !== st[x[0]]) { el.textContent = st[x[0]]; el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); } });
+    $('mt-a').classList.toggle('ple', st.a !== sense); $('shop').classList.toggle('v', !!prev); $('mt-u').disabled = !prev;
+  }
   function say(a) { log.textContent = ''; a.forEach(function (t) { var l = document.createElement('li'); l.textContent = t; log.appendChild(l); }); }
   document.querySelector('.ask').addEventListener('click', function (e) {
     var k = e.target.getAttribute && e.target.getAttribute('data-m'); if (!k) return;
     if (k === 'u') { if (prev) { st = prev; prev = null; show(); say(['La web vuelve a estar como antes', 'Recuperada desde la copia de seguridad']); } return; }
+    window.nxLlum && nxLlum.pols($('shop'), 1200);
     var m = M[k]; if (st[m[0]] === m[1]) { say(['Ese cambio ya está publicado']); return; }
     prev = { h: st.h, a: st.a }; st[m[0]] = m[1]; show(); say([m[2], 'Revisada en móvil y ordenador', 'Copia de seguridad guardada antes de empezar']);
   });

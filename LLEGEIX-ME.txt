@@ -5,9 +5,17 @@ PAGINES
   servicios.html            quatre demos, una per servei
   proyectos.html            la pagina agafa els colors de cada web
   nx-base.css               capcalera, botons, menu i peu d'aquestes tres pagines
+  nx-llum.css               titulars, colors i peces comunes de Diseno web i Servicios
+
+FONS
+  Diseno web:  les franges de sempre (nx-lines.js + assets/servicios-bg.webp). L'ombra
+               darrere dels textos es la llista E al final de diseno-web-badalona.html
+  Servicios:   nx-llum.js, la llum que comenca embolicada i es va ordenant. El seu cami
+               son els data-llum de cada seccio (data-llum-m per al mobil)
   index.html                video d'entrada, galeria i formulari
 
 COM CANVIAR COSES
+  Invitacio de boda:       colors de cada moment del dia a .inv[data-k] (proyectos.html)
   Esbossos de Diseno web:  objecte T al final de diseno-web-badalona.html
   Pla de Consultoria:      caselles i llista data-i a servicios.html (el numero les lliga)
   Colors de cada projecte: data-b (fons) i data-f (text) a proyectos.html

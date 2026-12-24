@@ -584,6 +584,8 @@ document.addEventListener('pointermove', function (e) {
       </div>
     </div>
 
+    <button id="nx2-so" type="button" aria-pressed="false" data-cursor="Sonido" style="position: absolute; right: 32px; bottom: 30px; z-index: 13; display: none; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer; font: 600 15px/1 'Archivo', system-ui, sans-serif; color: #FDFAF5; background: rgba(5,12,24,0.78); border: 1px solid rgba(190,228,255,0.5);">Activar sonido</button>
+
     <div id="nx2-crack" aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; opacity: 0; pointer-events: none; background: url('assets/cracks-white.webp') center/cover no-repeat; mix-blend-mode: screen;"></div>
     <div id="nx2-shards" aria-hidden="true" style="position: absolute; inset: -8%; z-index: 7; opacity: 0; pointer-events: none; background: url('assets/shards-alpha.webp') center/cover no-repeat; mix-blend-mode: screen; filter: saturate(0.15) brightness(1.06);"></div>
 
@@ -3113,8 +3115,30 @@ class Component extends DCLogic {
       v.currentTime = 0;
       v.play().catch(() => {});
       this.audioArmed = true;
+      soBtn();
     };
-    if (gate) gate.addEventListener('click', enter, { once: true });
+    /* Boto de so sempre a ma un cop fora la porta: qui ha baixat sense clicar
+       "Entrar", o ha recarregat la pagina a mig cami, tambe el pot activar. */
+    const so = document.getElementById('nx2-so');
+    const soBtn = () => {
+      if (!so) return;
+      const au = document.getElementById('nx2-haudio');
+      const on = !!(this.audioArmed && au && !au.muted);
+      so.style.display = 'inline-flex';
+      so.textContent = on ? 'Silenciar' : 'Activar sonido';
+      so.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    if (so) so.addEventListener('click', () => {
+      const au = document.getElementById('nx2-haudio');
+      if (!au) return;
+      if (!this.audioArmed) {
+        this.audioArmed = true; au.muted = false; au.volume = 0.85;
+        try { au.currentTime = Math.min(v.currentTime || 0, 12); } catch (e) {}
+        au.play().catch(() => {});
+      } else au.muted = !au.muted;
+      soBtn();
+    });
+    if (gate) gate.addEventListener('click', enter);
     /* Si es baixa sense clicar "Entrar", la porta se'n va sola (sense so: els
        navegadors no deixen sonar res sense un clic). Abans es quedava a sobre
        del titular, de les particules i dels botons durant tot el hero. */
@@ -3123,7 +3147,9 @@ class Component extends DCLogic {
       window.removeEventListener('scroll', skipGate);
       if (gate.style.display === 'none') return;
       gate.style.opacity = '0';
+      gate.style.pointerEvents = 'none';
       setTimeout(() => { gate.style.display = 'none'; }, 800);
+      soBtn();
       v.muted = true;
       v.play().catch(() => {});
     };
@@ -3260,6 +3286,8 @@ class Component extends DCLogic {
       /* nomes s'atura quan el hero ja no es a pantalla: mentre es vegi,
          el video segueix sonant encara que la imatge estigui congelada */
       const ha = document.getElementById('nx2-haudio');
+      const sb = document.getElementById('nx2-so');
+      if (sb) { sb.style.opacity = a1.toFixed(2); sb.style.visibility = a1 < 0.3 ? 'hidden' : 'visible'; }
       if (a1 < 0.02) {
         if (!hv.paused) hv.pause();
         if (ha && !ha.paused) ha.pause();

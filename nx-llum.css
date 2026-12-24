@@ -1,0 +1,30 @@
+/* Nexmetis · ambient de la llum (Diseño web i Servicios): fons, titulars i peces comunes.
+   El dibuix de la llum és a nx-llum.js. */
+  :root { --nit: #071423; --nit-2: #0C2038; --text: #DCEBFF; --suau: #A9C9EE; --llum: #7FD4FF; --vora: rgba(140,205,255,.34); --r: 16px;
+    --btn-bg: #FDFAF5; --btn-ink: #071423; --btn-hover: #BFE6FF; --focus: #7FD4FF; }
+  html, body { background: var(--nit); color: var(--ink); }
+  ::selection { background: #7FD4FF; color: #071423; }
+  /* si no hi ha WebGL2 es queda la imatge fixa, enfosquida perquè es llegeixi */
+  .fons { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(rgba(7,20,35,.62), rgba(7,20,35,.62)), url('assets/servicios-bg.webp') center / cover no-repeat; }
+  #llum { width: 100%; height: 100%; display: block; opacity: 0; } #llum.on { opacity: 1; }
+  main, .nx-foot { position: relative; z-index: 1; }
+  header { background: rgba(5,13,24,.82); }
+  .nx-foot { background: rgba(5,13,24,.94); }
+
+  /* Bodoni amb el tall òptic de text: els traços fins aguanten sobre fons fosc */
+  main h1, main h2, main h3, .bod { font-family: var(--serif); font-weight: 600; font-optical-sizing: none; font-variation-settings: 'opsz' 18; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+  main h1, main h2 { line-height: .96; overflow-wrap: break-word; }
+  main h2 { font-size: clamp(42px, 6vw, 92px); }
+  main p { text-wrap: pretty; }
+  .lead { margin: 22px 0 0; max-width: 46ch; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5; color: var(--text); }
+  .txt { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 500; color: var(--ink); text-underline-offset: 6px; text-decoration-color: var(--llum); text-decoration-thickness: 2px; }
+  .txt:hover { color: #BFE6FF; }
+  .txt:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .btn { min-height: 54px; padding: 0 30px; font-size: 17px; }
+
+  /* tancament: tot el feix acaba en un sol fil, al botó */
+  .end { padding: clamp(150px, 26vh, 260px) 0 clamp(130px, 22vh, 220px); }
+  .end h2 { font-size: clamp(56px, 11.4vw, 184px); line-height: .88; letter-spacing: -.045em; }
+  .end-f { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 24px 44px; margin-top: clamp(50px, 9vh, 96px); }
+  .end-f p { margin: 0; max-width: 32ch; font-size: 19px; line-height: 1.5; color: var(--text); }
+  @media (max-width: 960px) { .end-f { justify-content: flex-start; } }
