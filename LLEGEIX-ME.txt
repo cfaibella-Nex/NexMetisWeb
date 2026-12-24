@@ -1,33 +1,23 @@
-NEXMETIS · patch v32
-=====================
-QUE PUJAR
-  index.html               -> arrel, sobreescriu
-  media/hero-nm-audio.m4a  -> media/   (NOU, 408 KB)
+NEXMETIS · glowup de les pagines interiors (desembre 2026)
+==========================================================
+PAGINES
+  diseno-web-badalona.html  demo en viu: el client escriu el nom i veu un esbos
+  servicios.html            quatre demos, una per servei
+  proyectos.html            la pagina agafa els colors de cada web
+  nx-base.css               capcalera, botons, menu i peu d'aquestes tres pagines
+  index.html                video d'entrada, galeria i formulari
 
-1) LA MUSICA JA NO SALTA
-   La causa: el video feia bucle per mantenir les mans teclejant, i el bucle
-   reiniciava tambe l'audio. El salt queia just quan s'escrivien les lletres.
+COM CANVIAR COSES
+  Esbossos de Diseno web:  objecte T al final de diseno-web-badalona.html
+  Pla de Consultoria:      caselles i llista data-i a servicios.html (el numero les lliga)
+  Colors de cada projecte: data-b (fons) i data-f (text) a proyectos.html
+  Captures:                assets/p/  (-1 -2 -3 pantalles, -m mobil, card- i full- galeria de l'inici)
 
-   Ara la musica va en una PISTA A PART:
-     · el video es queda MUT i nomes aporta la imatge, que si que fa bucle
-     · l'audio es un fitxer propi que sona seguit, sense reiniciar-se
+EL QUE TRIA EL CLIENT A LES DEMOS
+  Es guarda a sessionStorage (nx-idea) i surt escrit al missatge del formulari de
+  l'inici. No s'envia res fins que ell prem "Enviar consulta".
 
-   I l'he allargat perque no s'acabi abans que el text: he pres l'audio del
-   video (15,53 s) i n'he fet una versio de 29,06 s encavalcant la cua sobre
-   l'inici amb un fos creuat de 2 s. No es un bucle enganxat: la transicio
-   passa per sota d'un fos, aixi que no se sent el punt d'unio.
-   El text acaba als 19,2 s, o sigui que la musica no s'acaba mai abans.
-
-   L'audio s'atura quan el hero surt de pantalla i torna si hi puges.
-
-2) LA TURBINA, HORITZONTAL
-   Tenies rao, l'havia deixada dreta. Ara l'eix es horitzontal — com la foto
-   del reactor que em vas passar — i gira sobre aquest eix.
-     rotateZ(90deg) sobre el conjunt: l'eix vertical passa a ser horitzontal
-     i el gir, que anava al voltant de la vertical, passa a anar-hi al voltant
-   Mes gran: llarg 430 -> 620 px, radi 128 -> 150.
-   Mes lenta: una volta cada 44 s en comptes de 26.
-   Centrada al 56% de l'alçada: creua la pantalla per sota del titular.
-
-VERIFICAT
-  · node --check: OK · cap metode orfe · cap id absent
+VIDEOS
+  media/corp-1080.mp4 i corp-720.mp4        corporatiu (ordinador / mobil)
+  media/hero-nm-1080.mp4 i hero-nm-720.mp4  entrada (ordinador / mobil)
+  Si es torna a muntar l'entrada, revisar START i LOOP_IN a initHeroVideo (index.html).

@@ -399,7 +399,7 @@ document.addEventListener('pointermove', function (e) {
   @media (prefers-reduced-motion: reduce) { .nx-cta, .nx-cta::before { transition: none !important; } .nx-cta:hover { transform: none; } }
 
   .nx-neon-lg { padding: 16px 34px; font-size: 12px; }
-  .nx-field { width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; color: #FDFAF5; font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; line-height: 1.5; outline: none; transition: border-color 200ms, box-shadow 200ms, background 200ms; resize: vertical; }
+  .nx-field { box-sizing: border-box; width: 100%; min-width: 0; padding: 14px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; color: #FDFAF5; font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; line-height: 1.5; outline: none; transition: border-color 200ms, box-shadow 200ms, background 200ms; resize: vertical; }
   .nx-field::placeholder { color: #8C847B; }
   .nx-field:focus { border-color: rgba(46, 139, 255, 0.85); background: rgba(46, 139, 255, 0.05); box-shadow: 0 0 0 3px rgba(46, 139, 255, 0.15); }
   .nx-badge { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid rgba(46, 139, 255, 0.55); border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #BBD9FF; background: rgba(46, 139, 255, 0.08); white-space: nowrap; }
@@ -554,11 +554,12 @@ document.addEventListener('pointermove', function (e) {
     <div id="nx2-opaque" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; background: #0A0A0A; pointer-events: none;"></div>
 
     <div id="nx2-ph1" style="position: absolute; inset: 0; z-index: 3; overflow: hidden;">
-      <img id="nx2-hposter" src="media/hero-nm-poster.webp" alt="" width="1280" height="720" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1;">
-      <video id="nx2-hvideo" playsinline="playsinline" muted="muted" preload="auto" poster="media/hero-nm-poster.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 2;">
-        <source src="media/hero-nm-720.mp4" type="video/mp4">
+      <img id="nx2-hposter" src="media/hero-nm-poster.webp?v=2" alt="" width="1280" height="720" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1;">
+      <video id="nx2-hvideo" playsinline="playsinline" muted="muted" preload="auto" poster="media/hero-nm-poster.webp?v=2" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 2;">
+        <source src="media/hero-nm-1080.mp4" type="video/mp4" media="(min-width: 961px)">
+        <source src="media/hero-nm-720.mp4?v=2" type="video/mp4">
       </video>
-      <audio id="nx2-haudio" preload="auto" src="media/hero-nm-audio.m4a"></audio>
+      <audio id="nx2-haudio" preload="auto" src="media/hero-nm-audio.m4a?v=2"></audio>
       <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(72% 62% at 50% 46%, transparent 0%, rgba(3,6,12,0.44) 62%, rgba(3,6,12,0.88) 100%);"></div>
 
       <div id="nx2-type" style="position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%); width: min(86vw, 1120px); text-align: center;">
@@ -624,8 +625,9 @@ document.addEventListener('pointermove', function (e) {
     <div style="position: relative; z-index: 2; max-width: 1180px; margin: 0 auto;">
       <h2 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 46px); margin: 0 0 26px;">Áreas de trabajo</h2>
       <div id="nx2-vshell" style="position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.13); background: #04070F; aspect-ratio: 16/9;">
-        <video id="nx2-video-el" poster="media/corp-poster.webp" muted="muted" playsinline="playsinline" loop="loop" preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <source src="media/corp-720.mp4?v=3" type="video/mp4">
+        <video id="nx2-video-el" poster="media/corp-poster.webp?v=2" muted="muted" playsinline="playsinline" loop="loop" preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <source src="media/corp-1080.mp4" type="video/mp4" media="(min-width: 961px)">
+          <source src="media/corp-720.mp4?v=4" type="video/mp4">
         </video>
         <button id="nx2-full" type="button" data-cursor="Pantalla" style="position: absolute; right: 16px; top: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; cursor: pointer; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.6px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(4,12,30,0.4);">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px;"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></g></svg>
@@ -860,7 +862,7 @@ document.addEventListener('pointermove', function (e) {
           </div>
           <div class="nxp-nav">
             <button type="button" class="nxp-btn nx-cta" id="nxp-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <span class="nxp-count" id="nxp-count">01 / 09</span>
+            <span class="nxp-count" id="nxp-count">01 / 10</span>
             <button type="button" class="nxp-btn nx-cta" id="nxp-next" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
@@ -868,15 +870,16 @@ document.addEventListener('pointermove', function (e) {
     </div>
 
     <ol id="nx-case-list">
-      <li data-case="1" data-img="assets/case-nexsocial.webp" data-full="assets/web-nexsocial.webp"><a href="https://nexsocial.cat" target="_blank" rel="noopener"><img src="assets/case-nexsocial.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Desarrollo web</em><strong>NexSocial</strong><span class="d">Web corporativa multiidioma para una cooperativa de acompañamiento sociovital.</span></span></a></li>
-      <li data-case="1" data-img="assets/case-flamenco-web.webp" data-full="assets/web-feb.webp"><a href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener"><img src="assets/case-flamenco-web.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Desarrollo web</em><strong>Flamenco &amp; Events Barcelona</strong><span class="d">Web corporativa multiidioma con agenda de espectáculos, clases, talleres y reserva online.</span></span></a></li>
-      <li data-case="1" data-img="assets/case-canyado.webp" data-full="assets/web-canyado.webp"><a href="https://avvcanyado.nexsocial.org" target="_blank" rel="noopener"><img src="assets/case-canyado.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Web asociativa</em><strong>AVV Canyadó</strong><span class="d">Web de la asociación vecinal de Canyadó (Badalona): agenda de actividades, espacios del barrio y alta de socios.</span></span></a></li>
-      <li data-case="1" data-img="assets/case-lamoral.webp" data-full="assets/web-lamoral.webp"><a href="https://lamoral.nexsocial.org" target="_blank" rel="noopener"><img src="assets/case-lamoral.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Web cultural</em><strong>Cooperativa La Moral</strong><span class="d">Web del ateneo cooperativo de 1904 en Badalona: agenda, salas para entidades y alta de socios.</span></span></a></li>
+      <li data-case="1" data-img="assets/p/card-feb.webp" data-full="assets/p/full-feb.webp"><a href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener"><img src="assets/p/card-feb.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Desarrollo web</em><strong>Flamenco &amp; Events Barcelona</strong><span class="d">Web corporativa multiidioma con agenda de espectáculos, clases, talleres y reserva online.</span></span></a></li>
+      <li data-case="1" data-img="assets/p/card-abd.webp" data-full="assets/p/full-abd.webp"><a href="https://abdnplanxaipintura.com" target="_blank" rel="noopener"><img src="assets/p/card-abd.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Desarrollo web</em><strong>A BDN Planxa i Pintura</strong><span class="d">Web de un taller de chapa y pintura de Badalona, con presupuesto, llamada y WhatsApp a un clic.</span></span></a></li>
+      <li data-case="1" data-img="assets/p/card-nex.webp" data-full="assets/p/full-nex.webp"><a href="https://nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/card-nex.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Desarrollo web</em><strong>NexSocial</strong><span class="d">Web corporativa multiidioma para una cooperativa de acompañamiento sociovital.</span></span></a></li>
+      <li data-case="1" data-img="assets/p/card-can.webp" data-full="assets/p/full-can.webp"><a href="https://avvcanyado.nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/card-can.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Web asociativa</em><strong>AVV Canyadó</strong><span class="d">Web de la asociación vecinal de Canyadó (Badalona): agenda de actividades, espacios del barrio y alta de socios.</span></span></a></li>
+      <li data-case="1" data-img="assets/p/card-mor.webp" data-full="assets/p/full-mor.webp"><a href="https://lamoral.nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/card-mor.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Web cultural</em><strong>Cooperativa La Moral</strong><span class="d">Web del ateneo cooperativo de 1904 en Badalona: historia, salas para entidades y alta de socios.</span></span></a></li>
       <li data-case="1" data-img="assets/case-booking.webp" data-full="assets/web-booking.webp"><a href="https://booking.flamencoeventsbarcelona.com" target="_blank" rel="noopener"><img src="assets/case-booking.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Plataforma de eventos</em><strong>Reservas Flamenco &amp; Events</strong><span class="d">Gestor de eventos y reservas con venta de entradas y agenda multiidioma.</span></span></a></li>
+      <li data-case="1" data-img="assets/p/card-boda.webp"><div class="nxp-card"><img src="assets/p/card-boda.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Invitación digital</em><strong>Invitación de boda</strong><span class="d">Cuenta atrás, lugar, programa y confirmación por WhatsApp. Nombres y fecha cambiados por privacidad.</span></span></div></li>
       <li data-case="1" data-img="assets/case-nexlicitia.webp"><div class="nxp-card"><img src="assets/case-nexlicitia.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Gestor automatizado de licitaciones</em><strong>NexlicitIA</strong><span class="d">Detección, análisis y seguimiento automático de licitaciones públicas.</span></span></div></li>
-      <li data-case="1" data-img="assets/case-appajudes.webp"><div class="nxp-card"><img src="assets/case-appajudes.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Gestor automatizado de ayudas y subvenciones AAPP</em><strong>AppAjudes</strong><span class="d">Buscador y cribador de ayudas públicas con alertas de plazos y cobertura local.</span></span></div></li>
-      <li data-case="1" data-img="assets/case-intranet.webp"><div class="nxp-card"><img src="assets/case-intranet.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Intranet corporativa y CRM</em><strong>Portal Corporativo</strong><span class="d">Portal de equipo con gestión de casos, documentos compartidos y accesos por rol.</span></span></div></li>
-      <li data-case="1" data-img="assets/case-crm.webp"><div class="nxp-card"><img src="assets/case-crm.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>CRM a medida</em><strong>TraçaNex</strong><span class="d">CRM a medida: casos, personas, facturación y cuadro de mando en tiempo real.</span></span></div></li>
+      <li data-case="1" data-img="assets/p/card-portal.webp"><div class="nxp-card"><img src="assets/p/card-portal.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Intranet corporativa y CRM</em><strong>Portal Corporativo</strong><span class="d">Portal de equipo con gestión de casos, documentos compartidos y accesos por rol.</span></span></div></li>
+      <li data-case="1" data-img="assets/p/card-traca.webp"><div class="nxp-card"><img src="assets/p/card-traca.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>CRM a medida</em><strong>TraçaNex</strong><span class="d">CRM a medida: casos, personas, facturación y cuadro de mando en tiempo real.</span></span></div></li>
     </ol>
 
     <div id="nx-case-detail" role="dialog" aria-modal="true" aria-labelledby="nxd-title" hidden="hidden">
@@ -1022,6 +1025,14 @@ class Component extends DCLogic {
     const names = { 'diseno-web': 'Diseño web', 'consultoria': 'Consultoría digital', 'automatizacion-ia': 'Automatización e IA', 'mantenimiento': 'Mantenimiento y soporte' };
     const sel = document.getElementById('nx-servicio');
     if (sel && names[q.get('servicio')]) sel.value = names[q.get('servicio')];
+    /* el que s'ha triat a les demos de Diseño web, Servicios o Proyectos arriba
+       escrit al missatge; es pot canviar abans d'enviar */
+    try {
+      const idea = sessionStorage.getItem('nx-idea');
+      const area = form.querySelector('textarea[name="mensaje"]');
+      if (idea && area && !area.value) { area.value = idea; area.rows = 6; }
+      sessionStorage.removeItem('nx-idea');
+    } catch (e) { /* sense emmagatzematge: el formulari queda buit */ }
     const next = document.getElementById('nx-next');
     if (next) next.value = location.origin + location.pathname + '?enviado=1#nx-contacto';
     /* si s'arriba amb #nx-contacto (des de Serveis, Projectes o després d'enviar),
@@ -3030,11 +3041,11 @@ class Component extends DCLogic {
 
   /* ---------- hero: video de biblioteca + text a maquina ---------- */
 
-  /* La maquina d'escriure entra al segon 5,6 del clip (tall mesurat fotograma
-     a fotograma) i nomes hi es 3,45s. El text son 85 caracters: escriure'ls
-     en aquell temps serien 26 per segon, il·legible. A 13/s calen 6,5s, aixi
-     que en acabar el video torna al 5,8 i es queda en bucle sobre el pupitre
-     mentre s'acaba d'escriure. */
+  /* Muntatge v2 (des. 2026): sense fotogrames repetits i sense el pla de la
+     rotonda. La maquina d'escriure entra al segon 7,57 (abans 12,1). El pla de
+     les mans va endavant i enrere (7,87 -> 12,8), aixi que en tornar a 7,87 el
+     fotograma es el mateix i el bucle no es nota. La musica s'ha retallat els
+     mateixos segons perque l'accent segueixi caient sobre el text. */
   initHeroVideo() {
     const v = document.getElementById('nx2-hvideo');
     const tx = document.getElementById('nx2-typetx');
@@ -3045,8 +3056,11 @@ class Component extends DCLogic {
     if (!v || !tx) return;
 
     const TXT = 'Tareas repetitivas y monótonas, exceso de manualidades, sistemas de trabajo arcaicos…';
-    const START = 12.1, LOOP_IN = 12.3, CPS = 12;
+    const START = 7.57, LOOP_IN = 7.87, CPS = 14;
     let typed = -1, t0 = null;
+    /* en un equip lent el video pot arribar al final abans que el bucle el faci
+       tornar enrere; sense aixo, play() tornava a comencar des de la facana */
+    v.addEventListener('ended', () => { v.currentTime = LOOP_IN; v.play().catch(() => {}); });
 
     v.addEventListener('loadeddata', () => {
       if (po) { po.style.transition = 'opacity .6s ease'; po.style.opacity = '0'; }
@@ -3128,11 +3142,7 @@ class Component extends DCLogic {
       if (!this.alive) return;
       const t = v.currentTime || 0;
 
-      /* NO es congela res. Les mans han de seguir teclejant mentre s'escriu.
-         El pla de la maquina dura de 12,1 a 15,5 i el text triga 7,7 s, aixi
-         que en arribar al final es torna a 12,3: el bucle passa DINS DEL
-         MATEIX PLA, amb el mateix enquadrament i les mans en moviment, i no
-         es llegeix com un tall. La musica no s'atura en cap moment. */
+      /* les mans segueixen teclejant: el bucle passa dins del mateix pla */
       if (t >= v.duration - 0.08) { try { v.currentTime = LOOP_IN; } catch (e) {} }
       if (t < START) return;
 
@@ -3254,7 +3264,7 @@ class Component extends DCLogic {
         if (!hv.paused) hv.pause();
         if (ha && !ha.paused) ha.pause();
       } else if (this.audioArmed) {
-        if (hv.paused && hv.readyState > 2) hv.play().catch(() => {});
+        if (hv.paused && !hv.ended && hv.readyState > 2) hv.play().catch(() => {});
         if (ha && ha.paused) ha.play().catch(() => {});
       }
     }
