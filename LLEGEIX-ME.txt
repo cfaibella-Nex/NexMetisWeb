@@ -8,8 +8,8 @@ PAGINES
   nx-llum.css               titulars, colors i peces comunes de Diseno web i Servicios
 
 FONS
-  Diseno web:  les franges de sempre (nx-lines.js + assets/servicios-bg.webp). L'ombra
-               darrere dels textos es la llista E al final de diseno-web-badalona.html
+  Diseno web:  la mateixa cinta de la portada (nx-lines.js). data-cinta a cada seccio diu
+               quant puja per deixar lloc al text (data-cinta-m per al mobil)
   Servicios:   nx-llum.js, la llum que comenca embolicada i es va ordenant. El seu cami
                son els data-llum de cada seccio (data-llum-m per al mobil)
   index.html                video d'entrada, galeria i formulari
@@ -17,7 +17,7 @@ FONS
 COM CANVIAR COSES
   Invitacio de boda:       colors de cada moment del dia a .inv[data-k] (proyectos.html)
   Esbossos de Diseno web:  objecte T al final de diseno-web-badalona.html
-  Pla de Consultoria:      caselles i llista data-i a servicios.html (el numero les lliga)
+  Pla de Consultoria:      notes i llista data-i a servicios.html (el numero les lliga)
   Colors de cada projecte: data-b (fons) i data-f (text) a proyectos.html
   Captures:                assets/p/  (-1 -2 -3 pantalles, -m mobil, card- i full- galeria de l'inici)
 

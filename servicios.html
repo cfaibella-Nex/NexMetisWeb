@@ -94,10 +94,11 @@
 <link rel="stylesheet" href="nx-llum.css">
 <style>
   /* ===== Serveis · la llum arriba embolicada i es va ordenant servei a servei ===== */
-  html { background: #03060C; }
-  .sv-vid { position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; background: #03060C; }
-  .sv-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sv-vid-ui { position: absolute; z-index: 2; right: 40px; bottom: 34px; } .sv-vid-ui .cta { min-height: 44px; background: rgba(5,13,24,.78); }
+  /* el vídeo es veu sencer a qualsevol pantalla: mana l'alçada disponible sota la capçalera */
+  .sv-vid { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 88px 0 24px; }
+  .cine { width: min(100% - 48px, (100vh - 112px) * 16 / 9); width: min(100% - 48px, (100svh - 112px) * 16 / 9); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #050D18; box-shadow: 0 0 0 1px rgba(160,220,255,.4), 0 0 120px rgba(80,180,255,.3), 0 50px 120px rgba(1,6,14,.7); }
+  .cine video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .sv-vid-ui { position: absolute; z-index: 2; right: max(44px, calc(50vw - (100vh - 112px) * 8 / 9 + 20px)); bottom: 46px; } .sv-vid-ui .cta { min-height: 44px; background: rgba(5,13,24,.78); }
   .intro { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 9fr); gap: 30px 60px; align-items: end; align-content: end; padding: 0 0 clamp(60px, 10vh, 110px); }
   .intro h1 { font-size: clamp(56px, 11vw, 178px); line-height: .84; letter-spacing: -.05em; }
   .intro p { margin: 0 0 14px; max-width: 34ch; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.48; color: var(--text); }
@@ -213,7 +214,7 @@
   .log { list-style: none; margin: 26px 0 0 60px; padding: 0; min-height: 5.2em; font-size: 18px; line-height: 1.6; color: var(--text); } .log li:first-child { color: #fff; font-weight: 600; }
 
   @media (max-width: 960px) {
-    .sv-vid { height: auto; padding-top: 66px; } .sv-vid video { position: relative; height: auto; aspect-ratio: 16/9; } .sv-vid-ui { position: relative; right: auto; bottom: auto; padding: 14px 20px; }
+    .sv-vid { min-height: 0; padding: 86px 0 0; } .cine { width: calc(100% - 24px); border-radius: 12px; } .sv-vid-ui { position: relative; right: auto; bottom: auto; padding: 14px 20px; }
     .intro, .cap2, .web-h, .con-g, .man-g { grid-template-columns: minmax(0, 1fr); gap: 26px; } .intro { min-height: 0; padding: 46vh 0 50px; }
     .wide { width: calc(100% - 40px); } .svc { padding: 100px 0 50px; } .web-h { margin-bottom: 44px; } .web-h h2 { font-size: 58px; }
     .rz-h, .rz::before { display: none; } .mini { right: 0; } .rz { height: calc(560px * var(--s, 1)); overflow: hidden; border-radius: 14px; } .rz-in { width: var(--vw, 100%); height: 560px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
@@ -251,11 +252,11 @@
 
 <div class="fons" aria-hidden="true"><canvas id="llum"></canvas></div>
 <main>
-  <section class="sv-vid" aria-label="Vídeo de Nexmetis">
-    <video id="sv-video" poster="media/corp-poster.webp?v=2" muted playsinline loop preload="metadata">
+  <section class="sv-vid" aria-label="Vídeo de Nexmetis" data-llum="-.08 .3 70 .8 1; .12 .66 90 .9 1; .5 .5 120 .8 1; .88 .34 90 .9 1; 1.08 .72 80 .8 1; .6 .97 70 .8 1" data-llum-m="-.1 .5 30 .4 1">
+    <div class="cine"><video id="sv-video" poster="media/corp-poster.webp?v=2" muted playsinline loop preload="metadata">
       <source src="media/corp-1080.mp4?v=2" type="video/mp4" media="(min-width: 961px)">
       <source src="media/corp-720.mp4?v=5" type="video/mp4">
-    </video>
+    </video></div>
     <div class="sv-vid-ui">
       <button type="button" class="cta cta-sm" id="sv-sound" aria-pressed="false">Activar sonido</button>
     </div>

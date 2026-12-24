@@ -110,17 +110,22 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght@9..144,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght@9..144,400..700&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
 <link rel="stylesheet" href="nx-base.css">
 <link rel="stylesheet" href="nx-llum.css">
 <style>
   /* ===== Diseño web · les franges de llum de sempre, i la web que es dibuixa al davant ===== */
-  .sv-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #0B1A2A; }
-  .sv-bg::before { content: ''; position: absolute; inset: -6%; background: url('assets/servicios-bg.webp') center / cover no-repeat; animation: svDrift 40s ease-in-out infinite alternate; }
-  @keyframes svDrift { from { transform: scale(1); } to { transform: scale(1.08) translate3d(-2%, 1.5%, 0); } }
-  #sv-lines { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1200ms var(--ease); } #sv-lines.on { opacity: 1; }
-  /* ombra que segueix els textos: enfosqueix les franges només on hi ha lletra */
-  #ombra { position: absolute; inset: -90px; width: calc(100% + 180px); height: calc(100% + 180px); filter: blur(46px); }
+  html, body { background: #0A0A0A; }
+  .sv-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #0A0A0A url('assets/servicios-bg.webp') center / cover no-repeat; }
+  /* mateixa cinta, mateixa intensitat i mateix fons negre que la portada */
+  #sv-lines { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; } .sv-bg:has(#sv-lines.on) { background-image: none; } #sv-lines.on { opacity: .82; mix-blend-mode: screen; }
+
+  /* titulars amb el volum blau de «Rompamos los esquemas» */
+  main h1, main h2:not(.pla), .steps b { --d: .0075em; color: #FDFAF5; font-weight: 700;
+    text-shadow: var(--d) 0 #E3EAF8, calc(var(--d) * 2) 0 #CFDCF6, calc(var(--d) * 3) 0 #BACFF4, calc(var(--d) * 4) 0 #A5C1F2, calc(var(--d) * 5) 0 #90B3F0, calc(var(--d) * 6) .003em #7BA5EE, calc(var(--d) * 7) .003em #6798EB, calc(var(--d) * 8) .004em #548BE8, calc(var(--d) * 9) .004em #417EE4, calc(var(--d) * 10) .005em #2F72DF, .1em .06em .22em rgba(2,8,20,.6); letter-spacing: -.012em; }
+  /* halo fosc enganxat a la lletra petita: no es veu com una taca */
+  main p, main li, main figcaption, .say-t, .txt, .inc-list, summary, .price h3, .amt { text-shadow: 0 0 3px rgba(4,12,24,.85), 0 0 14px rgba(4,12,24,.8), 0 0 34px rgba(4,12,24,.7); }
+  .sheet *, .phone *, .st-talk p, .cap *, .pop * { text-shadow: none; }
   .sec { padding: clamp(110px, 18vh, 200px) 0; }
 
   /* ---------- 1 · una frase que dibuixa una web ---------- */
@@ -144,7 +149,7 @@
   .lab-go { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 20px; }
 
   .bench { grid-column: 2; grid-row: 1 / span 2; align-self: center; perspective: 1700px; margin-right: min(-60px, calc((1240px - 100vw) / 2 + 20px)); }
-  .tilt { position: relative; transform: rotateY(calc(-15deg + var(--rx, 0) * 7deg)) rotateX(calc(6deg - var(--ry, 0) * 5deg)) rotateZ(1.2deg); transform-style: preserve-3d; transition: transform 500ms var(--ease); }
+  .tilt { position: relative; margin-left: auto; max-width: calc((100vh - 250px) * 1.45); transform: rotateY(calc(-15deg + var(--rx, 0) * 7deg)) rotateX(calc(6deg - var(--ry, 0) * 5deg)) rotateZ(1.2deg); transform-style: preserve-3d; transition: transform 500ms var(--ease); }
   .sheet { position: relative; aspect-ratio: 16 / 11; background: #0A1C33; overflow: hidden; border-radius: 12px; }
   .tilt > .sheet { box-shadow: 0 0 0 1px rgba(160,220,255,.55), 0 0 90px rgba(80,180,255,.35), 0 50px 110px rgba(1,6,14,.65); }
   .phone { position: absolute; right: 7%; bottom: -17%; width: 21%; aspect-ratio: 9 / 18.4; background: #050D18; padding: 5px; border-radius: 24px; transform: translateZ(90px); box-shadow: 0 0 0 1px rgba(160,220,255,.5), 0 30px 60px rgba(1,6,14,.6); }
@@ -267,7 +272,7 @@
   .build { position: relative; height: 420vh; }
   .build-in { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; padding-top: 66px; overflow: clip; }
   .build-g { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); gap: 56px; align-items: center; }
-  .build h2 { font: 500 19px/1.3 var(--sans); letter-spacing: 0; color: var(--suau); }
+  .build h2 { font: 500 19px/1.3 var(--sans); letter-spacing: 0; color: #fff; text-shadow: 0 0 3px rgba(4,12,24,.9), 0 0 16px rgba(4,12,24,.9); }
   .steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
   .steps li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(26px); transition: opacity 320ms var(--ease), transform 620ms var(--ease), visibility 0s 320ms; }
   .steps li.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
@@ -275,7 +280,7 @@
   .steps span { display: block; margin-top: 20px; max-width: 26ch; font-size: 20px; line-height: 1.45; color: var(--text); }
   .bar4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 40px; max-width: 280px; }
   .bar4 i { height: 3px; border-radius: 3px; background: linear-gradient(#9BE2FF, #9BE2FF) 0 0 / calc(var(--k, 0) * 100%) 100% no-repeat, rgba(140,205,255,.28); }
-  .build-s { margin-right: min(-60px, calc((1240px - 100vw) / 2 + 24px)); perspective: 1800px; }
+  .build-s { justify-self: end; width: min(100%, (100vh - 190px) * 1.675); margin-right: min(-60px, calc((1240px - 100vw) / 2 + 24px)); perspective: 1800px; }
   .stage { position: relative; aspect-ratio: 1400 / 836; transform: rotateY(calc((1 - var(--f, 1)) * -20deg)) rotateX(calc((1 - var(--f, 1)) * 7deg)); }
   .stage > div, .stage > svg, .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .st-img { clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0 round 12px); overflow: hidden; border-radius: 12px; }
@@ -283,9 +288,9 @@
   .st-edge { left: var(--p, 0%) !important; width: 3px !important; top: -5% !important; height: 110% !important; background: #F2FBFF; box-shadow: 0 0 14px 3px #7FD4FF, 0 0 70px 16px rgba(60,160,255,.7); opacity: var(--eo, 0); }
   .st-wire { opacity: var(--wo, 0); background: rgba(6,18,33,.72); border-radius: 12px; overflow: visible; }
   .st-wire rect, .st-wire path, .st-wire line { fill: none; stroke: #9BE2FF; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
-  .st-wire g { filter: drop-shadow(0 0 5px rgba(80,180,255,.95)); }
+  .st-wire g { filter: url(#ma) drop-shadow(0 0 5px rgba(80,180,255,.95)); }
   .st-wire .d { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--wd, 0)); }
-  .st-wire text { font: 500 25px var(--sans); fill: #FDFAF5; opacity: var(--wt, 0); }
+  .st-wire text { font: italic 600 40px 'Cormorant Garamond', Georgia, serif; fill: #FDFAF5; opacity: var(--wt, 0); }
   .st-talk { opacity: var(--to, 1); }
   .st-talk p { position: absolute; margin: 0; padding: .7em 1em; border-radius: 1.1em 1.1em 1.1em .2em; font-size: clamp(17px, 1.9vw, 29px); font-weight: 500; line-height: 1.22; letter-spacing: -.01em; max-width: 14em; background: #FDFAF5; color: #071423; box-shadow: 0 24px 60px rgba(1,6,14,.5); transition: opacity 500ms var(--ease), transform 600ms var(--ease); }
   .st-talk p.you { background: #1764D8; color: #fff; border-radius: 1.1em 1.1em .2em 1.1em; }
@@ -318,10 +323,14 @@
 
   /* ---------- 4 · preus: la mida del dibuix és la mida de la feina ---------- */
   .prices { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: clamp(60px, 12vw, 190px); margin-top: 80px; align-items: end; }
-  .price svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 7px rgba(80,180,255,.9)); }
-  .price:first-child svg { max-width: 190px; }
-  .price svg rect, .price svg path { fill: none; stroke: #9BE2FF; stroke-width: 1.7; vector-effect: non-scaling-stroke; }
-  .price svg .f { fill: #F2FBFF; stroke: none; }
+  .shots { position: relative; height: clamp(230px, 24vw, 400px); perspective: 1500px; }
+  .shots img { position: absolute; bottom: 0; display: block; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(160,220,255,.4), 0 26px 60px rgba(1,6,14,.65); transition: transform 700ms var(--ease); }
+  .shots.una img { left: 0; width: auto; height: 100%; border-radius: 26px; border: 6px solid #050D18; object-fit: cover; object-position: top; aspect-ratio: 9/18; transform: rotate(-4deg); transform-origin: 50% 100%; }
+  .price:hover .shots.una img { transform: rotate(0) translateY(-6px); }
+  .shots.var img { width: 62%; aspect-ratio: 1400/836; object-fit: cover; object-position: top; transform-origin: 0 100%; }
+  .shots.var img:nth-child(1) { left: 34%; transform: translateY(-26%) rotate(5deg); } .shots.var img:nth-child(2) { left: 18%; transform: translateY(-12%) rotate(1.5deg); } .shots.var img:nth-child(3) { left: 0; transform: rotate(-2.5deg); }
+  .price:hover .shots.var img:nth-child(1) { transform: translate(7%, -32%) rotate(8deg); } .price:hover .shots.var img:nth-child(2) { transform: translate(3%, -16%) rotate(2.5deg); }
+  .eg { font-size: 15px !important; min-height: 0 !important; margin-top: 10px !important; color: var(--suau) !important; }
   .price h3 { margin-top: 46px; font-size: clamp(30px, 2.9vw, 44px); line-height: 1; }
   .amt { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 0; font-size: clamp(76px, 9.4vw, 150px); line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
   .amt small { font: 500 18px/1 var(--sans); letter-spacing: 0; color: var(--text); }
@@ -360,28 +369,30 @@
     .who { min-height: 0; }
     .bench { align-self: stretch; margin: 54px -6px 0 6px; perspective: 900px; } .tilt { transform: rotateY(-10deg) rotateX(4deg); }
     .phone { width: 27%; border-radius: 15px; padding: 3px; right: -2%; bottom: -16%; } .phone .sheet { border-radius: 12px; }
+    .tilt { max-width: none; } .build-s { width: auto; justify-self: stretch; }
     .bench-note { margin-top: 74px; }
-    .build-g { grid-template-columns: minmax(0, 1fr); gap: 40px; align-content: center; } .build-s { order: -1; margin: 0; }
+    .build-g { grid-template-columns: minmax(0, 1fr); gap: 40px; align-content: center; } .build-s { order: -1; margin: 0; min-width: 0; }
     .build h2 { font-size: 17px; } .steps { margin-top: 8px; } .steps b { font-size: 40px; } .steps span { margin-top: 12px; font-size: 18px; max-width: 32ch; min-height: 3em; } .bar4 { margin-top: 20px; }
     .build-cap { margin: 18px 0 0; max-width: none; font-size: 15px; }
     .st-phone { border-width: 4px; border-radius: 15px; width: 23% !important; left: -2% !important; } .st-wire text { font-size: 40px; } .st-talk p { font-size: 15px; max-width: 13.5em; }
     .inc, .faq, .prices { grid-template-columns: minmax(0, 1fr); gap: 34px; } .inc { margin-top: 34px; } .prices { gap: 76px; margin-top: 54px; }
     .proof { margin: 0; top: 78px; order: -1; z-index: 2; } .proof figcaption { margin: 0; padding: 12px 0; font-size: 15px; } .proof::before { content: ''; position: absolute; z-index: -1; inset: -14px -20px 0; background: #0A1B2F; }
-    .price:first-child svg { max-width: 130px; } .price p:not(.amt) { min-height: 0; }
+    .price p:not(.amt) { min-height: 0; }
     .wide { width: calc(100% - 40px); } .strips { flex-direction: column; height: auto; gap: 10px; margin-top: 36px; }
     .strip { flex: none; height: 78px; transition: height 600ms cubic-bezier(.22,1,.36,1); } .strip.on { height: 330px; } .strip .cap { padding: 14px 18px; } .strip .cap b { font-size: 23px; }
     .faq details p { padding-right: 20px; }
   }
-  @media (max-height: 780px) and (min-width: 961px) { .hero-in { padding-top: 92px; } .hero h1 { font-size: clamp(50px, 5.4vw, 82px); } .say { margin-top: 20px; } .say-t { font-size: 27px; } .who { margin-top: 12px; } .lab-go { margin-top: 10px; } }
+  @media (max-height: 820px) and (min-width: 961px) { .hero-in { padding-top: 104px; } .phone { bottom: -9%; width: 19%; } .hero h1 { font-size: clamp(50px, 5.4vw, 82px); } .say { margin-top: 20px; } .say-t { font-size: 27px; } .who { margin-top: 12px; } .lab-go { margin-top: 10px; } }
   @media (prefers-reduced-motion: reduce) {
-    .sv-bg::before { animation: none; }
-    .layer.paint { clip-path: none; } .layer.paint.on, .tilt, .steps *, .strip, .strip *, .proof-v *, .st-talk p, .inc-list * { transition: none !important; }
+    .layer.paint { clip-path: none; } .layer.paint.on, .tilt, .steps *, .strip, .strip *, .shots img, .proof-v *, .st-talk p, .inc-list * { transition: none !important; }
     .scan.on, .pg.wire, .pop { animation: none; }
   }
   /* sense JS o amb moviment reduït es veuen tots els passos i la web acabada */
   .stage { --p: 100%; --ph: 1; --to: 0; --wo: 0; --f: 1; }
   html:not(.anim) .build { height: auto; } html:not(.anim) .build-in { position: relative; height: auto; padding: 90px 0; }
   html:not(.anim) .steps { gap: 26px; } html:not(.anim) .steps li { grid-area: auto; opacity: 1; visibility: visible; transform: none; } html:not(.anim) .steps b { font-size: 34px; } html:not(.anim) .bar4 { display: none; }
+  .end { text-align: center; } .end h2 { font-size: clamp(54px, 9.6vw, 168px); line-height: .92; } .end-f { flex-direction: column; justify-content: center; margin-top: clamp(40px, 7vh, 70px); }
+  .st-wire .d { stroke-linecap: round; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -405,9 +416,9 @@
     <a class="mm-cta" href="index.html#nx-contacto">Contacto</a>
   </nav>
 
-<div class="sv-bg" aria-hidden="true"><canvas id="sv-lines"></canvas><canvas id="ombra"></canvas></div>
+<div class="sv-bg" aria-hidden="true"><canvas id="sv-lines"></canvas></div>
 <main>
-  <section class="hero">
+  <section class="hero" data-cinta=".2" data-cinta-m=".5">
     <div class="wrap hero-in">
       <h1>Diseño web en Badalona</h1>
       <form class="say" id="lab" autocomplete="off">
@@ -445,11 +456,11 @@
     </div>
   </section>
 
-  <section class="build" id="build" aria-labelledby="dw-como">
+  <section class="build" id="build" data-cinta=".78" data-cinta-m=".6" aria-labelledby="dw-como">
     <div class="build-in">
       <div class="wrap build-g">
         <div class="build-t">
-          <h2 id="dw-como">Cómo trabajamos</h2>
+          <h2 class="pla" id="dw-como">Cómo trabajamos</h2>
           <ol class="steps" id="steps">
             <li class="on"><b class="bod">Hablamos</b><span>Nos cuentas qué necesitas y qué quieres conseguir.</span></li>
             <li><b class="bod">Propuesta</b><span>Te enviamos qué incluye la web y el precio.</span></li>
@@ -467,7 +478,7 @@
               <p class="us">¿Y qué tiene que sentir?</p>
               <p class="you">Que ya está dentro del tablao.</p>
             </div>
-            <svg class="st-wire" viewBox="0 0 1400 836" aria-hidden="true"><g>
+            <svg class="st-wire" viewBox="0 0 1400 836" aria-hidden="true"><defs><filter id="ma" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g>
               <rect class="d" pathLength="1" x="2" y="2" width="1396" height="832" rx="16"/>
               <line class="d" pathLength="1" x1="0" y1="64" x2="1400" y2="64"/>
               <rect class="d" pathLength="1" x="195" y="15" width="158" height="34"/>
@@ -493,7 +504,7 @@
     </div>
   </section>
 
-  <section class="sec inc-s" aria-labelledby="dw-inc">
+  <section class="sec inc-s" data-cinta=".62" data-cinta-m=".9" aria-labelledby="dw-inc">
     <div class="wrap">
       <h2 id="dw-inc">Qué incluye</h2>
       <p class="lead">Toca cada punto y te lo enseñamos en una web que ya está publicada.</p>
@@ -521,28 +532,29 @@
     </div>
   </section>
 
-  <section class="sec" id="precios" aria-labelledby="dw-pre">
+  <section class="sec" id="precios" data-cinta=".7" data-cinta-m=".9" aria-labelledby="dw-pre">
     <div class="wrap">
       <h2 id="dw-pre">Precios</h2>
       <div class="prices">
         <article class="price">
-          <svg viewBox="0 0 300 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect x="1" y="1" width="112" height="198"/><rect class="f" x="13" y="15" width="62" height="11"/><path d="M13 38H96M13 47H80"/><rect x="13" y="62" width="88" height="52"/><path d="M13 128H96M13 137H88M13 146H70"/><rect class="f" x="13" y="166" width="46" height="16"/></svg>
+          <div class="shots una"><img src="assets/p/boda-m.webp" alt="Ejemplo de una sola página: una invitación de boda en el móvil" width="440" height="880" loading="lazy"></div>
           <h3>Landing page</h3>
           <p class="amt bod"><small>Desde</small> 150 € <small>+ IVA</small></p>
           <p>Una sola página con lo esencial: quién eres, qué ofreces, dónde estás y cómo contactarte. También para invitaciones de boda y celebraciones.</p>
         </article>
         <article class="price">
-          <svg viewBox="0 0 620 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect x="1" y="1" width="112" height="198"/><rect class="f" x="13" y="15" width="62" height="11"/><path d="M13 38H96M13 47H80"/><rect x="13" y="62" width="88" height="52"/><path d="M13 128H96M13 137H88"/><rect class="f" x="13" y="166" width="46" height="16"/><path d="M113 100H150M150 46V154M150 46H176M150 154H176M150 100H176"/><rect x="176" y="1" width="86" height="92"/><rect x="176" y="107" width="86" height="92"/><path d="M188 16H238M188 26H246M188 122H238M188 132H246"/><rect x="188" y="40" width="62" height="40"/><rect x="188" y="146" width="28" height="40"/><rect x="222" y="146" width="28" height="40"/><path d="M262 47H300M262 153H300M300 47V153M300 100H326"/><rect x="326" y="1" width="112" height="198"/><path d="M340 18H400M340 40H424M340 62H424M340 84H424M340 106H424M368 40V128M396 40V128M340 128H424M340 40V128M424 40V128"/><rect class="f" x="368" y="62" width="28" height="22"/><rect class="f" x="340" y="152" width="84" height="18"/><path d="M438 100H474"/><rect x="474" y="34" width="144" height="132"/><path d="M490 54H560M490 74H602M490 94H602M490 114H602"/><rect class="f" x="490" y="132" width="50" height="16"/></svg>
+          <div class="shots var"><img src="assets/p/feb-2.webp" alt="" width="1400" height="836" loading="lazy"><img src="assets/p/feb-3.webp" alt="" width="1400" height="836" loading="lazy"><img src="assets/p/feb-1.webp" alt="Ejemplo de web con varias secciones: Flamenco &amp; Events Barcelona, con reservas" width="1400" height="836" loading="lazy"></div>
           <h3>Web a medida</h3>
           <p class="amt bod"><small>Desde</small> 300 € <small>+ IVA</small></p>
           <p>Varias secciones y, si hace falta, módulos como reservas o área privada.</p>
+          <p class="eg">En la imagen, pantallas de Flamenco &amp; Events Barcelona.</p>
         </article>
       </div>
       <p class="note">El precio final depende de las horas y de los módulos que necesites. Te lo confirmamos en la propuesta, antes de empezar. Durante el proyecto hacemos reuniones de seguimiento.</p>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="dw-hechas">
+  <section class="sec" aria-labelledby="dw-hechas" data-cinta="1" data-cinta-m=".9">
     <div class="wrap wide">
       <h2 id="dw-hechas">Webs hechas en Badalona</h2>
       <p class="lead">Para comercios y restaurantes, entidades y asociaciones, profesionales y despachos, cooperativas y proyectos sociales.</p>
@@ -557,7 +569,7 @@
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="dw-faq">
+  <section class="sec" aria-labelledby="dw-faq" data-cinta="1.05" data-cinta-m="1.1">
     <div class="wrap faq">
       <h2 id="dw-faq">Preguntas frecuentes</h2>
       <div>
@@ -569,7 +581,7 @@
     </div>
   </section>
 
-  <section class="end" aria-labelledby="cb-h">
+  <section class="end" data-cinta=".1" data-cinta-m=".5" aria-labelledby="cb-h">
     <div class="wrap">
       <h2 id="cb-h">¿Hablamos de tu web?</h2>
       <div class="end-f">
@@ -734,27 +746,6 @@
     s.addEventListener('focus', function () { if (s.matches(':focus-visible')) open(s); });
     s.addEventListener('click', function (e) { if (!s.classList.contains('on')) { e.preventDefault(); open(s); } });
   });
-
-  /* ---------- ombra darrere dels textos ----------
-     Un llenç petit, difuminat pel CSS: hi pintem de fosc el lloc de cada text visible. */
-  (function () {
-    var c = $('ombra'), x = c.getContext('2d'), Q = 12, P = 90, last = '';
-    var E = [].slice.call(document.querySelectorAll('.hero h1, .say-t, .who, .lab-go, .bench-note, .build-t > h2, .steps b, .steps span, .bar4, .build-cap, .sec h2, .lead, .inc-list button, .proof figcaption, .price svg, .price h3, .amt, .price p, .note, .more, .faq details, .end h2, .end-f p'));
-    function paint() {
-      var W = innerWidth, H = innerHeight, k = '', R = [];
-      E.forEach(function (e) {
-        var b = e.getBoundingClientRect(); if (b.bottom < -120 || b.top > H + 120 || !b.width) return;
-        if (e.closest('.steps') && !e.closest('li.on') && !still) return;
-        var r = document.createRange(), t = b; if (e.tagName !== 'svg' && !e.matches('.lab-go, .bar4')) { r.selectNodeContents(e); t = r.getBoundingClientRect(); if (!t.width) t = b; }
-        R.push([t.left, t.top, t.width, t.height, e.tagName === 'svg' ? .6 : 1]);
-      });
-      k = R.map(function (r) { return r.map(function (v) { return Math.round(v); }).join(); }).join('|') + W + H; if (k === last) return; last = k;
-      c.width = Math.ceil((W + 2 * P) / Q); c.height = Math.ceil((H + 2 * P) / Q); x.fillStyle = '#071423';
-      R.forEach(function (r) { x.globalAlpha = .93 * r[4]; x.fillRect((r[0] + P - 62) / Q, (r[1] + P - 44) / Q, (r[2] + 124) / Q, (r[3] + 88) / Q); });
-    }
-    if (still) { paint(); addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); }
-    else (function f() { if (!document.hidden) paint(); requestAnimationFrame(f); })();
-  })();
 
   /* llum dels botons de vidre */
   document.addEventListener('pointermove', function (e) {
