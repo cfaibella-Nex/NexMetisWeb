@@ -76,8 +76,11 @@
   }, { passive: true });
   var t0 = performance.now(), live = true;
   document.addEventListener('visibilitychange', function () { live = !document.hidden; if (live) requestAnimationFrame(draw); });
+  var salt = false;
   function draw() {
     if (!live) return;
+    /* al mòbil, 30 fotogrames per segon: es veu igual i allibera la meitat de la gràfica */
+    if (mob && (salt = !salt)) { requestAnimationFrame(draw); return; }
     var tt = (performance.now() - t0) / 1000;
     if (mob) tp = [Math.sin(tt * 0.11) * 0.16, Math.cos(tt * 0.083) * 0.11];
     var to = 0, mid = window.innerHeight * .55;

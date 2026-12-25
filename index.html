@@ -146,13 +146,18 @@
 </script>
 
 <script src="./support.js"></script>
-<script src="./nx-gallery.js" defer></script>
-<script src="./nx-cases.js" defer></script>
+<script>if (matchMedia("(max-width: 900px)").matches) document.documentElement.classList.add("nx-m");</script>
+<link rel="stylesheet" href="./nx-mobil.css?v=1">
+<script src="./nx-mobil.js?v=1" defer></script>
+<script src="./nx-gallery.js?v=2" defer></script>
+<script src="./nx-cases.js?v=2" defer></script>
 <script src="./nx-menu.js" defer></script>
 <script>
 /* vores fosses: quan una escena fixada entra o surt de la pantalla, l'escena sencera
    es difumina per la vora en lloc de tallar en sec */
 (function () {
+  /* al mòbil cada escena fa una pantalla i les vores ja van fetes amb CSS */
+  if (document.documentElement.classList.contains('nx-m')) return;
   var sel = ['#nx2-turb-gl', '#nx-cases-gl', '#nx2-stage'], last = {};
   function tick() {
     var H = window.innerHeight;
@@ -196,7 +201,9 @@ document.addEventListener('pointermove', function (e) {
 <link href="https://fonts.cdnfonts.com/css/sreda" rel="stylesheet">
 <link href="https://fonts.cdnfonts.com/css/chalkduster" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Orbitron:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&family=Codystar:wght@300;400&family=Gochi+Hand&family=Walter+Turncoat&family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="preload" as="script" crossorigin="anonymous" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z">
+<link rel="preload" as="script" crossorigin="anonymous" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Orbitron:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&family=Walter+Turncoat&family=Caveat:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap">
 <style>
   html { background: #0A0A0A; overscroll-behavior-y: none; }
   body { margin: 0; background: #0A0A0A; -webkit-font-smoothing: antialiased; }
@@ -517,6 +524,66 @@ document.addEventListener('pointermove', function (e) {
   .nx-foot-bot { border-top: 1px solid rgba(255,255,255,.07); }
   .nx-foot-bot div { max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: #8A8279; }
   @media (max-width: 900px) { .nx-foot-in { grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 48px 24px 32px; } .nx-foot-in > div:first-child { grid-column: 1 / -1; } .nx-foot-bot div { padding: 18px 24px; } }
+
+  /* ── MÒBIL (html.nx-m, ≤900 px): cada escena una pantalla i avança sola ── */
+  #nx2-skip { display: none; }
+  html.nx-m #nx-load { display: none !important; }
+  html.nx-m #nx2-track { height: auto !important; }
+  html.nx-m #nx2-stage { position: relative !important; height: 100vh !important; height: 100svh !important; min-height: 560px; }
+  html.nx-m #nx2-hint1, html.nx-m #nx2-hint { display: none !important; }
+  html.nx-m header, html.nx-m #nx2-stage *, html.nx-m .nx-cta { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.nx-m header { background: rgba(8,12,20,.985) !important; }
+  html.nx-m #nx2-lines-all { mix-blend-mode: normal !important; }
+  html.nx-m #nx2-skip { all: unset; box-sizing: border-box; position: absolute; left: 20px; bottom: 24px; z-index: 13; display: inline-flex; align-items: center; min-height: 46px; padding: 0 8px; cursor: pointer;
+    font: 500 15px/1 'Archivo', system-ui, sans-serif; color: #EAF4FF; text-decoration: underline; text-decoration-color: rgba(127,196,255,.6); text-underline-offset: 5px; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+  html.nx-m #nx2-skip:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 2px; border-radius: 6px; }
+  html.nx-m #nx2-so { right: 20px !important; bottom: 24px !important; }
+  html.nx-m #nx2-below { gap: 28px !important; }
+  html.nx-m #nx2-ph2, html.nx-m #nx2-ph3, html.nx-m #nx2-particles, html.nx-m #nx2-scrim { transform: translateY(-9vh); transform: translateY(-9svh); }
+  html.nx-m #nx2-cta { gap: 12px !important; }
+
+  html.nx-m #nxs-track, html.nx-m.gal-on #nx-cases-track { height: auto; }
+  html.nx-m #nxs-stage { position: relative; height: 100vh; height: 100svh; min-height: 600px; display: flex; flex-direction: column; justify-content: space-between; padding: 88px 24px 18px; box-sizing: border-box; touch-action: pan-y; }
+  html.nx-m #nx2-turb-gl, html.nx-m #nx2-turb-leader, html.nx-m #nx-servicios nav { display: none !important; }
+  #nxs-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transition: transform 1400ms cubic-bezier(.16,1,.3,1); transform-origin: 50% 42.5%; }
+  html.nx-m #nx2-turb-veil { opacity: 1; background: linear-gradient(180deg, #03060C 0%, rgba(3,6,12,.72) 14%, rgba(3,6,12,.30) 34%, rgba(3,6,12,.18) 46%, rgba(3,6,12,.80) 66%, rgba(3,6,12,.96) 84%, #03060C 100%); }
+  html.nx-m #nxs-head { position: relative; left: auto; top: auto; transform: none; width: auto; order: 0; }
+  html.nx-m #nxs-head h2 { font-size: clamp(32px, 9vw, 52px); }
+  html.nx-m #nxs-head p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  html.nx-m #nx-servicios.nxt-on #nx2-turb-levels { position: relative; inset: auto; width: 100%; height: auto; order: 1; margin-top: auto; display: grid; }
+  html.nx-m #nx2-turb-levels > li { position: relative; grid-area: 1 / 1; bottom: auto; align-self: end; }
+  html.nx-m .nxt-name { font-size: clamp(34px, 9.6vw, 56px); }
+  html.nx-m .nxt-desc { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+  html.nx-m .nxt-cta { margin-top: 16px; min-height: 46px; box-sizing: border-box; }
+  html.nx-m #nxs-stage .nxa { position: relative; z-index: 4; order: 2; margin-top: 12px; }
+
+  html.nx-m.gal-on #nx-cases-stage { position: relative; height: 100vh; height: 100svh; min-height: 600px; }
+  html.nx-m #nx-cases-gl { touch-action: pan-y; }
+  html.nx-m.gal-on #nx-cases-stage::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 90px; z-index: 1; pointer-events: none; background: linear-gradient(#03060C, rgba(3,6,12,0)); }
+  html.nx-m.gal-on .nxp-bar { padding: 0 24px 18px; gap: 6px; }
+  html.nx-m .nxp-nav .nxp-btn, html.nx-m .nxp-count { display: none; }
+  html.nx-m.gal-on #nx-cases-stage::before { height: 230px; background: linear-gradient(#03060C 20%, rgba(3,6,12,.72) 62%, rgba(3,6,12,0)); }
+  html.nx-m.gal-on .nxp-sub { margin-top: 10px; color: #BBD9FF; }
+  html.nx-m .nxp-open, html.nx-m .nxp-all { padding: 12px 16px; margin-top: 14px; min-height: 46px; box-sizing: border-box; }
+  html.nx-m .nxp-all { margin-left: 6px; }
+  html.nx-m #nx-case-detail { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(3,6,12,.96); }
+  html.nx-m .nxd-close { position: fixed !important; top: 14px !important; right: 16px !important; z-index: 3; background: #0A1220 !important; }
+  @media (max-height: 700px) {
+    html.nx-m #nx2-chips { gap: 8px !important; }
+    html.nx-m #nx2-chips span { padding: 8px 14px !important; }
+    html.nx-m #nx2-cta a { padding: 13px 22px !important; }
+    html.nx-m #nx2-below { gap: 20px !important; }
+    html.nx-m #nx2-ph2, html.nx-m #nx2-ph3, html.nx-m #nx2-particles, html.nx-m #nx2-scrim { transform: translateY(-15vh); transform: translateY(-15svh); }
+    html.nx-m #nx2-skip { bottom: 10px; }
+    html.nx-m #nx2-so { bottom: 10px !important; }
+    html.nx-m.gal-on .nxp-sub { display: none; }
+    html.nx-m .nxp-title { font-size: 26px; }
+  }
+  /* sense WebGL o amb menys moviment: les fitxes de projecte es passen amb el dit */
+  html.nx-m:not(.gal-on) #nx-cases-track, html.nx-m:not(.gal-on) #nx-cases-stage { height: auto; min-height: 0; }
+  html.nx-m:not(.gal-on) #nx-cases-gl { display: none; }
+  html.nx-m:not(.gal-on) #nx-case-list { display: flex; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; gap: 14px; scrollbar-width: none; }
+  html.nx-m:not(.gal-on) #nx-case-list > li { flex: 0 0 300px !important; width: 300px !important; height: auto !important; margin: 0 !important; transform: none !important; position: static !important; scroll-snap-align: start; }
 </style>
 </helmet>
 
@@ -570,12 +637,13 @@ document.addEventListener('pointermove', function (e) {
     <div id="nx2-opaque" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; background: #0A0A0A; pointer-events: none;"></div>
 
     <div id="nx2-ph1" style="position: absolute; inset: 0; z-index: 3; overflow: hidden;">
-      <img id="nx2-hposter" src="media/hero-nm-poster.webp?v=2" alt="" width="1280" height="720" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; z-index: 1;">
-      <video id="nx2-hvideo" playsinline="playsinline" muted="muted" preload="auto" poster="media/hero-nm-poster.webp?v=2" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; z-index: 2;">
+      <picture><source srcset="media/hero-nm-m-poster.webp" media="(max-width: 900px) and (orientation: portrait)"><img id="nx2-hposter" src="media/hero-nm-poster.webp?v=2" alt="" width="1280" height="720" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; z-index: 1;"></picture>
+      <video id="nx2-hvideo" playsinline="playsinline" muted="muted" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; z-index: 2;">
+        <source src="media/hero-nm-m.mp4" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
         <source src="media/hero-nm-1080.mp4" type="video/mp4" media="(min-width: 961px)">
         <source src="media/hero-nm-720.mp4?v=2" type="video/mp4">
       </video>
-      <audio id="nx2-haudio" preload="auto" src="media/hero-nm-audio.m4a?v=2"></audio>
+      <audio id="nx2-haudio" preload="none" src="media/hero-nm-audio.m4a?v=2"></audio>
       <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(72% 62% at 50% 46%, transparent 0%, rgba(3,6,12,0.44) 62%, rgba(3,6,12,0.88) 100%);"></div>
 
       <div id="nx2-type" style="position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%); width: min(86vw, 1120px); text-align: center;">
@@ -600,6 +668,7 @@ document.addEventListener('pointermove', function (e) {
       </div>
     </div>
 
+    <button id="nx2-skip" type="button">Saltar intro</button>
     <button id="nx2-so" type="button" aria-pressed="false" data-cursor="Sonido" style="position: absolute; right: 32px; bottom: 30px; z-index: 13; display: none; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer; font: 600 15px/1 'Archivo', system-ui, sans-serif; color: #FDFAF5; background: rgba(5,12,24,0.78); border: 1px solid rgba(190,228,255,0.5);">Activar sonido</button>
 
     <div id="nx2-crack" aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; opacity: 0; pointer-events: none; background: url('assets/cracks-white.webp') center/cover no-repeat; mix-blend-mode: screen;"></div>
@@ -868,7 +937,7 @@ document.addEventListener('pointermove', function (e) {
     </div>
     <div id="nx-cases-track">
       <div id="nx-cases-stage" role="group" aria-roledescription="carrusel" aria-label="Proyectos">
-        <canvas id="nx-cases-gl" data-bg-video="./media/proyectos/adn.mp4" aria-hidden="true"></canvas>
+        <canvas id="nx-cases-gl" data-bg-video="./media/proyectos/adn.mp4" data-bg-video-m="./media/proyectos/adn-m.mp4" aria-hidden="true"></canvas>
         <p class="nxp-hint" aria-hidden="true">Desliza o arrastra para recorrer los proyectos</p>
         <div class="nxp-bar" aria-live="polite">
           <div>
@@ -985,6 +1054,8 @@ class Component extends DCLogic {
     this.names = ['Estrategia digital', 'Desarrollo web', 'Automatización', 'Inteligencia artificial', 'Evolución tecnológica'];
     this.alive = true;
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* mòbil: una pantalla per escena, tot avança per temps i no per scroll */
+    this.nxm = document.documentElement.classList.contains('nx-m');
     this.onScroll = () => { this.updateHero(); this.update(); this.updateCases(); this.updateGlyphs(); };
     this.ebFrame = this.ebFrame.bind(this);
     // audio needs a real user gesture: pre-create the context on the first one
@@ -998,9 +1069,11 @@ class Component extends DCLogic {
       audioEvents.forEach((ev) => document.removeEventListener(ev, this.armAudio));
     };
     audioEvents.forEach((ev) => document.addEventListener(ev, this.armAudio, { passive: true }));
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
-    window.addEventListener('resize', this.onScroll);
+    if (!this.nxm) {
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+      window.addEventListener('resize', this.onScroll);
+    }
     this.cur = { x: -100, y: -100, tx: -100, ty: -100 };
     const loop = () => {
       if (!this.alive) return;
@@ -1011,7 +1084,7 @@ class Component extends DCLogic {
       this.moveCursor();
       this.raf = requestAnimationFrame(loop);
     };
-    loop();
+    if (!this.nxm) loop();
     this.initIntro();
     this.initCursor();
     this.initReveal();
@@ -1941,7 +2014,7 @@ class Component extends DCLogic {
     const bar = document.getElementById('nx-load-bar');
     const num = document.getElementById('nx-load-num');
     if (!veil) return;
-    if (this.reduced || window.__nxIntroDone) {
+    if (this.reduced || this.nxm || window.__nxIntroDone) {
       veil.style.display = 'none';
       return;
     }
@@ -2341,6 +2414,7 @@ class Component extends DCLogic {
     let vVis = false;
     if (vsh) new IntersectionObserver((es) => { vVis = es[0].isIntersecting; }, { threshold: 0.2 }).observe(vsh);
 
+    if (this.nxm) { this.heroMobil(drawAll, drawBolts); this.initHero2Video(); return; }
     const loop = () => {
       this.h2Raf = requestAnimationFrame(loop);
       if (!this.alive) return;
@@ -2354,6 +2428,57 @@ class Component extends DCLogic {
     this.h2Raf = requestAnimationFrame(loop);
     this.initHero2Video();
     this.initFullscreen();
+  }
+
+  /* ---------- portada al mòbil ----------
+     Les mateixes escenes, però les mou un rellotge: el visitant no ha de baixar
+     cinc pantalles per arribar al missatge. Només dibuixa mentre es veu, a 30
+     fotogrames, i quan la seqüència acaba només queden els llamps. */
+  heroMobil(drawAll, drawBolts) {
+    const h = this.h2, all = document.getElementById('nx2-lines-all');
+    const v = document.getElementById('nx2-hvideo'), au = document.getElementById('nx2-haudio');
+    const skip = document.getElementById('nx2-skip');
+    const K = [[0, 0.09], [1.7, 0.34], [3.9, 0.50], [6.6, 0.82], [7.8, 0.955]], END = 7.8;
+    h.t = this.reduced ? END : 0; h.go = this.reduced;
+    const at = (t) => {
+      for (let k = 1; k < K.length; k++) if (t <= K[k][0]) {
+        const a = K[k - 1], b = K[k]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+      }
+      return K[K.length - 1][1];
+    };
+    let vis = true, last = 0, done = false, n = 0;
+    const label = () => { if (skip) skip.textContent = h.t >= END ? 'Ver otra vez' : 'Saltar intro'; };
+    if (skip) {
+      if (this.reduced) skip.style.display = 'none';
+      skip.addEventListener('click', () => {
+        if (h.t >= END) { h.t = 0; h.go = false; done = false; h.pOut = 0; this.heroReplay && this.heroReplay(); }
+        else { h.t = END; h.go = true; this.heroQuiet && this.heroQuiet(); }
+        label();
+      });
+    }
+    const tick = (now) => {
+      if (!vis || !this.alive) { this.h2Raf = 0; return; }
+      this.h2Raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; n++;
+      if (h.go && h.t < END) { h.t = Math.min(END, h.t + dt); if (h.t >= END) label(); }
+      h.pOut = h.go ? at(h.t) : 0;
+      const p = h.pOut;
+      if (!done) { this.heroPhase(); done = h.t >= END; }
+      if (n % 2) {
+        if (drawAll && p > 0.14) drawAll();
+        if (drawBolts && h.boltsOn) drawBolts();
+      }
+      if (p > 0.5 && p < 0.79) this.drawMorph();
+    };
+    const wake = () => { if (vis && !this.h2Raf) { last = performance.now(); this.h2Raf = requestAnimationFrame(tick); } };
+    new IntersectionObserver((e) => {
+      vis = e[e.length - 1].isIntersecting;
+      if (all) all.style.display = vis ? 'block' : 'none';
+      if (vis) { wake(); if (h.pOut < 0.2 && this.heroStarted && v) v.play().catch(() => {}); if (h.pOut < 0.2 && this.audioArmed && au) au.play().catch(() => {}); }
+      else { if (v) v.pause(); if (au) au.pause(); }
+    }, { threshold: 0.02 }).observe(h.track);
+    h.pOut = 0;
+    label(); wake();
   }
 
   /* ---------- titol en volum ---------- */
@@ -2526,7 +2651,7 @@ class Component extends DCLogic {
       const st = document.getElementById('nx2-stage');
       const W = st.clientWidth, H = st.clientHeight;
       if (!W || !H) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, this.nxm ? 1.5 : 2);
       cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
       const ctx = cv.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2580,7 +2705,7 @@ class Component extends DCLogic {
       this.buildEcho(rows);
 
       const below = document.getElementById('nx2-below');
-      if (below) below.style.marginTop = Math.round((this.lastBlockH || 140) / 2 + 48) + 'px';
+      if (below) below.style.marginTop = Math.round((this.lastBlockH || 140) / 2 + (this.nxm ? 26 : 48)) + 'px';
 
       this.morph = { ready: true, m: 0, N: N, pts: pts, cv: cv, ctx: ctx, W: W, H: H,
                      gcv: document.createElement('canvas') };
@@ -2591,7 +2716,12 @@ class Component extends DCLogic {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(build).catch(build);
     else build();
     let to = null;
-    window.addEventListener('resize', () => { clearTimeout(to); to = setTimeout(build, 220); });
+    let bw = window.innerWidth;
+    window.addEventListener('resize', () => {
+      /* al mòbil la barra del navegador canvia l'alçada en fer scroll: no cal refer res */
+      if (this.nxm && window.innerWidth === bw) return;
+      bw = window.innerWidth; clearTimeout(to); to = setTimeout(build, 220);
+    });
   }
 
   drawMorph() {
@@ -2615,6 +2745,7 @@ class Component extends DCLogic {
       ctx.fillRect(x - s / 2, y - s / 2, s, s);
     }
     ctx.globalAlpha = 1;
+    if (this.nxm) return;
     /* halo en una sola passada, no per particula */
     M.gctx.clearRect(0, 0, M.gcv.width, M.gcv.height);
     M.gctx.drawImage(M.cv, 0, 0, M.gcv.width, M.gcv.height);
@@ -2793,7 +2924,7 @@ class Component extends DCLogic {
       return el;
     });
 
-    const ECHOES = this.reduced ? 0 : (window.innerWidth <= 900 ? 4 : 9);
+    const ECHOES = this.reduced || this.nxm ? 0 : (window.innerWidth <= 900 ? 4 : 9);
     const OFFSET = 30, FADE = 0.72, BLUR = 3, LAG = 0.24;
     const FRONT = [234, 250, 255], TINT = [125, 211, 252];
     this.echoSets = [];
@@ -2872,7 +3003,7 @@ class Component extends DCLogic {
         }
       });
     };
-    this.echoRaf = requestAnimationFrame(tick);
+    if (!this.nxm) this.echoRaf = requestAnimationFrame(tick);
   }
 
   /* ---------- turbina 3D: columna de vidre i baixada pels 5 nivells ---------- */
@@ -2895,6 +3026,7 @@ class Component extends DCLogic {
     const stage = document.getElementById('nxs-stage');
     /* també amb menys moviment: el remolí només avança quan el visitant fa scroll */
     if (!ph2 || !cv || !track || !stage) return;
+    if (this.nxm) { this.serveisMobil(ph2, stage, cv); return; }
     const ctx = cv.getContext('2d', { alpha: false });
     if (!ctx) return;
 
@@ -3059,6 +3191,32 @@ class Component extends DCLogic {
     rail.forEach((b) => b.addEventListener('click', () => toLevel(+b.dataset.k)));
   }
 
+  /* Serveis al mòbil: una pantalla. El remolí és un vídeo curt en bucle (0,6 MB en
+     lloc de 157 imatges) i els quatre serveis van passant sols; amb el dit també. */
+  serveisMobil(sec, stage, cv) {
+    sec.classList.add('nxt-on');
+    document.documentElement.classList.add('nx-turb');
+    const v = document.createElement('video');
+    v.id = 'nxs-vid'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(v, cv);
+    const items = Array.from(document.querySelectorAll('#nx2-turb-levels > li'));
+    const show = (i) => {
+      items.forEach((li, k) => { li.classList.toggle('is-on', k === i); li.inert = k !== i; });
+      v.style.transform = 'scale(' + (1.02 + i * 0.16) + ') rotate(' + (i * 9) + 'deg)';
+    };
+    let loaded = false;
+    new IntersectionObserver((e) => {
+      const near = e[e.length - 1].isIntersecting;
+      if (near && !loaded) { loaded = true; v.src = 'media/servicios/remolino-m.mp4'; }
+      if (near && !this.reduced) v.play().catch(() => {}); else v.pause();
+    }, { threshold: 0.04 }).observe(sec);
+    v.poster = 'media/servicios/remolino-m.webp';
+    const go = () => window.nxAuto({ root: stage, host: stage, swipe: stage, n: items.length, ms: 6000, show, label: 'Servicios',
+      names: items.map((li) => li.querySelector('.nxt-name').textContent) });
+    if (window.nxAuto) go(); else { show(0); window.addEventListener('load', go, { once: true }); }
+  }
+
   /* ---------- hero: video de biblioteca + text a maquina ---------- */
 
   /* Muntatge v2 (des. 2026): sense fotogrames repetits i sense el pla de la
@@ -3076,8 +3234,11 @@ class Component extends DCLogic {
     if (!v || !tx) return;
 
     const TXT = 'Tareas repetitivas y monótonas, exceso de manualidades, sistemas de trabajo arcaicos…';
-    const START = 7.57, LOOP_IN = 7.87, CPS = 14;
-    let typed = -1, t0 = null;
+    /* el vídeo vertical del mòbil ja comença a la biblioteca, 4 s més endavant */
+    const OFF = this.nxm && window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches ? 4 : 0;
+    const START = 7.57 - OFF, LOOP_IN = 7.87 - OFF, CPS = this.nxm ? 21 : 14;
+    if (!this.nxm) { const a0 = document.getElementById('nx2-haudio'); if (a0) a0.preload = 'auto'; }
+    let typed = -1, t0 = null, begun = 0;
     /* en un equip lent el video pot arribar al final abans que el bucle el faci
        tornar enrere; sense aixo, play() tornava a comencar des de la facana */
     v.addEventListener('ended', () => { v.currentTime = LOOP_IN; v.play().catch(() => {}); });
@@ -3128,11 +3289,11 @@ class Component extends DCLogic {
          reiniciava tambe la musica i se sentia el salt just quan
          s'escrivien les lletres. */
       const au = document.getElementById('nx2-haudio');
-      if (au) { au.volume = 0.85; au.currentTime = 0; au.play().catch(() => {}); }
+      if (au) { au.volume = 0.85; au.currentTime = OFF; au.play().catch(() => {}); }
       v.muted = true;
       v.currentTime = 0;
       v.play().catch(() => {});
-      this.audioArmed = true;
+      this.audioArmed = true; this.heroStarted = true; begun = performance.now();
       soBtn();
     };
     /* Boto de so sempre a ma un cop fora la porta: qui ha baixat sense clicar
@@ -3151,7 +3312,7 @@ class Component extends DCLogic {
       if (!au) return;
       if (!this.audioArmed) {
         this.audioArmed = true; au.muted = false; au.volume = 0.85;
-        try { au.currentTime = Math.min(v.currentTime || 0, 12); } catch (e) {}
+        try { au.currentTime = Math.min((v.currentTime || 0) + OFF, 12); } catch (e) {}
         au.play().catch(() => {});
       } else au.muted = !au.muted;
       soBtn();
@@ -3171,7 +3332,26 @@ class Component extends DCLogic {
       v.muted = true;
       v.play().catch(() => {});
     };
-    window.addEventListener('scroll', skipGate, { passive: true });
+    if (!this.nxm) window.addEventListener('scroll', skipGate, { passive: true });
+    else {
+      /* al mòbil la porta s'obre sola: sense so, que els navegadors no el deixen
+         engegar sense un toc. Qui toca "Entrar" abans, el sent. */
+      this.heroQuiet = () => {
+        if (this.heroStarted) return;
+        this.heroStarted = true; begun = performance.now();
+        if (gate) { gate.style.opacity = '0'; gate.style.pointerEvents = 'none'; setTimeout(() => { gate.style.display = 'none'; }, 800); }
+        soBtn(); v.muted = true; v.play().catch(() => {});
+      };
+      this.heroReplay = () => {
+        t0 = null; typed = -1; tx.textContent = ''; begun = performance.now();
+        try { v.currentTime = 0; } catch (e) {}
+        v.play().catch(() => {});
+        const au = document.getElementById('nx2-haudio');
+        if (this.audioArmed && au) { try { au.currentTime = OFF; } catch (e) {} au.play().catch(() => {}); }
+      };
+      if (!this.reduced) setTimeout(this.heroQuiet, 2400);
+      else if (gate) gate.style.display = 'none';
+    }
 
     if (this.reduced) {
       tx.textContent = TXT;
@@ -3188,10 +3368,12 @@ class Component extends DCLogic {
 
       /* les mans segueixen teclejant: el bucle passa dins del mateix pla */
       if (t >= v.duration - 0.08) { try { v.currentTime = LOOP_IN; } catch (e) {} }
-      if (t < START) return;
+      /* si el mòbil no deixa reproduir el vídeo (estalvi de bateria), el text surt igual */
+      if (t < START && !(this.nxm && begun && performance.now() - begun > 6500)) return;
 
       if (t0 === null) t0 = performance.now();
       const n = Math.min(TXT.length, Math.floor((performance.now() - t0) / 1000 * CPS));
+      if (this.nxm && n >= TXT.length && !this.h2.go && performance.now() - t0 > TXT.length / CPS * 1000 + 900) this.h2.go = true;
       if (n !== typed) {
         if (n > typed && typed >= 0 && TXT[n - 1] !== ' ') key();
         typed = n;
@@ -3199,7 +3381,7 @@ class Component extends DCLogic {
       }
       if (cur) cur.style.display = n >= TXT.length ? 'none' : 'inline-block';
       /* el retol nomes apareix quan el text ja esta escrit */
-      if (hint && n >= TXT.length) hint.style.opacity = '1';
+      if (hint && !this.nxm && n >= TXT.length) hint.style.opacity = '1';
     };
     this.typeRaf = requestAnimationFrame(step);
   }
@@ -3283,7 +3465,7 @@ class Component extends DCLogic {
     if (!h) return 0;
     const r = h.track.getBoundingClientRect();
     const den = h.track.offsetHeight - window.innerHeight;
-    const p = Math.max(0, Math.min(1, den > 0 ? -r.top / den : 0));
+    const p = this.nxm ? (h.pOut || 0) : Math.max(0, Math.min(1, den > 0 ? -r.top / den : 0));
     const mp = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
 
     const a1 = 1 - mp(p, 0.10, 0.26);
@@ -3299,7 +3481,7 @@ class Component extends DCLogic {
        fotogrames que ningu veu */
     const hv = document.getElementById('nx2-hvideo');
     if (hv) {
-      hv.style.filter = 'brightness(' + (1 - mp(p, 0.14, 0.40) * 0.55).toFixed(2) +
+      if (!this.nxm) hv.style.filter = 'brightness(' + (1 - mp(p, 0.14, 0.40) * 0.55).toFixed(2) +
                         ') blur(' + (mp(p, 0.18, 0.44) * 7).toFixed(1) + 'px)';
       /* nomes s'atura quan el hero ja no es a pantalla: mentre es vegi,
          el video segueix sonant encara que la imatge estigui congelada */
@@ -3322,8 +3504,9 @@ class Component extends DCLogic {
     /* El so dispara un sol cop. El hero es escombrable endavant i enrere, i
        sense aixo el vidre petaria a cada passada. Es rearma nomes quan tornes
        clarament amunt, per si vols tornar a veure l'escena. */
-    if (p > 0.05 && !this.crashA) this.primeCrash();
-    if (tr > 0.18 && !this.crashFired) { this.crashFired = true; this.playCrashPair(); }
+    const crash = !this.nxm || this.audioArmed;
+    if (crash && p > 0.05 && !this.crashA) this.primeCrash();
+    if (crash && tr > 0.18 && !this.crashFired) { this.crashFired = true; this.playCrashPair(); }
     if (p < 0.10 && this.crashFired) { this.crashFired = false; }
     h.crack.style.opacity = (Math.sin(tr * Math.PI) * 0.9).toFixed(3);
     h.shards.style.opacity = (Math.sin(tr * Math.PI) * 0.75).toFixed(3);
@@ -3350,7 +3533,7 @@ class Component extends DCLogic {
     const bolts = document.getElementById('nx2-bolts');
     if (bolts) {
       const bk = mp(p, 0.78, 0.92) * (1 - mp(p, 0.985, 1));
-      bolts.style.opacity = bk.toFixed(3);
+      bolts.style.opacity = (this.nxm ? bk * 0.6 : bk).toFixed(3);
       h.boltsOn = bk > 0.02;
     }
     if (h.scrim) h.scrim.style.opacity = (pa * 0.92).toFixed(3);

@@ -147,6 +147,9 @@ void main(){
 
   function mount(o) {
     const { track, stage, canvas, cases, ui } = o;
+    /* auto (mòbil): la secció fa una pantalla i l'índex el mou el dit o el passi, no l'scroll.
+       El carrusel és circular, les textures són les targetes petites i el vídeo va a mida. */
+    const auto = !!o.auto;
     if (!track || !stage || !canvas || !cases || !cases.length) return null;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
@@ -162,12 +165,12 @@ void main(){
     const ub = U(PB, ['uT', 'uAsp', 'uShift', 'uVid', 'uVidOn', 'uVidAsp', 'uPan']);
 
     /* vídeo de fons opcional: <canvas data-bg-video="ruta.mp4"> */
-    let vid = null, vidTex = null, vidOn = 0, vidReady = false;
+    let vid = null, vidTex = null, vidOn = 0, vidReady = false, vidNew = true;
     if (canvas.dataset.bgVideo) {
       vid = document.createElement('video');
       vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'none';
       vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
-      vid.src = canvas.dataset.bgVideo;
+      vid.src = (auto && canvas.dataset.bgVideoM) || canvas.dataset.bgVideo;
       vidTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vidTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([3, 6, 12, 255]));
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -175,6 +178,8 @@ void main(){
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       vid.addEventListener('playing', () => { vidReady = true; });
+      /* al mòbil el fotograma només es puja a la gràfica quan n'hi ha un de nou */
+      if (auto && vid.requestVideoFrameCallback) { const nf = () => { vidNew = true; vid.requestVideoFrameCallback(nf); }; vid.requestVideoFrameCallback(nf); }
     }
 
     /* malla de la pantalla: 32x1 segments per corbar-la */
@@ -222,15 +227,15 @@ void main(){
         const ext = gl.getExtension('EXT_texture_filter_anisotropic');
         if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 8);
         T.aspect = img.naturalWidth / img.naturalHeight;
-        T.full = !!c.full;
+        T.full = !auto && !!c.full;
         T.readyAt = performance.now();
       };
-      img.src = c.full || c.img;
+      img.src = (!auto && c.full) || c.img;
     };
 
-    let W = 1, H = 1, dpr = 1;
+    let W = 1, H = 1, dpr = 1, scale = 1;
     const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, auto ? 1.5 : 2) * scale;
       const r = stage.getBoundingClientRect();
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -247,9 +252,9 @@ void main(){
     const t0 = performance.now();
     const io = new IntersectionObserver((e) => {
       visible = e[0].isIntersecting;
-      if (visible) { cases.forEach((_, i) => load(i)); if (!raf) raf = requestAnimationFrame(frame); }
+      if (visible) { if (!auto) cases.forEach((_, i) => load(i)); if (!raf) { lastF = performance.now(); raf = requestAnimationFrame(frame); } }
       if (vid) { if (visible) { const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } else vid.pause(); }
-    }, { rootMargin: '400px 0px' });
+    }, { rootMargin: auto ? '0px' : '400px 0px' });
     io.observe(track);
 
     const progress = () => {
@@ -257,7 +262,11 @@ void main(){
       const den = track.offsetHeight - innerHeight;
       return clamp(den > 0 ? -r.top / den : 0, 0, 1);
     };
+    const mod = (i) => ((i % N) + N) % N;
+    /* distància curta al voltant del cercle (només en mode auto) */
+    const relTo = (i, c) => { let d = i - c; if (auto) d -= N * Math.round(d / N); return d; };
     const scrollToIndex = (i) => {
+      if (auto) { target = Math.round(target) + Math.round(relTo(mod(i), Math.round(target))); return; }
       i = clamp(i, 0, N - 1);
       const den = track.offsetHeight - innerHeight;
       const top = track.getBoundingClientRect().top + scrollY;
@@ -267,8 +276,8 @@ void main(){
     addEventListener('scroll', onScroll, { passive: true });
 
     /* arrossegar = moure el scroll: un sol estat, sense desquadraments */
-    let drag = null, moved = 0;
-    const onDown = (e) => { drag = { x: e.clientX, y: e.clientY }; moved = 0; };
+    let drag = null, moved = 0, from = 0;
+    const onDown = (e) => { drag = { x: e.clientX, y: e.clientY }; moved = 0; from = Math.round(target); };
     const onMove = (e) => {
       const r = stage.getBoundingClientRect();
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
@@ -278,14 +287,23 @@ void main(){
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.abs(dx) < Math.abs(dy) && moved < 6) return;
       drag.x = e.clientX; drag.y = e.clientY; moved += Math.abs(dx);
+      if (auto) { target -= dx / (W * 0.55); e.preventDefault(); return; }
       const den = track.offsetHeight - innerHeight;
       scrollBy(0, (-dx / (W * 0.42)) * (den / (N - 1)));
       e.preventDefault();
     };
-    const onUp = () => { drag = null; };
+    const onUp = () => {
+      if (auto && drag && moved > 6) {
+        /* un gest curt ja passa al següent */
+        const d = target - from; target = Math.abs(d) > 0.12 ? (d > 0 ? Math.ceil(target - 0.02) : Math.floor(target + 0.02)) : from;
+        if (target !== from && ui.touched) ui.touched(mod(target));
+      }
+      drag = null;
+    };
     canvas.addEventListener('pointerdown', onDown);
     addEventListener('pointermove', onMove, { passive: false });
     addEventListener('pointerup', onUp);
+    if (auto) addEventListener('pointercancel', onUp);
 
     /* clic: pantalla activa → fitxa; lateral → hi anem */
     let projected = [];
@@ -299,7 +317,7 @@ void main(){
       const r = stage.getBoundingClientRect();
       const i = pick(e.clientX - r.left, e.clientY - r.top);
       if (i < 0) return;
-      if (i === Math.round(cur)) ui.open(i); else scrollToIndex(i);
+      if (i === mod(Math.round(cur))) ui.open(i); else { scrollToIndex(i); if (auto && ui.touched) ui.touched(i); }
     });
     canvas.addEventListener('mousemove', (e) => {
       const r = stage.getBoundingClientRect();
@@ -312,24 +330,26 @@ void main(){
       else if (e.key === 'Enter' || e.key === ' ') { ui.open(Math.round(cur)); e.preventDefault(); }
     });
 
-    const mob = () => W < 700;
-    let lastF = t0, frames = 0, acc = 0, tuned = false, scale = 1;
+    const mob = () => W < 700 || (auto && W < H * 1.1);
+    let lastF = t0, frames = 0, acc = 0, tuned = false;
 
+    let odd = false;
     function frame(now) {
       raf = visible ? requestAnimationFrame(frame) : 0;
       if (!visible) return;
+      /* quiet, 30 fotogrames per segon són de sobres */
+      if (auto && !drag && (odd = !odd) && Math.abs(target - cur) < 0.004) return;
       const dt = Math.min(0.05, (now - lastF) / 1000); const rawDt = now - lastF; lastF = now;
       const t = (now - t0) / 1000;
-      const p = progress();
-      target = p * (N - 1);
+      if (!auto) target = progress() * (N - 1);
       /* imant suau: quiet, l'índex s'assenta a la pantalla més propera */
       const idle = now - lastScrollT > 160 && !drag;
-      const goal = idle ? Math.round(target) * 0.85 + target * 0.15 : target;
+      const goal = auto ? target : idle ? Math.round(target) * 0.85 + target * 0.15 : target;
       cur += (goal - cur) * (1 - Math.exp(-dt * 7));
       hx += (hoverX - hx) * 0.06; hy += (hoverY - hy) * 0.06;
 
-      const k = clamp(Math.round(cur), 0, N - 1);
-      if (k !== lastActive) { lastActive = k; ui.active(k); }
+      const k = auto ? mod(Math.round(cur)) : clamp(Math.round(cur), 0, N - 1);
+      if (k !== lastActive) { lastActive = k; ui.active(k); if (auto) for (let j = -2; j < 4; j++) load(mod(k + j)); }
 
       const asp = W / H;
       const fov = mob() ? 0.95 : 0.62;
@@ -346,7 +366,8 @@ void main(){
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.useProgram(PB); gl.bindVertexArray(vaoB);
       gl.uniform1f(ub.uT, t); gl.uniform1f(ub.uAsp, asp); gl.uniform1f(ub.uShift, cur);
-      if (vid && vidReady && vid.readyState >= 2) {
+      if (vid && vidReady && vid.readyState >= 2 && (!auto || vidNew || !vid.requestVideoFrameCallback)) {
+        vidNew = false;
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, vidTex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid);
         vidOn = Math.min(1, vidOn + 0.03);
@@ -355,7 +376,7 @@ void main(){
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, vidTex);
         gl.uniform1i(ub.uVid, 1); gl.uniform1f(ub.uVidOn, vidOn);
         /* l'hèlix del vídeo llisca amb el carrusel: una hèlix que avança pel seu eix es veu girar */
-        gl.uniform1f(ub.uPan, clamp((cur - (N - 1) / 2) * 0.017, -0.072, 0.072));
+        gl.uniform1f(ub.uPan, auto ? Math.sin(cur * Math.PI * 2 / N) * 0.14 : clamp((cur - (N - 1) / 2) * 0.017, -0.072, 0.072));
         gl.uniform1f(ub.uVidAsp, vid.videoWidth ? vid.videoWidth / vid.videoHeight : 16 / 9);
         gl.activeTexture(gl.TEXTURE0);
       } else gl.uniform1f(ub.uVidOn, 0);
@@ -372,13 +393,13 @@ void main(){
       gl.useProgram(P); gl.bindVertexArray(vaoS);
       gl.uniformMatrix4fv(u.uVP, false, vp);
       gl.uniform3fv(u.uCam, cam); gl.uniform1f(u.uT, t);
-      const order = cases.map((_, i) => i).sort((a, b) => Math.abs(b - cur) - Math.abs(a - cur));
+      const order = cases.map((_, i) => i).sort((a, b) => Math.abs(relTo(b, cur)) - Math.abs(relTo(a, cur)));
       projected = [];
       /* les pantalles fan una hèlix al voltant de l'eix de l'ADN: cada projecte és
          un pas de la cadena, i en avançar el carrusel tota la cadena gira */
       const HX = mob() ? 1.0 : 1.3, HR = mob() ? 0.6 : 0.78, HA = 1.9;
       for (const i of order) {
-        const rel = i - cur;
+        const rel = relTo(i, cur);
         if (Math.abs(rel) > 2.9) continue;
         const ph = rel * HA;
         const act = Math.max(0, 1 - Math.abs(rel));

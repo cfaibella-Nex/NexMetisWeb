@@ -1,0 +1,28 @@
+/* nx-mobil.css — controls dels passis automàtics (nx-mobil.js) i files que es llisquen amb el dit */
+.nxa { display: flex; align-items: center; gap: 10px; width: 100%; }
+.nxa-bars { display: flex; flex: 1 1 auto; min-width: 0; gap: 4px; }
+.nxa button { all: unset; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nxa .nxa-b { position: relative; flex: 1 1 0; height: 36px; }
+.nxa-b::before, .nxa-b::after { content: ''; position: absolute; left: 0; right: 0; top: 17px; height: 3px; border-radius: 2px; background: var(--nxa-c, #7FC4FF); }
+.nxa-b::before { opacity: .28; }
+.nxa-b::after { transform: scaleX(0); transform-origin: 0 50%; }
+.nxa-b.is-past::after { transform: none; opacity: .6; }
+.nxa-b[aria-current]::after { animation: nxa-fill var(--nxa-ms, 5000ms) linear both paused; }
+.nxa.is-run .nxa-b[aria-current]::after { animation-play-state: running; }
+.nxa.is-off .nxa-b[aria-current]::after { animation: none; transform: none; }
+.nxa .nxa-pp { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--nxa-c, #7FC4FF); }
+.nxa-pp svg { width: 20px; height: 20px; }
+.nxa button:focus-visible { outline: 2px solid var(--nxa-c, #7FC4FF); outline-offset: 2px; }
+@keyframes nxa-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .nxa .nxa-b[aria-current]::after { animation: none; transform: none; } }
+
+/* fila lliscable: les targetes surten per la dreta i es passen amb el dit */
+@media (max-width: 760px) {
+  .nx-swipe { display: flex !important; flex-wrap: nowrap !important; gap: 14px !important; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(var(--nx-pad, 24px) * -1) !important; padding-inline: var(--nx-pad, 24px) !important; scroll-padding-inline: var(--nx-pad, 24px); }
+  .nx-swipe::-webkit-scrollbar { display: none; }
+  .nx-swipe > * { flex: 0 0 var(--nx-w, 82%) !important; min-width: 0; scroll-snap-align: start; }
+}
+
+/* mòbil: capçalera sense desenfocament (era una de les capes que més costava) */
+.nx-m header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(6,13,24,.985) !important; }

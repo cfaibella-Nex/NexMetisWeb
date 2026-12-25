@@ -266,8 +266,23 @@
     .duo-l { grid-template-columns: minmax(0, 1fr); gap: 20px; } .jo { grid-template-columns: minmax(0, 1fr); margin: 70px -20px 0; padding: 40px 20px 34px; border-radius: 0; } .jo dl div { grid-template-columns: 6em 1fr; gap: 4px 14px; } .jo dt { font-size: 19px; }
   }
   @media (prefers-reduced-motion: reduce) { .duo *, .duo.go * { animation: none !important; transition: none !important; } }
+
+  /* mòbil: notes, vídeo i web en fila; menys aire entre serveis */
+  .nx-m .intro { padding: 20vh 0 20px; } .nx-m .svc { padding: 64px 0 24px; } .nx-m ul.has { font-size: 16px; line-height: 1.4; gap: 5px 24px; } .nx-m .web-h ul.has { gap: 5px; } .nx-m .web-h { margin-bottom: 30px; } .nx-m .web-h h2 { font-size: 50px; }
+  .nx-m .con-g { margin-top: 28px; gap: 22px; } .nx-m .plan small { margin-top: 12px; } .nx-m .ph { padding-top: 14px; } .nx-m .ph li { font-size: 18px; }
+  .nx-m .notes, .nx-m .duo, .nx-m .duo-l { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -20px; padding: 18px 20px 26px; scroll-padding-inline: 20px; }
+  .nx-m .notes::-webkit-scrollbar, .nx-m .duo::-webkit-scrollbar, .nx-m .duo-l::-webkit-scrollbar { display: none; }
+  .nx-m .notes > * { flex: 0 0 56%; scroll-snap-align: start; } .nx-m .nt { --dx: 0px !important; --dy: 0px !important; }
+  .nx-m .duo { gap: 22px; align-items: center; margin-top: 8px; } .nx-m .reel { flex: 0 0 226px; margin: 0; scroll-snap-align: center; box-shadow: 0 0 0 1px rgba(160,220,255,.4); } .nx-m .wb { flex: 0 0 84%; scroll-snap-align: center; box-shadow: 0 0 0 1px rgba(160,220,255,.4); }
+  .nx-m .duo-l { margin-top: 0; padding-block: 6px 10px; } .nx-m .duo-l > p { flex: 0 0 78%; scroll-snap-align: start; } .nx-m .jo { margin-top: 28px; }
+  .nx-m .row { margin-top: 28px; } .nx-m .flow { margin-top: 44px; } .nx-m .flow li { min-height: 126px; padding-bottom: 14px; }
+  .nx-m .sub { margin-top: 26px; } .nx-m .shop { aspect-ratio: 5 / 5; } .nx-m .log { min-height: 3.4em; margin-top: 16px; } .nx-m .vs-h { margin-top: 26px; } .nx-m .end { padding: 56px 0; }
+  .nx-m .wb { aspect-ratio: 4 / 5.2; } .nx-m .wb-t p { font-size: 30px; } .nx-m .wb-f { bottom: 56%; } .nx-m .rz { height: calc(500px * var(--s, 1)); } .nx-m .rz-in { height: 500px; }
+  .nx-m .jo { padding: 34px 20px 26px; gap: 26px; } .nx-m .jo dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 18px; } .nx-m .jo dl div { display: block; padding: 12px 0 0; } .nx-m .jo dt { margin-bottom: 4px; } .nx-m .jo dd { margin: 0; font-size: 16px; line-height: 1.4; }
+  .nx-m ul.has { color: #E6F1FB; }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="nx-mobil.css?v=1">
+<script>document.documentElement.classList.add('js'); if (matchMedia('(max-width: 760px)').matches) document.documentElement.classList.add('nx-m');</script>
 </head>
 <body>
 <header>
@@ -293,6 +308,7 @@
 <main>
   <section class="sv-vid" aria-label="Vídeo de Nexmetis" data-llum="-.08 .3 70 .8 1; .12 .66 90 .9 1; .5 .5 120 .8 1; .88 .34 90 .9 1; 1.08 .72 80 .8 1; .6 .97 70 .8 1" data-llum-m="-.1 .5 30 .4 1">
     <div class="cine"><video id="sv-video" poster="media/corp-poster.webp?v=2" muted playsinline loop preload="metadata">
+      <source src="media/corp-480.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="media/corp-1080.mp4?v=2" type="video/mp4" media="(min-width: 961px)">
       <source src="media/corp-720.mp4?v=5" type="video/mp4">
     </video></div>
@@ -471,6 +487,7 @@
 </footer>
 
 <script src="nx-llum.js"></script>
+<script src="nx-mobil.js?v=1"></script>
 <script src="nx-menu.js"></script>
 <script src="nx-cursor.js"></script>
 <script>
@@ -572,16 +589,24 @@
 
   /* 5 · el mateix producte al vídeo i a la web */
   var du = $('duo'), vb = [].slice.call(document.querySelectorAll('.vs button')), vt = [], mt = false, VS = [['tulipanes', 'Tulipanes', 'los tulipanes.', '50% 50%', 'Los'], ['puesto', 'Ranúnculos', 'los ranúnculos.', '22% 50%', 'Los'], ['ramo', 'Rosas', 'las rosas.', '32% 50%', 'Las']];
+  /* al mòbil: notes, vídeo i web en fila; del vídeo a la web s'hi passa sol */
+  var fila = null;
+  if (document.documentElement.classList.contains('nx-m') && window.nxFila) {
+    nxFila(document.querySelector('.notes'), { auto: false, label: 'Situaciones' });
+    fila = nxFila(du, { auto: false, label: 'Del vídeo a la web', names: ['El vídeo', 'La web'], show: function () {} });
+    nxFila(document.querySelector('.duo-l'), { auto: false, label: 'Quién hace qué' });
+  }
   function foto(id, v) { $(id).src = 'assets/dw/flor-' + v[0] + '.webp'; $(id).style.objectPosition = v[3]; }
   function text(v) { $('wb-n').textContent = v ? v[1] : 'Flores de temporada'; $('wb-s').textContent = (v ? v[4] + ' del vídeo. ' : '') + 'Encarga hoy y recoge mañana en la tienda.'; }
   function promo(i) {
     var v = VS[i], ara = $('wb-i').getAttribute('src'), pos = $('wb-i').style.objectPosition;
-    vt.forEach(clearTimeout); vt = []; foto('rl-i', v); $('rl-n').textContent = v[2]; vb.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    vt.forEach(clearTimeout); vt = []; if (fila) fila.go(0, true); foto('rl-i', v); $('rl-n').textContent = v[2]; vb.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     if (still) { foto('wb-i', v); text(v); return; }
     /* la web es queda com estava fins que hi arriba la visita del vídeo */
     if (promo.fet && !du.classList.contains('esp')) { $('wb-o').src = ara; $('wb-o').style.objectPosition = pos; }
     promo.fet = true; du.classList.remove('go', 'obre'); du.classList.add('esp'); foto('wb-i', v); void du.offsetWidth; du.classList.add('go');
     vt.push(setTimeout(function () { window.nxLlum && nxLlum.corre(du.querySelector('.reel'), du.querySelector('.wb'), 1100); }, 2900));
+    if (fila) vt.push(setTimeout(function () { fila.go(1, true); }, 3050));
     vt.push(setTimeout(function () { text(v); du.classList.remove('esp'); du.classList.add('obre'); }, 3600)); vt.push(setTimeout(function () { du.classList.remove('go'); }, 5400));
   }
   vb.forEach(function (b, i) { b.addEventListener('click', function () { mt = true; promo(i); $('vs-l').textContent = 'Vídeo y web de ejemplo con ' + VS[i][1].toLowerCase() + '.'; }); });

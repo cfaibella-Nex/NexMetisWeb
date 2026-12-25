@@ -169,8 +169,23 @@
     .pub-g { gap: 34px; } .pub-g li + li .paso { padding-left: 0; } .agenda, .xat { margin: 0; } .agenda { padding: 24px 20px; } .xat { min-height: 0; max-width: 340px; margin-inline: auto; width: 100%; box-sizing: border-box; } .pub-fi .btn { justify-self: start; }
   }
   @media (prefers-reduced-motion: reduce) { .nova, .ac, .bo { transition: none !important; } }
+
+  /* mòbil: webs en carrusel, demo i eines en fila */
+  .nx-m .idx { padding: 88px 0 34px; } .nx-m .names { margin-top: 16px; } .nx-m .names a { font-size: 27px; padding: 8px 0; line-height: 1.05; }
+  .nx-m .pj-car { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; } .nx-m .pj-car::-webkit-scrollbar { display: none; }
+  .nx-m .pj-car > .pj { flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 44px 0 20px; align-items: start; scroll-snap-align: start; scroll-snap-stop: always; }
+  .nx-m .pj .d { margin-top: 14px; font-size: 17px; } .nx-m .pj h2 { font-size: 38px; } .nx-m .acts { margin-top: 18px; } .nx-m .pj-car .edge { gap: 26px; } .nx-m .p-can .view { margin-top: 34px; } .nx-m .p-can .d { padding: 0; }
+  .nx-m .nx-fila-c { --nxa-c: currentColor; } .nx-m .pj-c { padding: 0 20px 18px; }
+  .nx-m .p-com { padding: 56px 0; } .nx-m .p-com .view { margin-top: 24px; } .nx-m .pub { margin-top: 40px; }
+  .nx-m .pub-g, .nx-m .own ul { display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 20px -20px 0; padding: 0 20px 26px; scroll-padding-inline: 20px; }
+  .nx-m .pub-g::-webkit-scrollbar, .nx-m .own ul::-webkit-scrollbar { display: none; }
+  .nx-m .pub-g > li, .nx-m .own li { flex: 0 0 88%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; } .nx-m .own li { flex-basis: 82%; align-content: start; border: 0; padding: 0; } .nx-m .own img { order: -1; }
+  .nx-m .pub-fi { margin-top: 18px; } .nx-m .pub-fi p { font-size: 18px; } .nx-m .tauler { padding: 20px; box-shadow: none; } .nx-m .agenda, .nx-m .xat { box-shadow: 0 6px 18px rgba(11,42,28,.14); }
+  .nx-m .p-boda { padding: 48px 0; } .nx-m .p-boda .wrap { gap: 30px; } .nx-m .inv { zoom: .86; } .nx-m .own { padding: 54px 0 34px; } .nx-m .end .wrap { padding: 54px 0; }
+  .nx-m .pj { grid-template-columns: minmax(0, 1fr); } .nx-m .pj-c { transition: background-color 500ms var(--ease); } .nx-m .pub h3 { font-size: 30px; }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="nx-mobil.css?v=1">
+<script>document.documentElement.classList.add('js'); if (matchMedia('(max-width: 760px)').matches) document.documentElement.classList.add('nx-m');</script>
 </head>
 <body>
 <header>
@@ -424,6 +439,7 @@
   <div class="nx-foot-bot"><div><span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span><span>08912 Badalona</span></div></div>
 </footer>
 
+<script src="nx-mobil.js?v=1"></script>
 <script src="nx-menu.js"></script>
 <script src="nx-cursor.js"></script>
 <script>
@@ -438,13 +454,27 @@
   /* l'ambient: mana la secció que creua el mig de la pantalla */
   var secs = [].slice.call(document.querySelectorAll('[data-b]')), cur = null, q = false, phones = [].slice.call(document.querySelectorAll('.pj .ph'));
   function tint(s) { B.setProperty('--pb', s.getAttribute('data-b')); B.setProperty('--pf', s.getAttribute('data-f')); }
+  /* al mòbil les cinc webs van en un carrusel que passa sol: una pantalla en lloc de cinc */
+  var car = null, carOn = null, pas = null, KEY = ['feb', 'abd', 'nex', 'can', 'mor'];
   function tick() {
     q = false; var m = window.innerHeight * .55, i, r;
-    for (i = 0; i < secs.length; i++) { r = secs[i].getBoundingClientRect(); if (r.top <= m && r.bottom > m) { if (cur !== secs[i]) { cur = secs[i]; tint(cur); } break; } }
+    for (i = 0; i < secs.length; i++) { if (car && secs[i] !== carOn && secs[i].parentNode === car) continue; r = secs[i].getBoundingClientRect(); if (r.top <= m && r.bottom > m) { if (cur !== secs[i]) { cur = secs[i]; tint(cur); } break; } }
     if (!still) phones.forEach(function (p) { var b = p.parentNode.getBoundingClientRect(); if (b.bottom < -200 || b.top > window.innerHeight + 200) return; var k = (b.top + b.height / 2 - window.innerHeight / 2) / window.innerHeight; p.style.setProperty('--py', (Math.max(-1, Math.min(1, k)) * 60).toFixed(1) + 'px'); });
   }
   function on() { if (!q) { q = true; requestAnimationFrame(tick); } }
-  window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); tick();
+  window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on);
+  if (document.documentElement.classList.contains('nx-m') && window.nxFila) {
+    car = document.createElement('div'); car.className = 'pj-car'; car.id = 'webs'; $('feb').before(car);
+    KEY.forEach(function (k) { var s = $(k); s.style.setProperty('background', s.getAttribute('data-b')); s.style.color = s.getAttribute('data-f'); s.style.setProperty('--pb', s.getAttribute('data-b')); s.style.setProperty('--pf', s.getAttribute('data-f')); car.appendChild(s); });
+    carOn = $('feb');
+    pas = nxFila(car, { ms: 5600, cls: 'pj-c', label: 'Webs', names: KEY.map(function (k) { return $(k).querySelector('h2').textContent; }), show: function (i) { carOn = $(KEY[i]); var c = document.querySelector('.pj-c'); if (c) { c.style.background = carOn.getAttribute('data-b'); c.style.color = carOn.getAttribute('data-f'); } on(); } });
+    pas.el.parentNode.style.background = carOn.getAttribute('data-b'); pas.el.parentNode.style.color = carOn.getAttribute('data-f');
+    var salta = function (k, suau) { var i = KEY.indexOf(k); if (i < 0) return false; window.scrollTo({ top: car.getBoundingClientRect().top + window.scrollY - 62, behavior: suau && !still ? 'smooth' : 'auto' }); pas.go(i, true); return true; };
+    $('names').addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && salta(a.getAttribute('data-k'), true)) e.preventDefault(); });
+    if (location.hash) setTimeout(function () { if (!salta(location.hash.slice(1))) { var d = $(location.hash.slice(1)); if (d) d.scrollIntoView(); } }, 60);
+    nxFila(document.querySelector('.own ul'), { auto: false, label: 'Herramientas', names: ['NexlicitIA', 'Portal Corporativo', 'TraçaNex'] });
+  }
+  tick();
 
   /* índex: el nom que toques tenyeix la pàgina i ensenya la web */
   var peek = [].slice.call($('peek').children), names = $('names');
@@ -514,11 +544,18 @@
     var l = tria(), nom = l.querySelector('span').firstChild.textContent, quan = l.querySelector('small').textContent, src = l.querySelector('img').getAttribute('src');
     c.querySelector('img').src = $('pub-i').src = src; c.querySelector('b').textContent = $('pub-t').textContent = nom; c.querySelector('small').textContent = quan; return nom;
   }
+  /* al mòbil els tres passos van en fila i la demo hi passa sola */
+  var fila = document.documentElement.classList.contains('nx-m') && window.nxFila ? nxFila(document.querySelector('.pub-g'), { auto: false, label: 'Pasos', names: ['Lo escribes una vez', 'Sale en la agenda', 'Compartes el enlace y se apuntan'] }) : null;
   function luego(ms, fn) { tm.push(setTimeout(fn, ms)); }
   function publica() {
     tm.forEach(clearTimeout); tm = []; pub.setAttribute('data-s', 0); plazas(10); var nom = omple(); b.textContent = 'Publicada';
     if (still) { pub.setAttribute('data-s', 4); plazas(3); }
     else {
+      if (fila) {
+        pub.getBoundingClientRect(); luego(250, function () { fila.go(1, true); }); luego(1000, function () { pub.setAttribute('data-s', 1); });
+        luego(3000, function () { fila.go(2, true); }); luego(3800, function () { pub.setAttribute('data-s', 2); }); luego(5000, function () { pub.setAttribute('data-s', 3); }); luego(6200, function () { pub.setAttribute('data-s', 4); plazas(3); }); luego(7400, function () { b.textContent = 'Publicar otra vez'; });
+        $('pub-l').textContent = nom + ': publicada en la agenda y compartida con el grupo.'; return;
+      }
       pub.getBoundingClientRect(); luego(60, function () { pub.setAttribute('data-s', 1); });
       luego(1300, function () { pub.setAttribute('data-s', 2); });
       luego(2500, function () { pub.setAttribute('data-s', 3); plazas(9); });
@@ -528,7 +565,7 @@
     luego(still ? 0 : 6200, function () { b.textContent = 'Publicar otra vez'; });
     $('pub-l').textContent = nom + ': publicada en la agenda y compartida con el grupo.';
   }
-  f.addEventListener('submit', function (e) { e.preventDefault(); tocat = true; publica(); if (window.innerWidth <= 960) document.querySelector('.pub .pb').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); });
+  f.addEventListener('submit', function (e) { e.preventDefault(); tocat = true; publica(); if (window.innerWidth <= 960 && !fila) document.querySelector('.pub .pb').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); });
   f.addEventListener('change', function () { tocat = true; tm.forEach(clearTimeout); tm = []; pub.setAttribute('data-s', 0); b.textContent = 'Publicar'; });
   $('pub-go').addEventListener('click', function () { try { sessionStorage.setItem('nx-idea', 'Necesito un espacio para publicar información y compartirla.\nQué publicaría: \nQuién lo vería: \n'); } catch (err) {} });
   /* la primera vegada es publica sola en arribar-hi */

@@ -436,8 +436,26 @@
   html:not(.anim) .steps { gap: 26px; } html:not(.anim) .steps li { grid-area: auto; opacity: 1; visibility: visible; transform: none; } html:not(.anim) .steps b { font-size: 34px; } html:not(.anim) .bar4 { display: none; }
   .end { text-align: center; } .end h2 { font-size: clamp(54px, 9.6vw, 168px); line-height: .92; } .end-f { flex-direction: column; justify-content: center; margin-top: clamp(40px, 7vh, 70px); }
   .st-wire .d { stroke-linecap: round; }
+
+  /* ---------- mòbil: menys scroll; el que era alt va sol o es passa amb el dit ---------- */
+  .nx-m .sec { padding: 64px 0; } .nx-m .lead { margin-top: 14px; }
+  .nx-m .hero-in { padding: 92px 0 40px; } .nx-m .bench { margin-top: 38px; }
+  .nx-m .build, .nx-m .build-in { height: auto; } .nx-m .build-in { position: relative; padding: 40px 0 20px; }
+  .nx-m .bar4 { display: none; } .nx-m .build-t .nxa { margin-top: 14px; } .nx-m .build-cap { margin-top: 8px; }
+  .nx-m .build-g { gap: 48px; } .nx-m .build-t { display: flex; flex-direction: column; } .nx-m .build-cap { order: 3; } .nx-m .build-t .nxa { order: 2; }
+  .nx-m .inc { gap: 0; margin-top: 24px; } .nx-m .proof { position: relative; top: 0; } .nx-m .proof::before { display: none; }
+  .nx-m .inc-list button[aria-pressed=false] { display: none; } .nx-m .inc-list button { padding: 4px 0 0; cursor: default; } .nx-m .inc-list { min-height: 124px; align-content: start; } .nx-m .proof figcaption { min-height: 4.4em; box-sizing: border-box; }
+  .nx-m .prices, .nx-m .strips { display: flex; flex-direction: row; align-items: stretch; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 26px -20px 0; padding: 0 20px; scroll-padding-inline: 20px; }
+  .nx-m .prices::-webkit-scrollbar, .nx-m .strips::-webkit-scrollbar { display: none; }
+  .nx-m .prices > *, .nx-m .strips > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
+  .nx-m .prices { padding-top: 40px; margin-top: 0; } .nx-m .shots { height: 190px; } .nx-m .price h3 { margin-top: 26px; } .nx-m .amt { font-size: 72px; } .nx-m .price p:not(.amt) { margin-top: 12px; font-size: 17px; }
+  .nx-m .note { margin-top: 16px; font-size: 16px; }
+  .nx-m .strips > * { height: 400px; flex-basis: 76%; } .nx-m .strip .desk { display: none; } .nx-m .strip img { object-position: top !important; } .nx-m .strip .cap { transform: none; padding: 14px 18px 16px; } .nx-m .strip .cap b { font-size: 22px; } .nx-m .strip .cap span { font-size: 15px; min-height: 4.2em; }
+  .nx-m .space { margin-top: 40px; gap: 12px; } .nx-m .faq { gap: 20px; } .nx-m .faq summary { padding: 11px 0; font-size: 21px; } .nx-m .end { padding: 56px 0; }
+  .t-m { display: none; } .nx-m .t-m { display: inline; } .nx-m .t-d { display: none; } .nx-m .strip .cap b { white-space: normal; min-height: 2.2em; display: flex; align-items: end; }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="nx-mobil.css?v=1">
+<script>document.documentElement.classList.add('js'); if (matchMedia('(max-width: 760px)').matches) document.documentElement.classList.add('nx-m');</script>
 </head>
 <body>
 <header>
@@ -550,7 +568,7 @@
   <section class="sec inc-s" data-cinta=".62" data-cinta-m=".9" aria-labelledby="dw-inc">
     <div class="wrap">
       <h2 id="dw-inc">Qué incluye</h2>
-      <p class="lead">Toca cada punto y te lo enseñamos en una web que ya está publicada.</p>
+      <p class="lead"><span class="t-d">Toca cada punto y te lo enseñamos en una web que ya está publicada.</span><span class="t-m">Cada punto, en una web que ya está publicada.</span></p>
       <div class="inc">
         <div class="inc-list" id="inc">
           <button type="button" aria-pressed="true" data-c="Flamenco &amp; Events, NexSocial y AVV Canyadó: tres webs, tres caracteres."><b class="bod">Diseño propio</b><span>Hecho para tu negocio, sin plantillas que se repiten.</span></button>
@@ -661,7 +679,8 @@
   <div class="nx-foot-bot"><div><span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span><span>08912 Badalona</span></div></div>
 </footer>
 
-<script src="nx-lines.js"></script>
+<script src="nx-lines.js?v=2"></script>
+<script src="nx-mobil.js?v=1"></script>
 <script src="nx-menu.js"></script>
 <script src="nx-cursor.js"></script>
 <script>
@@ -765,13 +784,17 @@
   }
 
   /* ---------- 2 · del plànol a la web, lligat a l'scroll ---------- */
+  var mob = document.documentElement.classList.contains('nx-m') && !!window.nxAuto;
   var build = $('build'), stage = $('stage'), li = [].slice.call($('steps').children), talk = [].slice.call(stage.querySelectorAll('.st-talk p')), bars = [].slice.call(document.querySelector('.bar4').children), q = false;
   function mp(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
   function tick() {
     q = false;
     var r = build.getBoundingClientRect(), H = window.innerHeight;
     if (r.bottom < 0 || r.top > H) return;
-    var p = mp(-r.top, 0, r.height - H), st = stage.style;
+    pinta(mp(-r.top, 0, r.height - H));
+  }
+  function pinta(p) {
+    var st = stage.style;
     var k = p < .25 ? 0 : p < .47 ? 1 : p < .8 ? 2 : 3;
     li.forEach(function (x, i) { x.classList.toggle('on', i === k); });
     bars.forEach(function (x, i) { x.style.setProperty('--k', mp(p, [0, .25, .47, .8][i], [.25, .47, .8, .97][i]).toFixed(3)); });
@@ -788,17 +811,26 @@
   }
   if (!still) {
     document.documentElement.classList.add('anim');
-    var on = function () { if (!q) { q = true; requestAnimationFrame(tick); } };
-    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); tick();
+    if (mob) {
+      /* al mòbil el procés va sol, pas a pas, sense haver de baixar quatre pantalles */
+      var DE = [0, .25, .47, .8], A = [.21, .46, .79, 1], TR = [1500, 1700, 2300, 1100], vol = 0;
+      window.nxAuto({ root: stage, host: document.querySelector('.build-t .steps').parentNode, n: 4, ms: 4600, swipe: build, label: 'Cómo trabajamos', names: li.map(function (x) { return x.firstElementChild.textContent; }),
+        show: function (i) { var yo = ++vol, t0 = performance.now(); (function f(t) { if (yo !== vol) return; var k = Math.max(0, Math.min(1, (t - t0) / TR[i])); pinta(DE[i] + (A[i] - DE[i]) * k); if (k < 1) requestAnimationFrame(f); })(t0); } });
+    } else {
+      var on = function () { if (!q) { q = true; requestAnimationFrame(tick); } };
+      window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); tick();
+    }
   } else li.forEach(function (x) { x.classList.add('on'); });
 
   /* ---------- 3 · què inclou ---------- */
   var ib = [].slice.call($('inc').children), pv = [].slice.call($('proof').children);
-  ib.forEach(function (b, i) { b.addEventListener('click', function () {
+  function inclou(b, i) {
     ib.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     pv.forEach(function (x, j) { x.classList.toggle('on', i === j); });
     $('proof-c').textContent = b.getAttribute('data-c'); window.nxLlum && nxLlum.pols($('proof'));
-  }); });
+  }
+  ib.forEach(function (b, i) { b.addEventListener('click', function () { inclou(b, i); }); });
+  if (mob) window.nxAuto({ root: document.querySelector('.inc'), host: document.querySelector('.inc'), swipe: document.querySelector('.inc'), n: ib.length, ms: 4200, label: 'Qué incluye', names: ib.map(function (b) { return b.firstElementChild.textContent; }), show: function (i) { inclou(ib[i], i); } });
 
   /* ---------- 5 · tires: el primer toc obre, el segon visita ---------- */
   var ss = [].slice.call($('strips').children);
@@ -806,8 +838,10 @@
   ss.forEach(function (s) {
     s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(s); });
     s.addEventListener('focus', function () { if (s.matches(':focus-visible')) open(s); });
-    s.addEventListener('click', function (e) { if (!s.classList.contains('on')) { e.preventDefault(); open(s); } });
+    s.addEventListener('click', function (e) { if (!mob && !s.classList.contains('on')) { e.preventDefault(); open(s); } });
   });
+
+  if (mob) { nxFila($('strips'), { ms: 3800, label: 'Webs hechas', names: ss.map(function (s) { return s.querySelector('b').textContent; }) }); nxFila(document.querySelector('.prices'), { auto: false, label: 'Precios', names: ['Landing page', 'Web a medida'] }); }
 
   /* llum dels botons de vidre */
   document.addEventListener('pointermove', function (e) {

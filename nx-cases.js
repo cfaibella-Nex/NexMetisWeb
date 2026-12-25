@@ -77,7 +77,9 @@
         tag.textContent = c.tag; title.textContent = c.title; desc.textContent = c.desc;
         count.textContent = pad(i + 1) + ' / ' + pad(N);
       },
+      touched(i) { if (pass) pass.sync(i, true); },
       open(i) {
+        if (pass) pass.stop();
         lastFocus = document.activeElement;
         fill(i);
         dlg.hidden = false;
@@ -94,13 +96,17 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
 
+    let pass = null;
+    const mobil = document.documentElement.classList.contains('nx-m') && !!window.nxAuto;
     document.documentElement.classList.add('gal-on');
-    const g = window.NxGallery.mount({ track, stage, canvas, cases, ui });
+    const g = window.NxGallery.mount({ track, stage, canvas, cases, ui, auto: mobil });
     if (!g) { document.documentElement.classList.remove('gal-on'); return; }
     track.style.setProperty('--n', String(N));
     stage.tabIndex = 0;
     list.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
     ui.active(0);
+    /* al mòbil els projectes van passant sols, amb barres i pausa (nx-mobil.js) */
+    if (mobil) pass = window.nxAuto({ root: stage, host: stage.querySelector('.nxp-nav'), n: N, ms: 4600, show: g.go, label: 'Proyectos', names: cases.map((c) => c.title) });
 
     $('nxp-prev').addEventListener('click', g.prev);
     $('nxp-next').addEventListener('click', g.next);
