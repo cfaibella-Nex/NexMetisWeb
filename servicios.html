@@ -229,56 +229,96 @@
   }
   @media (prefers-reduced-motion: reduce) { .nt, .ph li, .flow *, .flow li::before, .copia, .cara .av { transition: none !important; } .cara .new { animation: none; } }
 
-  /* 5 · la web i les xarxes: el mateix producte al vídeo i a la pàgina on arriba la gent */
+  /* 5 · jeorfa i Nexmetis: una sola pel·lícula en una línia de temps de dues pistes.
+     El seu món (negre, vermell de tall, Mona Sans) passa al nostre (blau, llum) quan entra la web. */
+  @font-face { font-family: 'Mona Sans'; src: url(assets/mona-sans.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+  .mkt { --cut: #FF3A24; --jk: #121614; --log: #C5C8C1; --mona: 'Mona Sans', var(--sans); }
   .mkt h2 { font-size: clamp(44px, 6.6vw, 104px); }
-  .vs-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 40px; margin: 74px 0 0; } .vs-h .try { margin: 0; }
-  .vs { display: flex; gap: 8px; } .vs button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 48px; padding: 12px 22px; font-size: 17px; font-weight: 600; line-height: 1.3; color: #fff; background: #0F2A48; border-radius: 999px; transition: background-color 200ms, transform 160ms var(--ease); } .vs button:hover { background: #1B416B; } .vs button:active { transform: scale(.97); } .vs button[aria-pressed=true] { background: #FDFAF5; color: #071423; } .vs button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .duo { position: relative; display: grid; grid-template-columns: minmax(0, 318px) minmax(0, 1fr); gap: clamp(60px, 9vw, 150px); align-items: center; margin-top: 44px; }
-  .reel { position: relative; aspect-ratio: 9 / 17.6; padding: 9px; border-radius: 44px; background: #05070B; box-shadow: 0 0 0 1px rgba(160,220,255,.4), 0 0 80px rgba(80,180,255,.3), 0 50px 110px rgba(1,6,14,.7); }
-  .rl-p { position: relative; height: 100%; border-radius: 35px; overflow: hidden; color: #fff; background: #1D2A2A; } .rl-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .rl-p::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,14,.66), rgba(6,10,14,0) 24%, rgba(6,10,14,0) 38%, rgba(6,10,14,.82) 76%); }
-  .rl-p > :not(img) { z-index: 1; } .rl-b { position: absolute; left: 22px; right: 22px; top: 20px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.4); overflow: hidden; } .rl-b i { display: block; height: 100%; background: #fff; transform-origin: 0 0; }
-  .rl-n { position: absolute; left: 22px; top: 36px; font-size: 16px; font-weight: 600; }
-  .rl-s { position: absolute; left: 22px; right: 18px; bottom: 96px; margin: 0; font-size: 33px; font-weight: 700; line-height: 1.04; letter-spacing: -.03em; } .rl-s span { display: block; } .rl-s span:last-child { margin-top: 10px; font-size: 19px; font-weight: 600; letter-spacing: 0; }
-  .rl-c { position: absolute; left: 22px; right: 22px; bottom: 26px; padding: 15px; text-align: center; font-size: 17px; font-weight: 600; line-height: 1.2; background: #fff; color: #2B1430; border-radius: 40px; }
-  .wb { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #FFFDF7; color: #2B1430; box-shadow: 0 0 0 1px rgba(160,220,255,.4), 0 0 90px rgba(80,180,255,.3), 0 50px 110px rgba(1,6,14,.6); container: wb / inline-size; }
-  .wb-n { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; gap: 26px; align-items: center; padding: 20px 30px; font-size: 15px; background: #FFFDF7; } .wb-n b { margin-right: auto; font-family: var(--serif); font-size: 23px; }
-  .wb-t { position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 46%; padding: 0 30px 34px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; } .wb-t p { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 7.4cqw, 66px); line-height: 1; letter-spacing: -.03em; } .wb-t small { display: block; margin: 16px 0 24px; font-size: 17px; line-height: 1.45; }
-  .wb-c { padding: 14px 26px; font-size: 16px; font-weight: 600; background: #2B1430; color: #FFFDF7; border-radius: 40px; }
-  .wb-f { position: absolute; left: 47%; right: 0; top: 68px; bottom: 0; overflow: hidden; } .wb-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  /* passos: apareix el text del vídeo, es toca el botó, viatja la llum i la web s'obre pel producte */
-  .duo.go .rl-p img { animation: rl-zoom 5s linear both; } @keyframes rl-zoom { from { transform: scale(1.16); } to { transform: none; } }
-  .duo.go .rl-b i { animation: rl-bar 3s linear both; } @keyframes rl-bar { from { transform: scaleX(0); } to { transform: none; } }
-  .duo.go .rl-s span { animation: rl-txt 420ms var(--ease) both; } .duo.go .rl-s span:nth-child(1) { animation-delay: 300ms; } .duo.go .rl-s span:nth-child(2) { animation-delay: 900ms; } .duo.go .rl-s span:nth-child(3) { animation-delay: 1700ms; } @keyframes rl-txt { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .duo.go .rl-c { animation: rl-tap 700ms var(--ease) 2700ms both; } .duo.obre .wb-t .wb-c { animation: rl-tap 700ms var(--ease) 1200ms both; } @keyframes rl-tap { 0%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(127,212,255,0); } 40% { transform: scale(.94); box-shadow: 0 0 0 12px rgba(127,212,255,.55); } }
-  #wb-i { transition: clip-path 900ms var(--ease); clip-path: inset(0); } .duo.esp #wb-i { clip-path: inset(0 0 0 100%); transition: none; }
-  .duo.obre .wb-t > * { animation: rl-txt 480ms var(--ease) both; } .duo.obre .wb-t > small { animation-delay: 120ms; }
-  .duo-l { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 318px) minmax(0, 1fr); gap: clamp(60px, 9vw, 150px); margin-top: 30px; font-size: 18px; line-height: 1.5; color: var(--text); } .duo-l p { margin: 0; max-width: 44ch; } .duo-l b { display: block; margin-bottom: 6px; font-size: 21px; line-height: 1.25; color: #fff; }
-  .jo { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 40px 80px; margin-top: 100px; padding: clamp(30px, 4.4vw, 68px); background: #fff; color: #111614; border-radius: 6px; }
-  .jo-n { position: relative; display: inline-block; margin: 0; font-size: clamp(60px, 7.4vw, 116px); font-weight: 700; line-height: .84; letter-spacing: -.06em; } .jo-h p:not(.jo-n) { margin: 26px 0 0; max-width: 36ch; font-size: 19px; line-height: 1.5; }
-  .jo .btn { background: #111614; color: #fff; } .jo .btn:hover { background: #C92414; } .jo .txt { color: #111614; border-color: #C92414; } .jo a:focus-visible { outline-color: #111614; }
-  .jo dl { margin: 0; align-self: end; } .jo dl div { display: grid; grid-template-columns: 7.2em 1fr; gap: 6px 24px; align-items: baseline; padding: 17px 0; border-top: 2px solid #111614; } .jo dt { font-size: 22px; font-weight: 700; letter-spacing: -.02em; } .jo dd { margin: 0; font-size: 18px; line-height: 1.42; }
-  .jo-p { margin: 20px 0 0; font-size: 17px; line-height: 1.5; color: var(--text); }
-  @container wb (max-width: 560px) { .wb-n { padding: 13px 16px; } .wb-n span { display: none; } .wb-n b { font-size: 19px; } .wb-f { left: 0; top: 50px; bottom: 52%; } .wb-t { width: auto; right: 0; padding: 0 16px 18px; } .wb-t p { font-size: 34px; } .wb-t small { font-size: 15px; margin: 8px 0 14px; } .wb-c { align-self: stretch; text-align: center; } }
+  .fm-w { margin-top: 54px; } .film { --c: 0%; position: relative; }
+  .fm { position: relative; height: clamp(400px, 60vh, 620px); container-type: size; overflow: hidden; background: var(--jk); color: #fff; border-radius: 6px 6px 0 0; font-family: var(--mona); --px: 8cqw; --pw: min(47cqh, 31cqw); }
+  .fm > * { position: absolute; margin: 0; } .fm p { margin: 0; } .fm img { display: block; object-fit: cover; }
+  .fm-n { inset: 0; background: radial-gradient(90% 120% at 72% 50%, #15528F 0%, #0B2A4C 46%, #071423 100%); opacity: 0; transition: opacity 900ms ease; }
+  .fi { font-weight: 200; font-stretch: 108%; letter-spacing: -.01em; } .gr { font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
+  /* la foto és sempre la mateixa: es retalla fins a ser cel·la del calendari o pantalla del mòbil */
+  .fo { inset: 0; overflow: hidden; clip-path: inset(0 round 0px); transition: clip-path 900ms cubic-bezier(.65,0,.2,1); }
+  .fo img { position: absolute; inset: 0; width: 100%; height: 100%; } .fo .br { filter: grayscale(.78) contrast(.8) brightness(.78); transform: rotate(-1.6deg) scale(1.06); }
+  .fo .mu { clip-path: inset(0 0 0 var(--c)); } .fo u { position: absolute; inset: 0; background: linear-gradient(80deg, rgba(12,15,14,.86) 8%, rgba(12,15,14,.5) 46%, rgba(12,15,14,0) 78%); transition: opacity 600ms ease; }
+  .idea { left: 6cqw; bottom: 11cqh; width: min(62cqw, 760px); } .idea p { line-height: 1.04; transition: opacity 500ms ease, transform 700ms var(--ease); }
+  .idea .fi { font-size: clamp(26px, 8cqh, 46px); } .idea s { text-decoration: none; background: linear-gradient(var(--cut), var(--cut)) 0 58% / 0 4px no-repeat; transition: background-size 500ms ease; } .idea .gr { margin-top: 3cqh; font-size: clamp(34px, 12.4cqh, 72px); }
+  .cal { inset: 0; padding: 9cqh 6cqw 0; box-sizing: border-box; opacity: 0; transition: opacity 500ms ease; } .cal > p { font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; font-size: clamp(24px, 8cqh, 44px); line-height: 1; }
+  .cal ol { list-style: none; margin: 5cqh 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.2cqw; } .cal li { position: relative; border-top: 1px solid rgba(255,255,255,.35); padding-top: 1.6cqh; min-height: 66cqh; }
+  .cal b { display: block; font-size: 17px; font-weight: 600; line-height: 24px; } .cal li span { display: block; margin-top: 1.4cqh; height: 46cqh; border-radius: 4px; background: var(--f) var(--fx, 50%) 50% / auto 118%; } .cal i { display: block; margin-top: 1.6cqh; font-style: normal; font-size: 15px; line-height: 1.3; }
+  .cal li span:not(.hoy), .cal i { transform: translateY(14px); opacity: 0; transition: opacity 500ms ease, transform 600ms var(--ease); }
+  .tit { left: 6cqw; bottom: 9cqh; font-size: clamp(42px, min(19cqh, 11.4cqw), 118px); line-height: .94; white-space: nowrap; opacity: 0; transition: opacity 350ms ease; } .fm .tit { inset: auto 0 0 0; padding: 0 0 9cqh 6cqw; }
+  .tit.fi { clip-path: inset(-10% calc(100% - var(--c)) 0 0); } .tit.gr { clip-path: inset(-10% 0 0 var(--c)); }
+  .tall { top: 0; bottom: 0; left: var(--c); width: 3px; margin-left: -1.5px; background: var(--cut); opacity: 0; transition: opacity 300ms ease; }
+  .tall i { position: absolute; left: 50%; top: 40%; width: 48px; height: 44px; margin-left: -24px; border-radius: 3px; background: var(--cut) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath fill='%23fff' d='M20 15v14l-8-7zM28 15v14l8-7z'/%3E%3C/svg%3E"); }
+  .mob { left: var(--px); top: 5cqh; width: var(--pw); height: 90cqh; box-sizing: border-box; border: 7px solid #05070B; border-radius: 34px; box-shadow: 0 0 0 1px rgba(160,220,255,.45), 0 0 70px rgba(80,180,255,.35); opacity: 0; transition: opacity 400ms ease; background: linear-gradient(180deg, rgba(6,10,14,.6), rgba(6,10,14,0) 26%, rgba(6,10,14,0) 44%, rgba(6,10,14,.84) 82%); }
+  .mob > * { position: absolute; left: 16px; right: 16px; } .mob .pr { top: 14px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.4); overflow: hidden; } .mob .pr i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; } .mob b { top: 26px; font-size: 14px; font-weight: 650; }
+  .mob p { bottom: 82px; font-size: clamp(20px, 5.4cqh, 29px); font-weight: 800; font-stretch: 108%; line-height: 1.04; letter-spacing: -.02em; } .mob em { bottom: 18px; padding: 13px; text-align: center; font-style: normal; font-size: 16px; font-weight: 700; line-height: 1.2; background: #fff; color: var(--jk); border-radius: 3px; }
+  .raig { left: calc(var(--px) + var(--pw) - 4px); right: 40cqw; bottom: calc(5cqh + 38px); height: 4px; border-radius: 4px; background: #EAFBFF; box-shadow: 0 0 14px 3px #7FD4FF, 0 0 60px 12px rgba(60,160,255,.8); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
+  .pag { left: calc(var(--px) + var(--pw) + 7cqw); right: 5cqw; top: 10cqh; bottom: 10cqh; border-radius: 10px; overflow: hidden; background: #FFFDF7; color: #2B1430; font-family: var(--sans); box-shadow: 0 0 0 1px rgba(160,220,255,.5), 0 0 90px rgba(80,180,255,.4); clip-path: inset(0 100% 0 0 round 10px); transition: clip-path 800ms cubic-bezier(.65,0,.2,1); container-type: inline-size; }
+  .pn { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; gap: 24px; align-items: center; padding: 17px 28px; font-size: 15px; } .pn b { margin-right: auto; font-family: var(--serif); font-size: 22px; }
+  .pag > img { position: absolute; left: 48%; top: 62px; width: 52%; height: calc(100% - 62px); } .pt { position: absolute; left: 28px; bottom: 28px; width: calc(48% - 48px); } .pt p { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 8.4cqw, 66px); line-height: .96; letter-spacing: -.03em; font-optical-sizing: none; font-variation-settings: 'opsz' 18; } .pt small { display: block; margin: 12px 0 18px; font-size: 16px; line-height: 1.4; } .pt em { display: inline-block; padding: 13px 24px; font-style: normal; font-size: 16px; font-weight: 600; background: #2B1430; color: #FFFDF7; border-radius: 40px; }
+  .av { box-sizing: border-box; width: min(340px, 40cqw); padding: 15px 20px 16px; font: 500 16px/1.4 var(--sans); color: #0E1C2E; background: #fff; border-radius: 14px; box-shadow: 0 18px 60px rgba(1,6,14,.55); opacity: 0; transform: translateY(26px); transition: opacity 400ms ease, transform 700ms cubic-bezier(.22,1,.36,1); } .av b { display: block; font-weight: 700; }
+  .fm .a1 { right: 2.4cqw; top: 22cqh; border-left: 0; background: #DDF3FF; } .fm .a2 { right: 7cqw; bottom: 5cqh; }
+  /* escenes */
+  .film[data-e="1"] .fo u, .film[data-e="1"] .idea p { opacity: 1; } .film:not([data-e="1"]) .fo u { opacity: 0; } .film:not([data-e="1"]) .idea p { opacity: 0; } .film[data-e="1"] .idea .gr { transition-delay: 1700ms; } .film[data-e="1"] .idea s { background-size: 100% 4px; transition-delay: 1000ms; } .film:not([data-e="1"]) .idea .gr { transform: translateY(18px); }
+  .film[data-e="2"] .cal, .film[data-e="2"] .cal li span, .film[data-e="2"] .cal i { opacity: 1; transform: none; } .film[data-e="2"] .cal li span, .film[data-e="2"] .cal i { transition-delay: 700ms; } .film[data-e="2"] .cal li:nth-child(5) > * { transition-delay: 1100ms !important; }
+  .film[data-e="2"] .fo { clip-path: inset(var(--ct, 30cqh) calc(100% - var(--cl, 0px) - var(--cw, 100px)) calc(100% - var(--ct, 30cqh) - var(--ch, 200px)) var(--cl, 0px) round 4px); }
+  .film[data-e="3"] .tit, .film[data-e="3"] .tall { opacity: 1; } .film[data-e="3"] .tit { transition-delay: 500ms; }
+  .film:is([data-e="4"], [data-e="5"]) .fo { clip-path: inset(calc(5cqh + 4px) calc(100% - var(--px) - var(--pw) + 4px) calc(5cqh + 4px) calc(var(--px) + 4px) round 30px); }
+  .film:is([data-e="4"], [data-e="5"]) :is(.fm-n, .mob) { opacity: 1; } .film:is([data-e="4"], [data-e="5"]) .mob { transition-delay: 600ms; }
+  .film:is([data-e="4"], [data-e="5"]) .pag { clip-path: inset(0 0 0 0 round 10px); } .film.anim[data-e="4"] .pag { transition-delay: 2500ms; }
+  .film.anim[data-e="4"] .mob .pr i { animation: fm-b 2.2s linear 300ms both; } .film.anim[data-e="4"] .mob em { animation: fm-t 700ms var(--ease) 1800ms both; } .film.anim[data-e="4"] .raig { animation: fm-r 1300ms cubic-bezier(.65,0,.2,1) 2100ms both; }
+  @keyframes fm-b { from { transform: scaleX(0); } } @keyframes fm-t { 40% { transform: scale(.93); box-shadow: 0 0 0 10px rgba(127,212,255,.55); } } @keyframes fm-r { 0% { transform: scaleX(0); opacity: 1; } 60% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+  .film[data-e="5"] .av { opacity: 1; transform: none; } .film[data-e="5"] .a1 { transition-delay: 500ms; } .film[data-e="5"] .a2 { transition-delay: 1500ms; }
+
+  @container (max-width: 470px) { .pn span { display: none; } .pag > img { left: 0; top: 58px; width: 100%; height: 42%; } .pt { width: auto; right: 24px; } .pt p { font-size: 42px; } }
+
+  /* peu i línia de temps */
+  .fc { list-style: none; margin: 0; padding: 15px 22px; display: grid; background: #1D2321; color: #fff; font: 500 18px/1.4 var(--mona); } .fc li { grid-area: 1 / 1; opacity: 0; transition: opacity 300ms ease; } .fc b { margin-right: 14px; font-weight: 750; font-stretch: 108%; } .film[data-e="1"] .fc li:nth-child(1), .film[data-e="2"] .fc li:nth-child(2), .film[data-e="3"] .fc li:nth-child(3), .film[data-e="4"] .fc li:nth-child(4), .film[data-e="5"] .fc li:nth-child(5) { opacity: 1; }
+  .lt { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr); padding: 0 14px 14px 0; background: #1D2321; border-radius: 0 0 6px 6px; } .lt-k { display: grid; grid-template-rows: 44px 52px 52px; gap: 4px; justify-items: center; align-items: center; } .lt-k .jof { width: 40px; height: auto; display: block; color: #fff; } .lt-k img { width: 40px; height: 40px; display: block; clip-path: inset(5% round 21%); }
+  .lt-k button { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; } .lt-k button svg { width: 22px; height: 22px; } .lt-k button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; border-radius: 4px; }
+  .lt-v { position: relative; } .lt-in { display: grid; grid-template-rows: 44px 52px 52px; gap: 4px; }
+  .lt input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; cursor: ew-resize; background: repeating-linear-gradient(90deg, rgba(197,200,193,.55) 0 1px, transparent 1px calc(100% / 52)) 0 100% / 100% 10px no-repeat, repeating-linear-gradient(90deg, rgba(197,200,193,.8) 0 1px, transparent 1px calc(100% / 5.2)) 0 100% / 100% 18px no-repeat; }
+  .lt input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 44px; background: transparent; border: 0; } .lt input::-moz-range-thumb { width: 28px; height: 44px; background: transparent; border: 0; } .lt input:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .ps { display: grid; grid-template-columns: repeat(260, minmax(0, 1fr)); } .ps button { all: unset; box-sizing: border-box; cursor: pointer; grid-column: span calc(var(--d) * 10); margin-right: 3px; padding: 0 14px; display: flex; align-items: center; min-width: 0; font: 650 16px/1.15 var(--mona); border-radius: 3px; overflow: hidden; white-space: nowrap; }
+  .ps.j button { color: #fff; background: linear-gradient(90deg, rgba(38,45,42,.96) 30%, rgba(38,45,42,.42)), url(assets/dw/flor-tulipanes.webp) var(--fx) 40% / 320px auto; box-shadow: inset 0 0 0 1px rgba(197,200,193,.35); } .ps.j button.on { color: var(--jk); background: var(--log); }
+  .ps.n button { color: #DDF1FF; background: #123F70; } .ps.n button:first-child { grid-column: 51 / span 110; } .ps.n button.on { color: #071423; background: #8FDCFF; box-shadow: 0 0 34px rgba(80,180,255,.65); } .ps button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .cap-l { position: absolute; z-index: 2; pointer-events: none; top: 22px; bottom: 8px; width: 3px; margin-left: -1.5px; left: calc(84px + (100% - 98px) * var(--p, .69)); background: var(--cut); } .cap-l::before { content: ''; position: absolute; left: 50%; top: -8px; width: 19px; height: 19px; margin-left: -9.5px; background: var(--cut); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
+
+  /* les dues marques, unides per la llum */
+  .duet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 26px 80px; margin-top: 70px; align-items: start; } .duet > .bod { font-size: clamp(30px, 3.2vw, 50px); line-height: 1.08; margin: 0; color: #fff; grid-column: 2; grid-row: 1; } .duet-t { grid-column: 2; } .duet-t p { margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.5; color: var(--text); }
+  .lligam { grid-row: 1 / 3; display: flex; align-items: center; padding-top: 6px; } .lligam .jof { flex: none; width: clamp(96px, 10vw, 150px); height: auto; color: #fff; } .lligam img { flex: none; width: clamp(104px, 10.6vw, 160px); height: auto; clip-path: inset(5% round 21%); margin: -4px; } .lligam i { flex: 1; min-width: 30px; height: 4px; margin: 0 10px 0 16px; border-radius: 4px; background: linear-gradient(90deg, #FF3A24, #FFD9CF 34%, #EAFBFF 60%, #7FD4FF); box-shadow: 0 0 30px 4px rgba(80,180,255,.5); }
+  .duet .jo-p { margin-top: 22px; font-size: 16px; } .mkt.svc { padding-bottom: clamp(110px, 17vh, 170px); }
+
   @media (max-width: 960px) {
-    .vs-h { margin-top: 44px; } .vs { width: 100%; } .vs button { flex: 1; padding: 12px 6px; text-align: center; font-size: 16px; }
-    .duo { grid-template-columns: minmax(0, 1fr); gap: 64px; } .reel { width: 236px; margin: 0 auto; } .rl-s { font-size: 27px; bottom: 84px; } .rl-s span:last-child { font-size: 17px; } .rl-c { bottom: 20px; padding: 13px; } .wb { aspect-ratio: 4 / 4.7; }
-    .duo-l { grid-template-columns: minmax(0, 1fr); gap: 20px; } .jo { grid-template-columns: minmax(0, 1fr); margin: 70px -20px 0; padding: 40px 20px 34px; border-radius: 0; } .jo dl div { grid-template-columns: 6em 1fr; gap: 4px 14px; } .jo dt { font-size: 19px; }
+    .fm-w { margin-top: 30px; } .duet { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 44px; } .duet > .bod, .duet-t { grid-column: 1; grid-row: auto; } .lligam { grid-row: auto; max-width: 420px; }
+    .lt { grid-template-columns: 58px minmax(0, 1fr); padding-right: 0; } .lt-k .jof { width: 34px; } .lt-k img { width: 32px; height: 32px; }
+    .lt-v { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; } .lt-v::-webkit-scrollbar { display: none; } .lt-in { width: 760px; padding: 0 50%; box-sizing: content-box; } .lt input { pointer-events: none; }
+    .cap-l { left: calc(58px + (100% - 58px) / 2); } .lt-k { position: relative; z-index: 3; background: #1D2321; }
   }
-  @media (prefers-reduced-motion: reduce) { .duo *, .duo.go * { animation: none !important; transition: none !important; } }
+  @media (max-width: 760px) {
+    .wrap.fm-w { width: 100%; } .fm { height: min(118vw, 62vh); min-height: 380px; border-radius: 0; --px: 5cqw; --pw: 46cqw; } .lt { border-radius: 0; } .fc { padding: 14px 20px; font-size: 17px; min-height: 4.4em; box-sizing: border-box; } .fc b { display: block; }
+    .idea { width: 88cqw; } .idea .fi { font-size: 25px; } .idea .gr { font-size: 38px; } .tit { font-size: 13.4cqw; }
+    .cal { padding: 24px 5cqw 0; } .cal ol { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; } .cal li:nth-child(2n) , .cal li:nth-child(7) { display: none; } .cal li { min-height: 0; } .cal li span { height: 44cqh; } .cal i { font-size: 15px; }
+    .mob { top: auto; bottom: 5cqh; height: 78cqh; border-width: 5px; border-radius: 26px; z-index: 3; } .mob b { font-size: 13px; } .mob p { font-size: 20px; bottom: 70px; } .mob em { bottom: 12px; padding: 12px 6px; font-size: 15px; }
+    .fm .fo { z-index: 2; } .fm :is(.idea, .tit, .tall) { z-index: 3; } .film:is([data-e="4"], [data-e="5"]) .fo { clip-path: inset(calc(17cqh + 3px) calc(100% - var(--px) - var(--pw) + 3px) calc(5cqh + 3px) calc(var(--px) + 3px) round 23px); }
+    .pag { left: 34cqw; right: 4cqw; top: 6cqh; bottom: 16cqh; } .pn { padding: 13px 16px; } .pn span { display: none; } .pn b { font-size: 18px; } .pag > img { left: 0; top: 46px; width: 100%; height: 38%; } .pt { left: calc(17cqw + 28px); left: 92px; right: 14px; width: auto; bottom: 16px; } .pt p { font-size: 28px; } .pt small { font-size: 14px; margin: 6px 0 10px; } .pt em { padding: 11px 16px; font-size: 14px; }
+    .raig { right: 30cqw; } .fm .av { z-index: 5; width: 74cqw; padding: 12px 16px; font-size: 15px; } .fm .a1 { right: 3cqw; top: 3cqh; } .fm .a2 { right: 3cqw; bottom: auto; top: calc(3cqh + 78px); width: 60cqw; } .duet-t p { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .film *, .film.anim * { animation: none !important; transition: none !important; } }
 
   /* mòbil: notes, vídeo i web en fila; menys aire entre serveis */
   .nx-m .intro { padding: 20vh 0 20px; } .nx-m .svc { padding: 64px 0 24px; } .nx-m ul.has { font-size: 16px; line-height: 1.4; gap: 5px 24px; } .nx-m .web-h ul.has { gap: 5px; } .nx-m .web-h { margin-bottom: 30px; } .nx-m .web-h h2 { font-size: 50px; }
   .nx-m .con-g { margin-top: 28px; gap: 22px; } .nx-m .plan small { margin-top: 12px; } .nx-m .ph { padding-top: 14px; } .nx-m .ph li { font-size: 18px; }
-  .nx-m .notes, .nx-m .duo, .nx-m .duo-l { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -20px; padding: 18px 20px 26px; scroll-padding-inline: 20px; }
-  .nx-m .notes::-webkit-scrollbar, .nx-m .duo::-webkit-scrollbar, .nx-m .duo-l::-webkit-scrollbar { display: none; }
+  .nx-m .notes { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -20px; padding: 18px 20px 26px; scroll-padding-inline: 20px; }
+  .nx-m .notes::-webkit-scrollbar { display: none; }
   .nx-m .notes > * { flex: 0 0 56%; scroll-snap-align: start; } .nx-m .nt { --dx: 0px !important; --dy: 0px !important; }
-  .nx-m .duo { gap: 22px; align-items: center; margin-top: 8px; } .nx-m .reel { flex: 0 0 226px; margin: 0; scroll-snap-align: center; box-shadow: 0 0 0 1px rgba(160,220,255,.4); } .nx-m .wb { flex: 0 0 84%; scroll-snap-align: center; box-shadow: 0 0 0 1px rgba(160,220,255,.4); }
-  .nx-m .duo-l { margin-top: 0; padding-block: 6px 10px; } .nx-m .duo-l > p { flex: 0 0 78%; scroll-snap-align: start; } .nx-m .jo { margin-top: 28px; }
   .nx-m .row { margin-top: 28px; } .nx-m .flow { margin-top: 44px; } .nx-m .flow li { min-height: 126px; padding-bottom: 14px; }
-  .nx-m .sub { margin-top: 26px; } .nx-m .shop { aspect-ratio: 5 / 5; } .nx-m .log { min-height: 3.4em; margin-top: 16px; } .nx-m .vs-h { margin-top: 26px; } .nx-m .end { padding: 56px 0; }
-  .nx-m .wb { aspect-ratio: 4 / 5.2; } .nx-m .wb-t p { font-size: 30px; } .nx-m .wb-f { bottom: 56%; } .nx-m .rz { height: calc(500px * var(--s, 1)); } .nx-m .rz-in { height: 500px; }
-  .nx-m .jo { padding: 34px 20px 26px; gap: 26px; } .nx-m .jo dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 18px; } .nx-m .jo dl div { display: block; padding: 12px 0 0; } .nx-m .jo dt { margin-bottom: 4px; } .nx-m .jo dd { margin: 0; font-size: 16px; line-height: 1.4; }
+  .nx-m .mkt.svc { padding-bottom: 24px; } .nx-m .sub { margin-top: 26px; } .nx-m .shop { aspect-ratio: 5 / 5; } .nx-m .log { min-height: 3.4em; margin-top: 16px; } .nx-m .end { padding: 56px 0; }
+  .nx-m .rz { height: calc(500px * var(--s, 1)); } .nx-m .rz-in { height: 500px; }
   .nx-m ul.has { color: #E6F1FB; }
 </style>
 <link rel="stylesheet" href="nx-mobil.css?v=1">
@@ -424,31 +464,49 @@
     <div class="wrap">
       <div class="cap2">
         <h2 id="h-mkt">Marketing y publicidad</h2>
-        <p class="lead">Una web necesita que la encuentren. Las redes necesitan un sitio donde acabar la venta. Por eso colaboramos con jeorfa: él lleva la estrategia y las campañas, y nosotros la web.</p>
+        <p class="lead">Un vídeo despierta las ganas. La web las convierte en un encargo. Con jeorfa hacemos las dos cosas a la vez.</p>
       </div>
-      <div class="vs-h"><p class="try" id="vs-t">Elige qué se promociona esta semana. Cambian el vídeo y la web a la vez.</p>
-        <div class="vs" role="group" aria-labelledby="vs-t"><button type="button" aria-pressed="true">Tulipanes</button><button type="button" aria-pressed="false">Ranúnculos</button><button type="button" aria-pressed="false">Rosas</button></div></div>
-      <div class="duo on" id="duo" data-llum="-.1 .5 70 .9 .06; .2 .5 30 1 0; .36 .5 16 1 0; .7 .5 30 1 0; 1.1 .5 70 .9 0" data-llum-m="-.1 .2 30 .7 .05; .5 .4 14 1 0; .5 .6 10 1 0; .5 .8 14 1 0; -.12 1 20 .7 0">
-        <div class="reel" aria-hidden="true">
-          <div class="rl-p"><img id="rl-i" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><span class="rl-b"><i></i></span><b class="rl-n">floresdebarrio</b>
-            <p class="rl-s"><span>Han llegado</span><span id="rl-n">los tulipanes.</span><span>Solo esta semana.</span></p>
-            <span class="rl-c">Encargar</span></div>
+    </div>
+    <div class="wrap fm-w">
+      <div class="film" id="film" data-e="4">
+        <div class="fm" aria-hidden="true">
+          <div class="fm-n"></div>
+          <div class="cal"><p>Una semana, tres publicaciones</p>
+            <ol><li><b>L</b><span style="--f:url(assets/dw/flor-puesto.webp);--fx:22%"></span><i>El puesto, recién montado</i></li><li><b>M</b></li><li><b>X</b><span class="hoy"></span><i>El vídeo</i></li><li><b>J</b></li><li><b>V</b><span style="--f:url(assets/dw/flor-ramo.webp);--fx:32%"></span><i>Últimos ramos</i></li><li><b>S</b></li><li><b>D</b></li></ol></div>
+          <div class="fo"><img class="br" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><img class="mu" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><u></u></div>
+          <div class="idea"><p class="fi">«Queremos <s>vender más</s> flores.»</p><p class="gr">Tulipanes para quien regala a última hora.</p></div>
+          <p class="tit fi">Han llegado<br>los tulipanes.</p><p class="tit gr">Han llegado<br>los tulipanes.</p>
+          <div class="tall"><i></i></div>
+          <div class="mob"><span class="pr"><i></i></span><b>floresdebarrio</b><p>Han llegado los tulipanes.</p><em>Encargar</em></div>
+          <div class="raig"></div>
+          <div class="pag"><div class="pn"><b>Flores de barrio</b><span>Ramos</span><span>Plantas</span><span>Encargos</span></div><div class="pt"><p>Tulipanes</p><small>Los del vídeo. Encarga hoy y recoge mañana en la tienda.</small><em>Encargar</em></div><img src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"></div>
+          <p class="av a1"><b>Nuevo encargo desde la web</b>Un ramo de tulipanes, para el viernes.</p>
+          <p class="av a2"><b>Comentario en el vídeo</b>¿Abrís el sábado?</p>
         </div>
-        <div class="wb" aria-hidden="true">
-          <div class="wb-n"><b>Flores de barrio</b><span>Ramos</span><span>Plantas</span><span>Encargos</span></div>
-          <div class="wb-t"><p id="wb-n">Tulipanes</p><small id="wb-s">Los del vídeo. Encarga hoy y recoge mañana en la tienda.</small><span class="wb-c">Encargar</span></div>
-          <div class="wb-f"><img id="wb-o" src="assets/dw/flor-puesto.webp" alt="" width="1184" height="789" loading="lazy"><img id="wb-i" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"></div>
+        <ul class="fc" id="film-c">
+          <li><b>Estudio</b>Tu producto, tu competencia y a quién le hablas.</li>
+          <li><b>Campaña</b>El mensaje, los canales y el calendario.</li>
+          <li><b>Vídeo</b>De los clips tal como salen del móvil al vídeo montado.</li>
+          <li><b>Redes y web</b>Quien toca el vídeo llega a la página de ese producto.</li>
+          <li><b>Resultados</b>Qué ha funcionado y qué conviene repetir.</li>
+        </ul>
+        <div class="lt" id="lt" role="group" aria-label="Cómo trabajamos jeorfa y Nexmetis, paso a paso">
+          <div class="lt-k"><button type="button" id="lt-p" aria-label="Pausar"></button><span><svg class="jof" viewBox="0 0 207 168" aria-hidden="true"><path fill="currentColor" d="M46 0h32v120a48 48 0 0 1-48 48H0v-32h30a16 16 0 0 0 16-16zM165 0h42v23h-15v8h12v21h-12v18h-27z"/><circle cx="121.500" cy="35" r="29.500" fill="none" stroke="currentColor" stroke-width="11"/><rect class="d" x="106.500" y="20" width="30" height="30" rx="15" fill="#ff3a24"/></svg><span class="sr">jeorfa</span></span><span><img src="media/logo-icon-96.webp" alt="Nexmetis" width="96" height="96" loading="lazy"></span></div>
+          <div class="lt-v" id="lt-v"><div class="lt-in">
+            <input type="range" id="lt-r" min="0" max="26" step=".1" value="18" aria-label="Línea de tiempo">
+            <div class="ps j"><button type="button" data-t="0" style="--d:5;--fx:10%">Estudio</button><button type="button" data-t="5" style="--d:5;--fx:35%">Campaña</button><button type="button" data-t="10" style="--d:6;--fx:60%">Vídeo</button><button type="button" data-t="16" style="--d:5.5;--fx:80%">Redes</button><button type="button" data-t="21.5" style="--d:4.5;--fx:100%">Resultados</button></div>
+            <div class="ps n"><button type="button" data-t="5" data-f="16" style="--d:11;--s:5">Diseño de la web</button><button type="button" data-t="16" data-f="26" style="--d:10">La web, publicada</button></div>
+          </div></div>
+          <i class="cap-l" aria-hidden="true"></i>
         </div>
       </div>
-      <p class="sr" id="vs-l" aria-live="polite"></p>
-      <div class="duo-l"><p><b>El vídeo despierta las ganas</b>Lo prepara jeorfa, con una idea clara de qué se vende y a quién.</p><p><b>La web lo convierte en un encargo</b>La hacemos nosotros. Quien llega encuentra justo lo que ha visto.</p></div>
-
-      <div class="jo">
-        <div class="jo-h"><p class="jo-n">jeorfa</p><p>Editor de vídeo y especialista en marketing. Colabora con Nexmetis en la parte de estrategia, campañas y redes.</p>
-          <div class="acts"><a class="btn" href="https://jeorfa.nexsocial.org/servicios/" target="_blank" rel="noopener">Ver la web de jeorfa<span class="sr"> (se abre en una pestaña nueva)</span></a><a class="txt" id="mk-go" href="index.html?servicio=web-marketing#nx-contacto">Pedir web y marketing</a></div></div>
-        <dl><div><dt>Estudio</dt><dd>Tu producto, tu competencia y cómo quieres posicionarte.</dd></div><div><dt>Campaña</dt><dd>El mensaje, los canales y el calendario.</dd></div><div><dt>Contenido</dt><dd>Vídeos y publicaciones que llevan a tu web.</dd></div><div><dt>Resultados</dt><dd>Qué ha funcionado y qué conviene hacer después.</dd></div></dl>
-      </div>
-      <p class="jo-p">Es un servicio adicional: puedes pedir solo la web. La floristería es un ejemplo.</p>
+    </div>
+    <div class="wrap duet" data-llum="-.3 .1 50 .7 0; -.3 1.2 60 .8 0" data-llum-m="-.2 .1 20 .4 0; -.2 .98 20 .4 0">
+      <div class="lligam" aria-hidden="true"><svg class="jof" viewBox="0 0 207 168" aria-hidden="true"><path fill="currentColor" d="M46 0h32v120a48 48 0 0 1-48 48H0v-32h30a16 16 0 0 0 16-16zM165 0h42v23h-15v8h12v21h-12v18h-27z"/><circle cx="121.500" cy="35" r="29.500" fill="none" stroke="currentColor" stroke-width="11"/><rect class="d" x="106.500" y="20" width="30" height="30" rx="15" fill="#ff3a24"/></svg><i></i><img src="media/logo-icon.webp" alt="" width="512" height="512" loading="lazy"></div>
+      <p class="bod">jeorfa pone la estrategia, las campañas y los vídeos. Nosotros, la web donde acaban.</p>
+      <div class="duet-t"><p>Es editor de vídeo y especialista en marketing. Su web también la hemos hecho nosotros.</p>
+        <div class="acts"><a class="btn" id="mk-go" href="index.html?servicio=web-marketing#nx-contacto">Pedir web y marketing</a><a class="txt" href="https://jeorfa.nexsocial.org/servicios/" target="_blank" rel="noopener">Ver la web de jeorfa<span class="sr"> (se abre en una pestaña nueva)</span></a></div>
+        <p class="jo-p">Es un servicio adicional: puedes pedir solo la web. La floristería es un ejemplo.</p></div>
     </div>
   </section>
 
@@ -587,30 +645,41 @@
     prev = { h: st.h, a: st.a }; st[m[0]] = m[1]; show(); say([m[2], 'Revisada en móvil y ordenador', 'Copia de seguridad guardada antes de empezar']);
   });
 
-  /* 5 · el mateix producte al vídeo i a la web */
-  var du = $('duo'), vb = [].slice.call(document.querySelectorAll('.vs button')), vt = [], mt = false, VS = [['tulipanes', 'Tulipanes', 'los tulipanes.', '50% 50%', 'Los'], ['puesto', 'Ranúnculos', 'los ranúnculos.', '22% 50%', 'Los'], ['ramo', 'Rosas', 'las rosas.', '32% 50%', 'Las']];
-  /* al mòbil: notes, vídeo i web en fila; del vídeo a la web s'hi passa sol */
-  var fila = null;
-  if (document.documentElement.classList.contains('nx-m') && window.nxFila) {
-    nxFila(document.querySelector('.notes'), { auto: false, label: 'Situaciones' });
-    fila = nxFila(du, { auto: false, label: 'Del vídeo a la web', names: ['El vídeo', 'La web'], show: function () {} });
-    nxFila(document.querySelector('.duo-l'), { auto: false, label: 'Quién hace qué' });
-  }
-  function foto(id, v) { $(id).src = 'assets/dw/flor-' + v[0] + '.webp'; $(id).style.objectPosition = v[3]; }
-  function text(v) { $('wb-n').textContent = v ? v[1] : 'Flores de temporada'; $('wb-s').textContent = (v ? v[4] + ' del vídeo. ' : '') + 'Encarga hoy y recoge mañana en la tienda.'; }
-  function promo(i) {
-    var v = VS[i], ara = $('wb-i').getAttribute('src'), pos = $('wb-i').style.objectPosition;
-    vt.forEach(clearTimeout); vt = []; if (fila) fila.go(0, true); foto('rl-i', v); $('rl-n').textContent = v[2]; vb.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    if (still) { foto('wb-i', v); text(v); return; }
-    /* la web es queda com estava fins que hi arriba la visita del vídeo */
-    if (promo.fet && !du.classList.contains('esp')) { $('wb-o').src = ara; $('wb-o').style.objectPosition = pos; }
-    promo.fet = true; du.classList.remove('go', 'obre'); du.classList.add('esp'); foto('wb-i', v); void du.offsetWidth; du.classList.add('go');
-    vt.push(setTimeout(function () { window.nxLlum && nxLlum.corre(du.querySelector('.reel'), du.querySelector('.wb'), 1100); }, 2900));
-    if (fila) vt.push(setTimeout(function () { fila.go(1, true); }, 3050));
-    vt.push(setTimeout(function () { text(v); du.classList.remove('esp'); du.classList.add('obre'); }, 3600)); vt.push(setTimeout(function () { du.classList.remove('go'); }, 5400));
-  }
-  vb.forEach(function (b, i) { b.addEventListener('click', function () { mt = true; promo(i); $('vs-l').textContent = 'Vídeo y web de ejemplo con ' + VS[i][1].toLowerCase() + '.'; }); });
-  if (!still && 'IntersectionObserver' in window) { du.classList.add('esp'); text(null); new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); if (!mt) promo(0); } }, { threshold: small.matches ? .3 : .5 }).observe(small.matches ? du.querySelector('.reel') : du); }
+  /* 5 · jeorfa i Nexmetis: la pel·lícula en dues pistes. El temps mou el capçal, el tall i l'escena */
+  if (document.documentElement.classList.contains('nx-m') && window.nxFila) nxFila(document.querySelector('.notes'), { auto: false, label: 'Situaciones' });
+  (function () {
+    var film = $('film'), lt = $('lt'), lv = $('lt-v'), r = $('lt-r'), pp = $('lt-p'), bt = [].slice.call(lt.querySelectorAll('.ps button')), T = 26, IN = [0, 5, 10, 16, 21.5], NOM = ['Estudio', 'Campaña', 'Vídeo', 'Redes y web', 'Resultados'];
+    var t = still ? 19 : 0, on = !still, vis = false, last = 0, raf = 0, e = 0, dit = false, llis = window.matchMedia('(max-width: 960px)');
+    var PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', PA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
+    function cel() {
+      /* on és la cel·la del dimecres: la foto s'hi retalla a sobre */
+      var s = film.querySelector('.fm').getBoundingClientRect(), h = film.querySelector('.hoy'), w = h.offsetWidth, x = 0, y = 0, n = h; while (n && !n.classList.contains('fm')) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      film.style.setProperty('--cl', x + 'px'); film.style.setProperty('--ct', y + 'px'); film.style.setProperty('--cw', w + 'px'); film.style.setProperty('--ch', h.offsetHeight + 'px'); return s;
+    }
+    function pinta(mou) {
+      var n = 1; IN.forEach(function (v, i) { if (t >= v - .001) n = i + 1; });
+      if (n !== e) { e = n; film.setAttribute('data-e', n); r.setAttribute('aria-valuetext', NOM[n - 1]); }
+      /* el tall: brut a l'esquerra, muntat a la dreta; escombra la pantalla durant el vídeo */
+      var c = t < 10 ? (t < 5 ? 100 : 0) : t < 16 ? 100 - 100 * Math.pow(Math.max(0, Math.min(1, (t - 10.7) / 3.9)), 1.25) : 0;
+      if (n === 3 && t < 10.7) c = 100; film.style.setProperty('--c', c.toFixed(2) + '%'); lt.style.setProperty('--p', (t / T).toFixed(4)); r.value = t;
+      bt.forEach(function (b, i) { var a = +b.getAttribute('data-t'), z = b.hasAttribute('data-f') ? +b.getAttribute('data-f') : (IN[IN.indexOf(a) + 1] || T + 1); b.classList.toggle('on', t >= a - .001 && t < z); });
+      if (mou && llis.matches) lv.scrollLeft = t / T * (lv.scrollWidth - lv.clientWidth);
+    }
+    function boto() { pp.innerHTML = on ? PA : PL; pp.setAttribute('aria-label', on ? 'Pausar' : 'Reproducir'); }
+    function pas(n) { raf = 0; if (!on || !vis) return; var d = Math.min(.06, (n - last) / 1000); last = n; t += d; if (t >= T) t = 0; pinta(true); raf = requestAnimationFrame(pas); }
+    function va() { if (on && vis && !raf) { last = performance.now(); raf = requestAnimationFrame(pas); } }
+    function salta(v, para) { t = v; if (para) { on = false; boto(); } pinta(true); }
+    if (!still) film.classList.add('anim');
+    pp.addEventListener('click', function () { on = !on; boto(); va(); });
+    r.addEventListener('input', function () { salta(+r.value, true); });
+    bt.forEach(function (b) { b.addEventListener('click', function () { salta(+b.getAttribute('data-t') + (still ? 3 : 0), still); va(); }); });
+    /* al mòbil la línia es passa amb el dit sota el capçal fix, com en un editor */
+    lv.addEventListener('touchstart', function () { dit = true; on = false; boto(); }, { passive: true });
+    lv.addEventListener('scroll', function () { if (!on && dit && llis.matches) { t = lv.scrollLeft / Math.max(1, lv.scrollWidth - lv.clientWidth) * T; pinta(false); } }, { passive: true });
+    new ResizeObserver(cel).observe(film.querySelector('.fm')); if (document.fonts && document.fonts.ready) document.fonts.ready.then(cel);
+    boto(); cel(); pinta(true);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { vis = x[x.length - 1].isIntersecting; va(); }, { threshold: .35 }).observe(film.querySelector('.fm')); else { vis = true; va(); }
+  })();
   $('mk-go').addEventListener('click', function () { try { sessionStorage.setItem('nx-idea', 'Quiero web y marketing a la vez.\nQué vendo: \nA quién: \nMis redes ahora: \n'); } catch (e) {} });
 })();
 </script>
