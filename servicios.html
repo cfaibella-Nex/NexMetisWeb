@@ -228,6 +228,44 @@
     .shop { margin: 46px 0 0 30px; } .shop.v .copia { transform: translate(-30px, -42px); } .log { margin-left: 0; } .ask { margin-bottom: 30px; }
   }
   @media (prefers-reduced-motion: reduce) { .nt, .ph li, .flow *, .flow li::before, .copia, .cara .av { transition: none !important; } .cara .new { animation: none; } }
+
+  /* 5 · la web i les xarxes: el mateix producte al vídeo i a la pàgina on arriba la gent */
+  .mkt h2 { font-size: clamp(44px, 6.6vw, 104px); }
+  .vs-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 40px; margin: 74px 0 0; } .vs-h .try { margin: 0; }
+  .vs { display: flex; gap: 8px; } .vs button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 48px; padding: 12px 22px; font-size: 17px; font-weight: 600; line-height: 1.3; color: #fff; background: #0F2A48; border-radius: 999px; transition: background-color 200ms, transform 160ms var(--ease); } .vs button:hover { background: #1B416B; } .vs button:active { transform: scale(.97); } .vs button[aria-pressed=true] { background: #FDFAF5; color: #071423; } .vs button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .duo { position: relative; display: grid; grid-template-columns: minmax(0, 318px) minmax(0, 1fr); gap: clamp(60px, 9vw, 150px); align-items: center; margin-top: 44px; }
+  .reel { position: relative; aspect-ratio: 9 / 17.6; padding: 9px; border-radius: 44px; background: #05070B; box-shadow: 0 0 0 1px rgba(160,220,255,.4), 0 0 80px rgba(80,180,255,.3), 0 50px 110px rgba(1,6,14,.7); }
+  .rl-p { position: relative; height: 100%; border-radius: 35px; overflow: hidden; color: #fff; background: #1D2A2A; } .rl-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rl-p::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,14,.66), rgba(6,10,14,0) 24%, rgba(6,10,14,0) 38%, rgba(6,10,14,.82) 76%); }
+  .rl-p > :not(img) { z-index: 1; } .rl-b { position: absolute; left: 22px; right: 22px; top: 20px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.4); overflow: hidden; } .rl-b i { display: block; height: 100%; background: #fff; transform-origin: 0 0; }
+  .rl-n { position: absolute; left: 22px; top: 36px; font-size: 16px; font-weight: 600; }
+  .rl-s { position: absolute; left: 22px; right: 18px; bottom: 96px; margin: 0; font-size: 33px; font-weight: 700; line-height: 1.04; letter-spacing: -.03em; } .rl-s span { display: block; } .rl-s span:last-child { margin-top: 10px; font-size: 19px; font-weight: 600; letter-spacing: 0; }
+  .rl-c { position: absolute; left: 22px; right: 22px; bottom: 26px; padding: 15px; text-align: center; font-size: 17px; font-weight: 600; line-height: 1.2; background: #fff; color: #2B1430; border-radius: 40px; }
+  .wb { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #FFFDF7; color: #2B1430; box-shadow: 0 0 0 1px rgba(160,220,255,.4), 0 0 90px rgba(80,180,255,.3), 0 50px 110px rgba(1,6,14,.6); container: wb / inline-size; }
+  .wb-n { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; gap: 26px; align-items: center; padding: 20px 30px; font-size: 15px; background: #FFFDF7; } .wb-n b { margin-right: auto; font-family: var(--serif); font-size: 23px; }
+  .wb-t { position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 46%; padding: 0 30px 34px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; } .wb-t p { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 7.4cqw, 66px); line-height: 1; letter-spacing: -.03em; } .wb-t small { display: block; margin: 16px 0 24px; font-size: 17px; line-height: 1.45; }
+  .wb-c { padding: 14px 26px; font-size: 16px; font-weight: 600; background: #2B1430; color: #FFFDF7; border-radius: 40px; }
+  .wb-f { position: absolute; left: 47%; right: 0; top: 68px; bottom: 0; overflow: hidden; } .wb-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* passos: apareix el text del vídeo, es toca el botó, viatja la llum i la web s'obre pel producte */
+  .duo.go .rl-p img { animation: rl-zoom 5s linear both; } @keyframes rl-zoom { from { transform: scale(1.16); } to { transform: none; } }
+  .duo.go .rl-b i { animation: rl-bar 3s linear both; } @keyframes rl-bar { from { transform: scaleX(0); } to { transform: none; } }
+  .duo.go .rl-s span { animation: rl-txt 420ms var(--ease) both; } .duo.go .rl-s span:nth-child(1) { animation-delay: 300ms; } .duo.go .rl-s span:nth-child(2) { animation-delay: 900ms; } .duo.go .rl-s span:nth-child(3) { animation-delay: 1700ms; } @keyframes rl-txt { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .duo.go .rl-c { animation: rl-tap 700ms var(--ease) 2700ms both; } .duo.obre .wb-t .wb-c { animation: rl-tap 700ms var(--ease) 1200ms both; } @keyframes rl-tap { 0%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(127,212,255,0); } 40% { transform: scale(.94); box-shadow: 0 0 0 12px rgba(127,212,255,.55); } }
+  #wb-i { transition: clip-path 900ms var(--ease); clip-path: inset(0); } .duo.esp #wb-i { clip-path: inset(0 0 0 100%); transition: none; }
+  .duo.obre .wb-t > * { animation: rl-txt 480ms var(--ease) both; } .duo.obre .wb-t > small { animation-delay: 120ms; }
+  .duo-l { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 318px) minmax(0, 1fr); gap: clamp(60px, 9vw, 150px); margin-top: 30px; font-size: 18px; line-height: 1.5; color: var(--text); } .duo-l p { margin: 0; max-width: 44ch; } .duo-l b { display: block; margin-bottom: 6px; font-size: 21px; line-height: 1.25; color: #fff; }
+  .jo { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 40px 80px; margin-top: 100px; padding: clamp(30px, 4.4vw, 68px); background: #fff; color: #111614; border-radius: 6px; }
+  .jo-n { position: relative; display: inline-block; margin: 0; font-size: clamp(60px, 7.4vw, 116px); font-weight: 700; line-height: .84; letter-spacing: -.06em; } .jo-h p:not(.jo-n) { margin: 26px 0 0; max-width: 36ch; font-size: 19px; line-height: 1.5; }
+  .jo .btn { background: #111614; color: #fff; } .jo .btn:hover { background: #C92414; } .jo .txt { color: #111614; border-color: #C92414; } .jo a:focus-visible { outline-color: #111614; }
+  .jo dl { margin: 0; align-self: end; } .jo dl div { display: grid; grid-template-columns: 7.2em 1fr; gap: 6px 24px; align-items: baseline; padding: 17px 0; border-top: 2px solid #111614; } .jo dt { font-size: 22px; font-weight: 700; letter-spacing: -.02em; } .jo dd { margin: 0; font-size: 18px; line-height: 1.42; }
+  .jo-p { margin: 20px 0 0; font-size: 17px; line-height: 1.5; color: var(--text); }
+  @container wb (max-width: 560px) { .wb-n { padding: 13px 16px; } .wb-n span { display: none; } .wb-n b { font-size: 19px; } .wb-f { left: 0; top: 50px; bottom: 52%; } .wb-t { width: auto; right: 0; padding: 0 16px 18px; } .wb-t p { font-size: 34px; } .wb-t small { font-size: 15px; margin: 8px 0 14px; } .wb-c { align-self: stretch; text-align: center; } }
+  @media (max-width: 960px) {
+    .vs-h { margin-top: 44px; } .vs { width: 100%; } .vs button { flex: 1; padding: 12px 6px; text-align: center; font-size: 16px; }
+    .duo { grid-template-columns: minmax(0, 1fr); gap: 64px; } .reel { width: 236px; margin: 0 auto; } .rl-s { font-size: 27px; bottom: 84px; } .rl-s span:last-child { font-size: 17px; } .rl-c { bottom: 20px; padding: 13px; } .wb { aspect-ratio: 4 / 4.7; }
+    .duo-l { grid-template-columns: minmax(0, 1fr); gap: 20px; } .jo { grid-template-columns: minmax(0, 1fr); margin: 70px -20px 0; padding: 40px 20px 34px; border-radius: 0; } .jo dl div { grid-template-columns: 6em 1fr; gap: 4px 14px; } .jo dt { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .duo *, .duo.go * { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -366,6 +404,38 @@
     </div>
   </section>
 
+  <section class="svc mkt" id="marketing" aria-labelledby="h-mkt" data-llum="-.16 .012 60 .7 0; -.18 .16 60 .8 0" data-llum-m="-.16 .01 20 .4 0; -.16 .1 20 .4 0">
+    <div class="wrap">
+      <div class="cap2">
+        <h2 id="h-mkt">Marketing y publicidad</h2>
+        <p class="lead">Una web necesita que la encuentren. Las redes necesitan un sitio donde acabar la venta. Por eso colaboramos con jeorfa: él lleva la estrategia y las campañas, y nosotros la web.</p>
+      </div>
+      <div class="vs-h"><p class="try" id="vs-t">Elige qué se promociona esta semana. Cambian el vídeo y la web a la vez.</p>
+        <div class="vs" role="group" aria-labelledby="vs-t"><button type="button" aria-pressed="true">Tulipanes</button><button type="button" aria-pressed="false">Ranúnculos</button><button type="button" aria-pressed="false">Rosas</button></div></div>
+      <div class="duo on" id="duo" data-llum="-.1 .5 70 .9 .06; .2 .5 30 1 0; .36 .5 16 1 0; .7 .5 30 1 0; 1.1 .5 70 .9 0" data-llum-m="-.1 .2 30 .7 .05; .5 .4 14 1 0; .5 .6 10 1 0; .5 .8 14 1 0; -.12 1 20 .7 0">
+        <div class="reel" aria-hidden="true">
+          <div class="rl-p"><img id="rl-i" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><span class="rl-b"><i></i></span><b class="rl-n">floresdebarrio</b>
+            <p class="rl-s"><span>Han llegado</span><span id="rl-n">los tulipanes.</span><span>Solo esta semana.</span></p>
+            <span class="rl-c">Encargar</span></div>
+        </div>
+        <div class="wb" aria-hidden="true">
+          <div class="wb-n"><b>Flores de barrio</b><span>Ramos</span><span>Plantas</span><span>Encargos</span></div>
+          <div class="wb-t"><p id="wb-n">Tulipanes</p><small id="wb-s">Los del vídeo. Encarga hoy y recoge mañana en la tienda.</small><span class="wb-c">Encargar</span></div>
+          <div class="wb-f"><img id="wb-o" src="assets/dw/flor-puesto.webp" alt="" width="1184" height="789" loading="lazy"><img id="wb-i" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"></div>
+        </div>
+      </div>
+      <p class="sr" id="vs-l" aria-live="polite"></p>
+      <div class="duo-l"><p><b>El vídeo despierta las ganas</b>Lo prepara jeorfa, con una idea clara de qué se vende y a quién.</p><p><b>La web lo convierte en un encargo</b>La hacemos nosotros. Quien llega encuentra justo lo que ha visto.</p></div>
+
+      <div class="jo">
+        <div class="jo-h"><p class="jo-n">jeorfa</p><p>Editor de vídeo y especialista en marketing. Colabora con Nexmetis en la parte de estrategia, campañas y redes.</p>
+          <div class="acts"><a class="btn" href="https://jeorfa.nexsocial.org/servicios/" target="_blank" rel="noopener">Ver la web de jeorfa<span class="sr"> (se abre en una pestaña nueva)</span></a><a class="txt" id="mk-go" href="index.html?servicio=web-marketing#nx-contacto">Pedir web y marketing</a></div></div>
+        <dl><div><dt>Estudio</dt><dd>Tu producto, tu competencia y cómo quieres posicionarte.</dd></div><div><dt>Campaña</dt><dd>El mensaje, los canales y el calendario.</dd></div><div><dt>Contenido</dt><dd>Vídeos y publicaciones que llevan a tu web.</dd></div><div><dt>Resultados</dt><dd>Qué ha funcionado y qué conviene hacer después.</dd></div></dl>
+      </div>
+      <p class="jo-p">Es un servicio adicional: puedes pedir solo la web. La floristería es un ejemplo.</p>
+    </div>
+  </section>
+
   <section class="end" aria-labelledby="cb-h" data-llum=".9 .03 80 .9; 1 .2 80 1; .93 .42 46 1" data-llum-m="1.14 .02 60 .9; .9 .1 60 1; 1.12 .3 40 .8; 1.12 .55 30 .8">
     <div class="wrap">
       <h2 id="cb-h">¿Hablamos de tu proyecto?</h2>
@@ -499,6 +569,24 @@
     var m = M[k]; if (st[m[0]] === m[1]) { say(['Ese cambio ya está publicado']); return; }
     prev = { h: st.h, a: st.a }; st[m[0]] = m[1]; show(); say([m[2], 'Revisada en móvil y ordenador', 'Copia de seguridad guardada antes de empezar']);
   });
+
+  /* 5 · el mateix producte al vídeo i a la web */
+  var du = $('duo'), vb = [].slice.call(document.querySelectorAll('.vs button')), vt = [], mt = false, VS = [['tulipanes', 'Tulipanes', 'los tulipanes.', '50% 50%', 'Los'], ['puesto', 'Ranúnculos', 'los ranúnculos.', '22% 50%', 'Los'], ['ramo', 'Rosas', 'las rosas.', '32% 50%', 'Las']];
+  function foto(id, v) { $(id).src = 'assets/dw/flor-' + v[0] + '.webp'; $(id).style.objectPosition = v[3]; }
+  function text(v) { $('wb-n').textContent = v ? v[1] : 'Flores de temporada'; $('wb-s').textContent = (v ? v[4] + ' del vídeo. ' : '') + 'Encarga hoy y recoge mañana en la tienda.'; }
+  function promo(i) {
+    var v = VS[i], ara = $('wb-i').getAttribute('src'), pos = $('wb-i').style.objectPosition;
+    vt.forEach(clearTimeout); vt = []; foto('rl-i', v); $('rl-n').textContent = v[2]; vb.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    if (still) { foto('wb-i', v); text(v); return; }
+    /* la web es queda com estava fins que hi arriba la visita del vídeo */
+    if (promo.fet && !du.classList.contains('esp')) { $('wb-o').src = ara; $('wb-o').style.objectPosition = pos; }
+    promo.fet = true; du.classList.remove('go', 'obre'); du.classList.add('esp'); foto('wb-i', v); void du.offsetWidth; du.classList.add('go');
+    vt.push(setTimeout(function () { window.nxLlum && nxLlum.corre(du.querySelector('.reel'), du.querySelector('.wb'), 1100); }, 2900));
+    vt.push(setTimeout(function () { text(v); du.classList.remove('esp'); du.classList.add('obre'); }, 3600)); vt.push(setTimeout(function () { du.classList.remove('go'); }, 5400));
+  }
+  vb.forEach(function (b, i) { b.addEventListener('click', function () { mt = true; promo(i); $('vs-l').textContent = 'Vídeo y web de ejemplo con ' + VS[i][1].toLowerCase() + '.'; }); });
+  if (!still && 'IntersectionObserver' in window) { du.classList.add('esp'); text(null); new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); if (!mt) promo(0); } }, { threshold: small.matches ? .3 : .5 }).observe(small.matches ? du.querySelector('.reel') : du); }
+  $('mk-go').addEventListener('click', function () { try { sessionStorage.setItem('nx-idea', 'Quiero web y marketing a la vez.\nQué vendo: \nA quién: \nMis redes ahora: \n'); } catch (e) {} });
 })();
 </script>
 </body>

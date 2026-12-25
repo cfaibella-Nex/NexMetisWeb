@@ -937,6 +937,7 @@ document.addEventListener('pointermove', function (e) {
         <option value="Consultoría digital">Consultoría digital</option>
         <option value="Automatización e IA">Automatización e IA</option>
         <option value="Mantenimiento y soporte">Mantenimiento y soporte</option>
+        <option value="Web y marketing">Web y marketing</option>
         <option value="Varios o aún no lo sé">Varios o aún no lo sé</option>
         </select></span>
         <span class="nxc-g nxc-w"><label for="nxc-m">Os cuento:</label> <textarea class="nxc-f" id="nxc-m" name="mensaje" required="required" rows="1" placeholder="qué queréis construir o automatizar"></textarea></span>
@@ -1041,7 +1042,7 @@ class Component extends DCLogic {
     const msg = document.getElementById('nx-form-msg');
     if (!form) return;
     const q = new URLSearchParams(location.search);
-    const names = { 'diseno-web': 'Diseño web', 'consultoria': 'Consultoría digital', 'automatizacion-ia': 'Automatización e IA', 'mantenimiento': 'Mantenimiento y soporte' };
+    const names = { 'diseno-web': 'Diseño web', 'consultoria': 'Consultoría digital', 'automatizacion-ia': 'Automatización e IA', 'mantenimiento': 'Mantenimiento y soporte', 'web-marketing': 'Web y marketing' };
     const sel = document.getElementById('nx-servicio');
     if (sel && names[q.get('servicio')]) sel.value = names[q.get('servicio')];
     /* el que s'ha triat a les demos de Diseño web, Servicios o Proyectos arriba

@@ -55,3 +55,8 @@ FOTOS (assets/dw/): totes CC0, Wikimedia Commons, col.leccio Unsplash. No cal ci
   flor-tulipanes                    Bianka Csenki (Tulips in the flowermarket)
   flor-puesto                       Alisa Anton (Roses at the florists)
   flor-ramo                         Jez Timms (Pastel rose bouquet)
+
+MARKETING AMB JEORFA (servicios.html, seccio id="marketing")
+  Demo "que es promociona": productes al final del fitxer, llista VS (foto flor-*.webp, nom, frase). 
+  Enllac a https://jeorfa.nexsocial.org/servicios/. El formulari de l'inici te l'opcio "Web y marketing" (?servicio=web-marketing).
+  Tambe hi ha una pregunta frequent a diseno-web-badalona.html (al text i a les dades de Google, mateix text als dos llocs).
