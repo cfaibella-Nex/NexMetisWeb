@@ -30,3 +30,28 @@ VIDEOS
   media/corp-1080.mp4 i corp-720.mp4        corporatiu (ordinador / mobil)
   media/hero-nm-1080.mp4 i hero-nm-720.mp4  entrada (ordinador / mobil)
   Si es torna a muntar l'entrada, revisar START i LOOP_IN a initHeroVideo (index.html).
+
+MAQUETES DE DISEÑO WEB (assets/dw/)
+  Una foto per a cada tipus i caracter: comercio-calida.webp, entidad-sobria.webp, etc.
+  Per canviar-ne una, posa la nova amb el mateix nom (uns 1200 px d'ample).
+  Els textos i la carta son a diseno-web-badalona.html, objectes T i CARTA. Les de boda surten d'assets/p/boda/.
+
+COMUNITAT NEXSOCIAL (proyectos.html, seccio id="com")
+  Captures: assets/p/com-1/-2/-3/-m. Demo "publica una actividad": textos al mateix HTML, passos al final (id "pub").
+  Les tres fotos de la demo venen de comunitat.nexsocial.org, i alla consten com a generades amb IA.
+
+FOTOS (assets/dw/): totes CC0, Wikimedia Commons, col.leccio Unsplash. No cal citar-ne l'autor; queda aqui per si us ho demanen.
+  comercio-calida, comercio-sobria  Eaters Collective (Plate of Pasta / Pesto Pasta)
+  comercio-atrevida                 Fabrizio Magoni (Gourmet Chef)
+  entidad-calida                    Ali Inay (Brunching with Friends)
+  entidad-sobria                    Alexis Brown (Students learning together)
+  entidad-atrevida                  Hannah Rodrigo (Concert crowd)
+  profesional-calida                Juliette Leufke (Writer at work)
+  profesional-sobria                Roman Bozhko (Clean minimalist office), logotip esborrat
+  profesional-atrevida              Ludde Lorentz (Infinite spiral stairs)
+  cooperativa-calida                Agence Producteurs Locaux Damien Kuhn (Farming Potatoes)
+  cooperativa-sobria                Igor Ovsyannykov (Craft Workshop)
+  cooperativa-atrevida              Harshal Hirve (Organic Carrots)
+  flor-tulipanes                    Bianka Csenki (Tulips in the flowermarket)
+  flor-puesto                       Alisa Anton (Roses at the florists)
+  flor-ramo                         Jez Timms (Pastel rose bouquet)

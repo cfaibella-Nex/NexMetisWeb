@@ -150,7 +150,7 @@
 
   .bench { grid-column: 2; grid-row: 1 / span 2; align-self: center; perspective: 1700px; margin-right: min(-60px, calc((1240px - 100vw) / 2 + 20px)); }
   .tilt { position: relative; margin-left: auto; max-width: calc((100vh - 250px) * 1.45); transform: rotateY(calc(-15deg + var(--rx, 0) * 7deg)) rotateX(calc(6deg - var(--ry, 0) * 5deg)) rotateZ(1.2deg); transform-style: preserve-3d; transition: transform 500ms var(--ease); }
-  .sheet { position: relative; aspect-ratio: 16 / 11; background: #0A1C33; overflow: hidden; border-radius: 12px; }
+  .sheet { position: relative; isolation: isolate; aspect-ratio: 16 / 11; background: #0A1C33; overflow: hidden; border-radius: 12px; }
   .tilt > .sheet { box-shadow: 0 0 0 1px rgba(160,220,255,.55), 0 0 90px rgba(80,180,255,.35), 0 50px 110px rgba(1,6,14,.65); }
   .phone { position: absolute; right: 7%; bottom: -17%; width: 21%; aspect-ratio: 9 / 18.4; background: #050D18; padding: 5px; border-radius: 24px; transform: translateZ(90px); box-shadow: 0 0 0 1px rgba(160,220,255,.5), 0 30px 60px rgba(1,6,14,.6); }
   .phone .sheet { aspect-ratio: auto; height: 100%; border-radius: 19px; }
@@ -176,94 +176,127 @@
   .pg.sobria { --f: 'Archivo', sans-serif; --fd: 'Archivo', sans-serif; --w: 500; --ls: -.035em; --b: #EEF2F0; --i: #13221E; --a: #1E5747; --on: #FFFFFF; --c2: #C3D3CB; --c3: #8FA89D; --r: 0; }
   .pg.atrevida { --f: 'Bricolage Grotesque', sans-serif; --fd: 'Bricolage Grotesque', sans-serif; --w: 800; --ls: -.045em; --b: #FF7DB0; --i: #1D0F3B; --a: #1D0F3B; --on: #FFE45C; --c2: #FFE45C; --c3: #4A2BE0; --r: .35em; }
 
-  /* comerç o restaurant: la carta mana */
-  .t-comercio .big { position: absolute; font-size: 6.4em; left: .37em; top: .95em; max-width: 5.6em; }
-  .t-comercio .plate { position: absolute; right: -8em; top: 5em; width: 38em; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, transparent 0 58%, rgba(255,255,255,.35) 58.5% 60%, transparent 60.5%), var(--c2); }
-  .t-comercio .plate b { position: absolute; border-radius: 50%; background: var(--a); }
-  .t-comercio .plate b:nth-child(1) { left: 24%; top: 26%; width: 34%; height: 34%; }
-  .t-comercio .plate b:nth-child(2) { left: 50%; top: 44%; width: 24%; height: 24%; background: var(--c3); }
-  .t-comercio .plate b:nth-child(3) { left: 32%; top: 58%; width: 17%; height: 17%; background: var(--i); }
-  .t-comercio .plate b:nth-child(4) { left: 55%; top: 26%; width: 13%; height: 13%; background: var(--b); }
-  .t-comercio .menu { position: absolute; left: 2.4em; bottom: 6.2em; width: 25em; padding: 0; list-style: none; }
-  .t-comercio .menu li { display: flex; justify-content: space-between; padding: .6em 0; border-top: 1px solid currentColor; font-size: 1.12em; }
-  .t-comercio .bar { position: absolute; inset: auto 0 0 0; height: 4.6em; padding: 0 2.4em; display: flex; align-items: center; gap: 2em; background: var(--i); color: var(--b); }
-  /* entitat: l'agenda és el cartell */
-  .t-entidad .head { display: flex; justify-content: space-between; align-items: end; gap: 2em; padding: 1em 2.4em 0; }
-  .t-entidad .big { font-size: 4em; max-width: 9em; }
-  .t-entidad .days { position: absolute; left: 0; right: 0; bottom: 0; top: 19em; display: grid; grid-template-columns: 1.5fr 1fr 1fr; }
-  .t-entidad .days > div { padding: 1.4em 2.4em; background: var(--a); color: var(--on); display: flex; flex-direction: column; justify-content: space-between; }
-  .t-entidad .days > div:nth-child(2) { background: var(--c2); color: var(--i); padding-inline: 1.6em; }
-  .t-entidad .days > div:nth-child(3) { background: var(--i); color: var(--b); padding-inline: 1.6em; }
-  .t-entidad .days strong { font-family: var(--fd); font-weight: var(--w); font-size: 9.5em; line-height: .8; letter-spacing: -.05em; }
-  .t-entidad .days > div + div strong { font-size: 6.4em; }
-  .t-entidad .days span { font-size: 1.35em; font-weight: 600; }
-  /* professional: una frase i l'agenda per demanar hora */
-  .t-profesional .big { position: absolute; left: .5em; top: 1.7em; font-size: 4.9em; max-width: 6.2em; }
-  .t-profesional .sig { position: absolute; left: 2.4em; bottom: 2.4em; font-size: 1.1em; max-width: 24em; }
-  .t-profesional .cita { position: absolute; right: 0; top: 0; bottom: 0; width: 24em; padding: 7em 2.4em 2.4em; background: var(--a); color: var(--on); }
-  .t-profesional .cita p { font-size: 1.9em; font-family: var(--fd); font-weight: var(--w); line-height: 1.1; }
-  .t-profesional .cita div { margin-top: 1.8em; display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
-  .t-profesional .cita span { border: 1px solid currentColor; border-radius: var(--r); padding: .85em 0; text-align: center; }
-  .t-profesional .cita span.s { background: var(--on); color: var(--a); font-weight: 700; }
-  .t-profesional .cita .go { margin-top: 1.8em; background: var(--c2); color: var(--i); padding: .85em 1.6em; border: 0; }
-  .t-profesional .nav i { position: relative; z-index: 1; color: var(--on); gap: 1.4em; }
-  /* cooperativa: moltes formes, una feina */
-  .t-cooperativa .ppl { position: absolute; left: 0; right: 0; bottom: 0; height: 19em; }
-  .t-cooperativa .ppl b { position: absolute; bottom: 0; width: 13em; height: 15em; border-radius: 9em 9em 0 0; background: var(--a); }
-  .t-cooperativa .ppl b::before { content: ''; position: absolute; left: 50%; top: -5.6em; width: 6em; height: 6em; margin-left: -3em; border-radius: 50%; background: inherit; }
-  .t-cooperativa .ppl b:nth-child(1) { left: 2%; height: 9em; background: var(--c2); }
-  .t-cooperativa .ppl b:nth-child(2) { left: 18%; height: 12.5em; }
-  .t-cooperativa .ppl b:nth-child(3) { left: 36%; height: 8em; background: var(--i); }
-  .t-cooperativa .ppl b:nth-child(4) { left: 53%; height: 11em; background: var(--c3); }
-  .t-cooperativa .ppl b:nth-child(5) { left: 71%; height: 9em; background: var(--a); }
-  .t-cooperativa .ppl b:nth-child(6) { left: 86%; height: 13em; background: var(--c2); }
-  .t-cooperativa .big { font-size: 4.7em; text-align: center; padding: .15em .6em 0; }
-  .t-cooperativa .sub { text-align: center; font-size: 1.3em; margin-top: .7em; }
-  /* boda: la invitació */
-  .t-boda { text-align: center; }
-  .t-boda .card { position: absolute; inset: 2.6em; border: 1px solid var(--a); padding: 3.4em 2em 0; }
-  .t-boda .card::before { content: ''; position: absolute; inset: .7em; border: 1px solid var(--a); opacity: .45; }
-  .t-boda .big { font-size: 5.6em; padding: .28em .2em .1em; }
-  .t-boda .when { font-size: 1.5em; margin-top: .6em; }
-  .t-boda .rs { margin-top: 1.9em; display: flex; justify-content: center; gap: 1em; }
-  .t-boda .rs span { border: 1px solid var(--a); border-radius: var(--r); padding: .75em 1.4em; }
-  .t-boda .sprig { position: absolute; width: 17em; color: var(--c3); }
-  .t-boda .sprig.a { left: -1.6em; bottom: -2em; }
-  .t-boda .sprig.b { right: -1.6em; top: -2em; transform: rotate(180deg); }
+  /* les maquetes: foto real de fons i una composició pròpia per a cada tipus i caràcter */
+  .pg .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pg > :not(.ph) { position: relative; }
+  .pg .nav { z-index: 3; }
+  .pg .sub { font-size: 1.25em; line-height: 1.4; }
+  .pg ul { list-style: none; padding: 0; }
+  .pg .out { display: inline-block; padding: .7em 1.3em; border: 1px solid currentColor; border-radius: var(--r); font-weight: 600; white-space: nowrap; }
+  .pg .acts { display: flex; gap: .9em; flex-wrap: wrap; }
+  .pg .abs { position: absolute; }
 
-  /* versió de mòbil dels mateixos esbossos: no és una miniatura, es recol·loca */
+  /* restaurant */
+  .t-comercio .menu li { display: flex; justify-content: space-between; gap: 1.2em; padding: .62em 0; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+  .t-comercio .menu li span + span { white-space: nowrap; font-weight: 600; }
+  .t-comercio.calida { --b: #FFF6EA; --i: #3A1D10; }
+  .t-comercio.calida .ph { transform: scaleX(-1); left: 12%; }
+  .t-comercio.calida .nav { background: var(--b); }
+  .t-comercio.calida .card { position: absolute; left: 0; top: 0; bottom: 0; width: 27.5em; padding: 6.4em 2.4em 2.4em; background: var(--b); display: flex; flex-direction: column; }
+  .t-comercio.calida .big { font-size: 4.7em; } .t-comercio.calida .sub { margin-top: .9em; }
+  .t-comercio.calida .menu { margin-top: auto; font-size: 1.12em; } .t-comercio.calida .acts { margin-top: 1.3em; }
+  .t-comercio.sobria { --b: #E9EBEE; --i: #14201B; --a: #14201B; }
+  .t-comercio.sobria .ph { left: 23%; width: 92%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%); mask-image: linear-gradient(90deg, transparent, #000 24%); }
+  .t-comercio.sobria .nav { background: var(--b); } .t-comercio.sobria .card { position: absolute; inset: 0; }
+  .t-comercio.sobria .big { position: absolute; left: .48em; top: 1.7em; font-size: 5em; max-width: 5em; }
+  .t-comercio.sobria .sub { position: absolute; left: 1.92em; top: 15em; max-width: 14em; }
+  .t-comercio.sobria .menu { position: absolute; left: 2.4em; bottom: 7em; width: 18em; } .t-comercio.sobria .acts { position: absolute; left: 2.4em; bottom: 2.4em; }
+  .t-comercio.atrevida { --b: #0B0E1E; --i: #FFFFFF; --a: #FF7DB0; --on: #1D0F3B; }
+  .t-comercio.atrevida::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,10,24,.62), rgba(8,10,24,0) 30%, rgba(8,10,24,.1) 55%, rgba(8,10,24,.88)), linear-gradient(90deg, rgba(8,10,24,.78), rgba(8,10,24,0) 52%); }
+  .t-comercio.atrevida .card { position: absolute; inset: 0; z-index: 2; }
+  .t-comercio.atrevida .big { position: absolute; left: .26em; bottom: .92em; font-size: 9em; max-width: 5.2em; color: #FFE45C; line-height: .84; }
+  .t-comercio.atrevida .sub { position: absolute; left: 1.92em; top: 5.4em; max-width: 17em; }
+  .t-comercio.atrevida .menu { position: absolute; left: -1em; right: -1em; bottom: 1.6em; display: flex; gap: 2.6em; padding: 1em 3.4em; background: #FF7DB0; color: #1D0F3B; transform: rotate(-1.6deg); font-size: 1.15em; }
+  .t-comercio.atrevida .menu li { border: 0; padding: 0; white-space: nowrap; gap: .7em; } .t-comercio.atrevida .acts { display: none; }
+
+  /* entitat */
+  .t-entidad .days li { display: flex; gap: 1em; align-items: center; } .t-entidad .days strong { font-family: var(--fd); font-weight: var(--w); line-height: .9; letter-spacing: -.04em; }
+  .t-entidad .days span { line-height: 1.25; } .t-entidad .days small { display: block; font-size: .86em; opacity: .85; }
+  .t-entidad.calida { --b: #B8401F; --i: #FFF3E4; --a: #F0B03C; --on: #3A1D10; }
+  .t-entidad.calida .ph { left: 37%; width: 63%; }
+  .t-entidad.calida .nav { padding-right: 40em; } .t-entidad.calida .nav .n { max-width: none; } .t-entidad.calida .nav i { display: none; }
+  .t-entidad.calida .card { position: absolute; left: 2.4em; top: 7em; width: 19em; } .t-entidad.calida .big { font-size: 4.4em; } .t-entidad.calida .sub { margin: 1em 0 1.4em; }
+  .t-entidad.calida .days { position: absolute; left: 2.4em; bottom: 2.4em; display: flex; gap: .8em; }
+  .t-entidad.calida .days li { flex-direction: column; align-items: flex-start; justify-content: space-between; width: 12.6em; height: 11.5em; padding: 1.1em 1.2em; background: #FFF6EA; color: #3A1D10; border-radius: .8em; } .t-entidad.calida .days strong { font-size: 4.6em; color: #B8401F; }
+  .t-entidad.sobria { --b: #F1F3F1; }
+  .t-entidad.sobria .nav { background: var(--b); } .t-entidad.sobria .ph { top: 4.4em; height: 18.6em; object-position: 50% 55%; }
+  .t-entidad.sobria .card { position: absolute; left: 2.4em; top: 25.4em; width: 17em; } .t-entidad.sobria .big { font-size: 3.5em; } .t-entidad.sobria .sub { margin: .8em 0 1.1em; font-size: 1.1em; }
+  .t-entidad.sobria .days { position: absolute; left: 22em; top: 25em; width: 20em; } .t-entidad.sobria .days li { padding: .85em 0; border-top: 1px solid #13221E; } .t-entidad.sobria .days strong { font-size: 2.6em; width: 1.5em; }
+  .t-entidad.atrevida { --b: #FF7DB0; --a: #FFE45C; --on: #1D0F3B; }
+  .t-entidad.atrevida .ph { mix-blend-mode: multiply; filter: contrast(1.25) brightness(1.5); }
+  .t-entidad.atrevida .nav { color: #fff; } .t-entidad.atrevida .card { position: absolute; left: 2.4em; top: 5.6em; color: #fff; } .t-entidad.atrevida .big { font-size: 5.6em; max-width: 7em; } .t-entidad.atrevida .sub { margin: .8em 0 1.1em; max-width: 20em; }
+  .t-entidad.atrevida .days { position: absolute; left: 1.6em; bottom: .6em; color: #FFE45C; } .t-entidad.atrevida .days li:not(:last-child) { display: none; } .t-entidad.atrevida .days strong { font-size: 17em; line-height: .82; } .t-entidad.atrevida .days span { font-size: 1.9em; font-weight: 700; line-height: 1.05; align-self: flex-end; padding-bottom: .9em; color: #fff; }
+
+  /* despatx */
+  .t-profesional .cita .h { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5em; margin: .9em 0 1.1em; }
+  .t-profesional .cita .h span { border: 1px solid currentColor; border-radius: var(--r); padding: .6em 0; text-align: center; } .t-profesional .cita .h .s { background: var(--a); color: var(--on); border-color: var(--a); font-weight: 700; }
+  .t-profesional .cita p { font-size: 1.35em; font-weight: 600; }
+  .t-profesional.calida { --b: #F3E7D8; --i: #2E211A; --a: #A8432A; }
+  .t-profesional.calida .ph { left: 45%; width: 55%; top: 0; object-position: 30% 40%; } .t-profesional.calida .nav i { padding: .6em 1.2em; background: var(--b); border-radius: 9em; }
+  .t-profesional.calida .card { position: absolute; left: 2.4em; top: 7.4em; width: 22.5em; } .t-profesional.calida .big { font-size: 4.3em; } .t-profesional.calida .sub { margin-top: 1em; }
+  .t-profesional.calida .cita { position: absolute; left: 2.4em; bottom: 2.4em; width: 30em; padding: 1.6em 1.7em 1.7em; background: #FFFBF5; border-radius: 1em; box-shadow: 0 1.4em 3em rgba(46,33,26,.22); }
+  .t-profesional.sobria { --b: #DDE5E8; --i: #14232B; --a: #14232B; }
+  .t-profesional.sobria .nav { background: #F4F7F8; } .t-profesional.sobria .card { position: absolute; left: 2.4em; top: 7em; width: 30em; } .t-profesional.sobria .big { font-size: 4.6em; max-width: 6.4em; } .t-profesional.sobria .sub { margin-top: 1em; max-width: 20em; }
+  .t-profesional.sobria .cita { position: absolute; left: 0; bottom: 0; width: 43em; padding: 1.5em 2.4em 1.6em; background: #F4F7F8; display: grid; grid-template-columns: auto 1fr auto; gap: 1.6em; align-items: center; } .t-profesional.sobria .cita .h { margin: 0; }
+  .t-profesional.atrevida { --b: #FFE45C; --i: #1D0F3B; --a: #FF7DB0; --on: #1D0F3B; }
+  .t-profesional.atrevida .ph { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.35) brightness(1.12); object-position: 50% 45%; }
+  .t-profesional.atrevida .nav { background: #FFE45C; } .t-profesional.atrevida .card { position: absolute; left: 0; bottom: 0; width: 34em; padding: 2em 2.4em 9.4em; background: #1D0F3B; color: #fff; } .t-profesional.atrevida .big { font-size: 5em; color: #FFE45C; } .t-profesional.atrevida .sub { margin-top: .8em; }
+  .t-profesional.atrevida .cita { position: absolute; left: 2.4em; bottom: 1.8em; width: 29em; color: #fff; } .t-profesional.atrevida .cita .go { display: none; } .t-profesional.atrevida .cita .h { margin-bottom: 0; }
+
+  /* cooperativa */
+  .t-cooperativa .hace li { font-weight: 600; }
+  .t-cooperativa.calida { --b: #14160F; --i: #FFF6E6; --a: #F0B03C; --on: #2A1A0A; }
+  .t-cooperativa.calida .ph { object-position: 40% 50%; } .t-cooperativa.calida::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,16,10,.72), rgba(14,16,10,0) 24%, rgba(14,16,10,0) 42%, rgba(14,16,10,.9) 82%); }
+  .t-cooperativa.calida .nav, .t-cooperativa.calida .card { z-index: 2; } .t-cooperativa.calida .card { position: absolute; left: 2.4em; bottom: 2.4em; width: 40em; } .t-cooperativa.calida .big { font-size: 5.6em; } .t-cooperativa.calida .sub { margin: .8em 0 1.2em; } .t-cooperativa.calida .hace { display: none; }
+  .t-cooperativa.sobria { --b: #F4F2EC; --i: #1A2420; }
+  .t-cooperativa.sobria .ph { left: 41%; width: 59%; object-position: 42% 50%; } .t-cooperativa.sobria .nav i { background: var(--b); padding: .6em 1.2em; }
+  .t-cooperativa.sobria .card { position: absolute; left: 2.4em; top: 7em; bottom: 2.4em; width: 20.5em; display: flex; flex-direction: column; } .t-cooperativa.sobria .big { font-size: 4.1em; } .t-cooperativa.sobria .sub { margin-top: 1em; } .t-cooperativa.sobria .hace { margin: auto 0 1.4em; } .t-cooperativa.sobria .hace li { padding: .6em 0; border-top: 1px solid var(--i); }
+  .t-cooperativa.atrevida { --b: #F2701F; --i: #1D0F3B; --a: #1D0F3B; --on: #FFE45C; }
+  .t-cooperativa.atrevida .nav { background: #FFE45C; } .t-cooperativa.atrevida .card { position: absolute; left: 2.4em; bottom: 2.4em; } .t-cooperativa.atrevida .big { font-size: 7.4em; line-height: 1.02; max-width: 6.2em; } .t-cooperativa.atrevida .big span { background: #FF7DB0; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .16em .06em; } .t-cooperativa.atrevida .sub { display: none; } .t-cooperativa.atrevida .acts { margin-top: 2.2em; } .t-cooperativa.atrevida .acts .out { background: #FFE45C; border-color: #FFE45C; } .t-cooperativa.atrevida .hace { display: none; }
+
+  /* casament */
+  .t-boda .when { font-size: 1.4em; }
+  .t-boda.calida { --b: #E9DCC0; --i: #3E2A16; --a: #8A4B22; }
+  .t-boda.calida .ph { object-position: 50% 42%; } .t-boda.calida .card { position: absolute; left: 6em; top: 4.2em; width: 27em; height: 34em; padding: 4.6em 2em 0; text-align: center; background: #FFFAEF; box-shadow: 0 1.6em 4em rgba(50,32,10,.4); } .t-boda.calida .card::before { content: ''; position: absolute; inset: 1em; border: 1px solid #C79A5B; }
+  .t-boda.calida .big { font-size: 5em; padding: .5em 0 .35em; } .t-boda.calida .acts { flex-direction: column; align-items: center; margin-top: 2.6em; }
+  .t-boda.sobria { --b: #EFEDEA; --i: #2B2826; --a: #2B2826; }
+  .t-boda.sobria .ph { left: 47%; width: 53%; object-position: 50% 62%; } .t-boda.sobria .card { position: absolute; left: 3.4em; top: 0; bottom: 3em; width: 23em; display: flex; flex-direction: column; justify-content: flex-end; } .t-boda.sobria .big { font-size: 5.6em; font-weight: 400; margin: .22em 0 .3em; } .t-boda.sobria .acts { margin-top: 2.2em; }
+  .t-boda.atrevida { --b: #FF7DB0; }
+  .t-boda.atrevida .ph { left: 0; width: 38%; object-position: 50% 100%; } .t-boda.atrevida .card { position: absolute; left: 0; top: 0; right: 0; bottom: 0; } .t-boda.atrevida .k { position: absolute; left: 23.2em; top: 3.4em; font-size: 1.1em; font-weight: 700; } .t-boda.atrevida .big { position: absolute; left: 2.92em; top: .72em; font-size: 8.6em; line-height: .84; max-width: 4.4em; } .t-boda.atrevida .when { position: absolute; left: 18.2em; top: 17em; font-weight: 700; white-space: nowrap; } .t-boda.atrevida .acts { position: absolute; left: 25.5em; top: 27.4em; flex-direction: column; align-items: flex-start; }
+
+  /* versió de mòbil: la foto a dalt i el més útil a mà */
   @container (max-width: 320px) {
     .pg { font-size: 5.1cqw; }
-    .pg .nav { padding: 1.5em 1.3em 1em; }
-    .pg .nav i { display: none; }
-    .pg .nav .n { max-width: 78%; font-size: 1.1em; }
-    .pg .burger { display: block; }
-    .t-comercio .big { left: .45em; top: 1.9em; font-size: 2.7em; max-width: 6em; }
-    .t-comercio .plate { width: 19em; right: -6em; top: 11em; }
-    .t-comercio .menu { left: 1.3em; right: 1.3em; width: auto; bottom: 5.2em; }
-    .t-comercio .bar { justify-content: center; } .t-comercio .bar span + span { display: none; }
-    .t-entidad .head { padding: .4em 1.3em 0; } .t-entidad .head .go { display: none; }
-    .t-entidad .big { font-size: 2.3em; }
-    .t-entidad .days { top: 11.5em; grid-template-columns: 1fr; }
-    .t-entidad .days > div, .t-entidad .days > div:nth-child(n) { flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 1em; padding: .5em 1.3em; }
-    .t-entidad .days strong, .t-entidad .days > div + div strong { font-size: 3.6em; width: 1.25em; }
-    .t-entidad .days span { font-size: 1.05em; }
-    .t-profesional .big { font-size: 2.5em; left: .52em; top: 2.1em; }
-    .t-profesional .sig { display: none; }
-    .t-profesional .cita { width: 100%; top: auto; height: 20em; padding: 1.6em 1.3em; }
-    .t-profesional .cita p { font-size: 1.5em; } .t-profesional .cita div { margin-top: 1em; } .t-profesional .cita .go { margin-top: 1em; }
-    .t-cooperativa .big { font-size: 2.6em; padding-top: .5em; }
-    .t-cooperativa .sub { padding: 0 1.4em; font-size: 1.1em; }
-    .t-cooperativa .ppl { font-size: .82em; } .t-cooperativa .ppl b { width: 10em; } .t-cooperativa .ppl b:nth-child(odd) { display: none; }
-    .t-cooperativa .ppl b:nth-child(2) { left: -4%; } .t-cooperativa .ppl b:nth-child(4) { left: 33%; } .t-cooperativa .ppl b:nth-child(6) { left: 68%; }
-    .t-boda .card { inset: 1em; padding: 7em 1em 0; } .t-boda .big { font-size: 2.6em; } .t-boda .when { font-size: 1.15em; }
-    .t-boda .rs { flex-direction: column; align-items: center; } .t-boda .sprig { width: 11em; }
+    .pg .nav, .pg.pg .nav { padding: 2.1em 1.3em .9em; }
+    .pg.t-entidad.calida .nav { padding-right: 1.3em; }
+    .pg.sobria .nav, .pg.t-entidad.calida .nav, .pg.t-profesional.calida .nav { background: var(--b); }
+    .pg .nav i, .pg.pg .nav i { display: none; } .pg .nav .n { max-width: 78%; font-size: 1.1em; } .pg .burger { display: block; }
+    .pg.pg .sub { font-size: 1em; }
+    .pg.pg .card { left: 1.3em; right: 1.3em; width: auto; top: auto; bottom: 1.4em; height: auto; padding: 0; background: none; box-shadow: none; display: block; }
+    .pg.pg .ph { left: 0; width: 100%; top: 0; height: 21em; -webkit-mask-image: none; mask-image: none; }
+    .pg.pg .big { position: static; font-size: 2.6em; max-width: none; } .pg.pg .sub, .pg.pg .menu, .pg.pg .acts, .pg.pg .when { position: static; width: auto; max-width: none; }
+    .pg.pg .sub { margin: .6em 0 .8em; } .pg.pg .acts { margin-top: .9em; } .pg.pg .acts .out { display: none; } .pg.pg .acts .go { display: block; flex: 1; text-align: center; }
+    .t-entidad.pg.pg:not(.atrevida) .ph { height: 15.5em; } .t-profesional.pg.pg:not(.atrevida) .ph { height: 17.4em; } .t-cooperativa.sobria.pg.pg .ph { height: 18.6em; }
+    .t-comercio.pg .menu { display: block; margin-top: .4em; font-size: .92em; }
+    .t-comercio.calida .ph { left: 0; } .t-comercio.sobria .ph { object-position: 70% 50%; }
+    .t-comercio.atrevida.pg .ph, .t-entidad.atrevida.pg .ph, .t-cooperativa.calida.pg .ph, .t-cooperativa.atrevida.pg .ph, .t-profesional.atrevida.pg .ph { height: 100%; }
+    .t-comercio.atrevida::after { background: linear-gradient(180deg, rgba(8,10,24,.7), rgba(8,10,24,0) 26%, rgba(8,10,24,.1) 40%, rgba(8,10,24,.92) 66%); }
+    .t-comercio.atrevida .ph { object-position: 58% 50%; } .t-comercio.atrevida .big { font-size: 3.2em; } .t-comercio.atrevida.pg .menu { background: none; color: #fff; transform: none; padding: 0; } .t-comercio.atrevida .menu li { padding: .5em 0; border-top: 1px solid rgba(255,255,255,.4); justify-content: space-between; } .t-comercio.atrevida .acts { display: flex; }
+    .pg.t-entidad .days { position: static; display: block; width: auto; margin-top: .8em; } .pg.t-entidad .days li { flex-direction: row; align-items: center; justify-content: flex-start; width: auto; height: auto; padding: .5em 0; background: none; color: inherit; border-radius: 0; border-top: 1px solid currentColor; font-size: .92em; } .pg.t-entidad .days strong { font-size: 2em; width: 1.4em; color: inherit; }
+    .t-entidad .card { padding-bottom: 14.6em !important; } .t-entidad .days { position: absolute !important; left: 1.3em !important; right: 1.3em; bottom: 1.2em !important; top: auto !important; }
+    .t-entidad.atrevida .days li:not(:last-child) { display: flex; } .t-entidad.atrevida .days strong { line-height: .9; } .t-entidad.atrevida .days span { font-size: 1em; align-self: center; padding: 0; } .t-entidad.sobria .nav { background: var(--b); }
+    .pg.t-profesional .card { bottom: 12.6em; } .pg.t-profesional .cita { left: 0; right: 0; bottom: 0; width: auto; padding: 1.1em 1.3em 1.4em; border-radius: 0; display: block; box-shadow: none; } .t-profesional .cita .h, .t-profesional.sobria .cita .h, .t-profesional.atrevida .cita .h { margin: .7em 0 .9em; font-size: .85em; } .pg.t-profesional .cita .go { display: block; text-align: center; }
+    .t-profesional.atrevida.pg .card { left: 0; right: 0; bottom: 0; padding: 1.4em 1.3em 13.6em; background: #1D0F3B; } .t-profesional.sobria .ph { object-position: 78% 100%; } .t-profesional.calida .ph { object-position: 20% 40%; } .t-profesional .big { font-size: 2.3em !important; }
+    .t-cooperativa.atrevida .big { font-size: 3.3em; } .t-cooperativa.sobria.pg .hace { margin: .8em 0; font-size: .92em; }
+    .t-boda.pg .card { bottom: 1.6em; } .t-boda.pg.pg .ph { height: 60%; } .t-boda.atrevida.pg.pg .ph { height: 53%; } .t-boda.pg.pg .when { white-space: normal; } .t-boda.calida.pg .card { left: 0; right: 0; bottom: 0; padding: 1.8em 1.3em 1.6em; background: #FFFAEF; } .t-boda.calida .card::before { inset: .5em; } .t-boda.pg .big { padding: .15em 0 .25em; } .t-boda.atrevida .k { position: static; } .t-boda.atrevida .big { font-size: 3.3em; margin: .1em 0 .2em; } .t-boda.sobria .ph { object-position: 50% 60%; }
   }
 
   /* estat de dibuix: tot en línia, sense color */
   .pg.wire { background: #0A1C33; color: #BBD9FF; }
-  .pg.wire *, .pg.wire *::before { background: transparent !important; color: #BBD9FF !important; border-color: #7FC4FF !important; }
-  .pg.wire .go, .pg.wire b, .pg.wire .bar, .pg.wire .plate, .pg.wire .days > div, .pg.wire .cita, .pg.wire .ppl b::before { box-shadow: inset 0 0 0 1px #7FC4FF; }
+  .pg.wire::after { display: none; }
+  .pg.wire *, .pg.wire *::before { background: transparent !important; color: #BBD9FF !important; border-color: #7FC4FF !important; box-shadow: none !important; }
+  .pg.wire .ph { opacity: 1; mix-blend-mode: normal; filter: none; -webkit-mask-image: none; mask-image: none; background: linear-gradient(to top right, transparent 49.85%, #4E8CC9 49.9% 50.1%, transparent 50.15%), linear-gradient(to bottom right, transparent 49.85%, #4E8CC9 49.9% 50.1%, transparent 50.15%) !important; box-shadow: inset 0 0 0 1px #4E8CC9 !important; }
+  .pg.wire .go, .pg.wire .out, .pg.wire .cita, .pg.wire .h span { box-shadow: inset 0 0 0 1px #7FC4FF !important; }
   .pg.wire .big { color: transparent !important; -webkit-text-stroke: 1px #BBD9FF; }
   .pg.wire { animation: wirein 380ms var(--ease) both; }
   @keyframes wirein { from { opacity: 0; } }
@@ -348,6 +381,8 @@
   .strip.on .cap { transform: none; }
   .strip .cap b { display: block; font-size: 30px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .strip .cap span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--text); }
+  .amt small { text-shadow: 0 0 2px #04101E, 0 0 5px #04101E, 0 0 14px rgba(4,12,24,.95); }
+  .space { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 60px; align-items: center; margin-top: 64px; } .space p { margin: 0; font-size: 18px; line-height: 1.5; } .space .bod { font-size: clamp(30px, 3.1vw, 48px); line-height: 1.1; color: #fff; } .space .txt { display: inline-flex; }
   .strip:focus-visible { outline: 3px solid #FDFAF5; outline-offset: 3px; }
   .more { margin-top: 30px; }
 
@@ -378,7 +413,7 @@
     .inc, .faq, .prices { grid-template-columns: minmax(0, 1fr); gap: 34px; } .inc { margin-top: 34px; } .prices { gap: 76px; margin-top: 54px; }
     .proof { margin: 0; top: 78px; order: -1; z-index: 2; } .proof figcaption { margin: 0; padding: 12px 0; font-size: 15px; } .proof::before { content: ''; position: absolute; z-index: -1; inset: -14px -20px 0; background: #0A1B2F; }
     .price p:not(.amt) { min-height: 0; }
-    .wide { width: calc(100% - 40px); } .strips { flex-direction: column; height: auto; gap: 10px; margin-top: 36px; }
+    .space { grid-template-columns: minmax(0, 1fr); margin-top: 44px; } .wide { width: calc(100% - 40px); } .strips { flex-direction: column; height: auto; gap: 10px; margin-top: 36px; }
     .strip { flex: none; height: 78px; transition: height 600ms cubic-bezier(.22,1,.36,1); } .strip.on { height: 330px; } .strip .cap { padding: 14px 18px; } .strip .cap b { font-size: 23px; }
     .faq details p { padding-right: 20px; }
   }
@@ -562,9 +597,11 @@
         <a class="strip on" href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener"><img src="assets/p/feb-m.webp" alt="" loading="lazy"><img class="desk" src="assets/p/feb-1.webp" alt="Web de Flamenco &amp; Events Barcelona" loading="lazy"><span class="cap"><b class="bod">Flamenco &amp; Events Barcelona</b><span>Clases y espectáculos de flamenco, con clases en Badalona. Se abre en una pestaña nueva.</span></span></a>
         <a class="strip" href="https://abdnplanxaipintura.com" target="_blank" rel="noopener"><img src="assets/p/abd-m.webp" alt="" loading="lazy"><img class="desk" src="assets/p/abd-1.webp" alt="Web de A BDN Planxa i Pintura" loading="lazy"><span class="cap"><b class="bod">A BDN Planxa i Pintura</b><span>Taller de chapa y pintura en Badalona. Se abre en una pestaña nueva.</span></span></a>
         <a class="strip" href="https://nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/nex-m.webp" alt="" loading="lazy" style="object-position:50% 40%"><img class="desk" src="assets/p/nex-1.webp" alt="Web de NexSocial" loading="lazy"><span class="cap"><b class="bod">NexSocial</b><span>Cooperativa de acompañamiento sociovital de Badalona. Se abre en una pestaña nueva.</span></span></a>
+        <a class="strip" href="https://comunitat.nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/com-m.webp" alt="" loading="lazy" style="object-position:35% 40%"><img class="desk" src="assets/p/com-1.webp" alt="Web de Comunitat NexSocial" loading="lazy"><span class="cap"><b class="bod">Comunitat NexSocial</b><span>Agenda, inscripciones y recursos para compartir en el barrio. Se abre en una pestaña nueva.</span></span></a>
         <a class="strip" href="https://avvcanyado.nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/can-m.webp" alt="" loading="lazy"><img class="desk" src="assets/p/can-1.webp" alt="Web de la AVV Canyadó" loading="lazy"><span class="cap"><b class="bod">AVV Canyadó</b><span>Web de la asociación vecinal. Se abre en una pestaña nueva.</span></span></a>
         <a class="strip" href="https://lamoral.nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/mor-m.webp" alt="" loading="lazy"><img class="desk" src="assets/p/mor-1.webp" alt="Web de la Cooperativa La Moral" loading="lazy"><span class="cap"><b class="bod">Cooperativa La Moral</b><span>Web del ateneo cooperativo de 1904. Se abre en una pestaña nueva.</span></span></a>
       </div>
+      <div class="space"><p class="bod">¿Necesitas un espacio para publicar información y compartirla?</p><p>Una agenda, unos recursos o avisos que tu gente ve, reenvía y a los que se apunta. <a class="txt" href="proyectos.html#com">Mira cómo funciona Comunitat NexSocial</a></p></div>
       <a class="txt more" href="proyectos.html">Ver todos los proyectos</a>
     </div>
   </section>
@@ -624,48 +661,64 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 1 · l'esbós en viu ---------- */
+  var acts = function (a, b) { return '<div class="acts"><span class="go">' + a + '</span>' + (b ? '<span class="out">' + b + '</span>' : '') + '</div>'; };
+  var list = function (cls, rows) { return '<ul class="' + cls + '">' + rows.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'; };
+  var dish = function (r) { return r.map(function (x) { return '<span>' + x[0] + '</span><span>' + x[1] + ' €</span>'; }); };
+  var day = function (r) { return r.map(function (x) { return '<strong>' + x[0] + '</strong><span>' + x[1] + '<small>' + x[2] + '</small></span>'; }); };
+  var CARTA = {
+    calida: [['Pappardelle con setas y salvia', 13], ['Croquetas de la casa', 8], ['Tarta de queso', 6]],
+    sobria: [['Lazos al pesto', 11], ['Ensalada de tomate', 9], ['Fruta de temporada', 5]],
+    atrevida: [['Presa a la brasa', 19], ['Tartar de la semana', 16], ['Chocolate y sal', 7]]
+  };
   var T = {
     comercio: { q: 'que se llama', d: 'Tu restaurante', w: 'Horarios, carta o catálogo, cómo llegar y contacto en un clic.', nav: ['Carta', 'Dónde estamos', 'Contacto'], l: 'Comercio o restaurante',
-      h: '<div class="plate"><b></b><b></b><b></b><b></b></div><p class="big" data-n></p><ul class="menu"><li><span>Arroz del día</span><span>14 €</span></li><li><span>Escalivada con anchoas</span><span>9 €</span></li><li><span>Crema catalana</span><span>6 €</span></li></ul><div class="bar"><span>Reservar mesa</span><span>Cómo llegar</span><span>Llamar</span></div>' },
+      h: function (s) { return '<div class="card"><p class="big" data-n></p><p class="sub">Cocina de mercado, de martes a domingo.</p>' + list('menu', dish(CARTA[s])) + acts('Reservar mesa', 'Cómo llegar') + '</div>'; } },
     entidad: { q: 'que se llama', d: 'Tu entidad', w: 'Agenda de actividades, noticias y alta de socios.', nav: ['Agenda', 'Noticias', 'Quiénes somos'], l: 'Entidad o asociación',
-      h: '<div class="head"><p class="big" data-n></p><span class="go">Hazte socio</span></div><div class="days"><div><strong>12</strong><span>Taller abierto</span></div><div><strong>19</strong><span>Asamblea</span></div><div><strong>26</strong><span>Fiesta del barrio</span></div></div>' },
+      h: function () { return '<div class="card"><p class="big" data-n></p><p class="sub">Hacemos barrio. Ven, participa y propón.</p>' + acts('Hazte socio') + '</div>' + list('days', day([['12', 'Taller abierto', 'Sábado, 11 h'], ['19', 'Asamblea', 'Sábado, 18 h'], ['26', 'Fiesta del barrio', 'Sábado, 20 h']])); } },
     profesional: { q: 'que se llama', d: 'Tu despacho', w: 'Qué haces, para quién y cómo pedir cita.', nav: ['Servicios', 'Equipo', 'Contacto'], l: 'Profesional o despacho',
-      h: '<p class="big">Te lo explicamos claro.</p><p class="sig">Qué hacemos, para quién y cuánto cuesta, antes de empezar.</p><div class="cita"><p>Pide cita</p><div><span>9:30</span><span class="s">10:15</span><span>12:00</span><span>16:30</span></div><span class="go">Confirmar</span></div>' },
+      h: function () { return '<div class="card"><p class="big">Te lo explicamos claro.</p><p class="sub">Qué hacemos, para quién y cuánto cuesta, antes de empezar.</p></div><div class="cita"><p>Pide cita</p><div class="h"><span>9:30</span><span class="s">10:15</span><span>12:00</span><span>16:30</span></div><span class="go">Confirmar</span></div>'; } },
     cooperativa: { q: 'que se llama', d: 'Tu cooperativa', w: 'Tu proyecto explicado con claridad, en castellano y catalán.', nav: ['Qué hacemos', 'Participa', 'CA / ES'], l: 'Cooperativa o proyecto social',
-      h: '<p class="big">Lo hacemos entre todas</p><p class="sub">Conoce el proyecto y súmate.</p><div class="ppl"><b></b><b></b><b></b><b></b><b></b><b></b></div>' },
+      h: function () { return '<div class="card"><p class="big"><span>Lo hacemos entre todas</span></p><p class="sub">Conoce el proyecto y súmate.</p>' + list('hace', ['Qué hacemos', 'Cómo nos organizamos', 'Cómo participar']) + acts('Súmate', 'Conócenos') + '</div>'; } },
     boda: { q: 'de', d: 'Laura y Marc', w: 'Una invitación con vuestros nombres, el lugar y la confirmación de asistencia.', nav: null, l: 'Boda o celebración',
-      h: '<div class="card"><p>Nos casamos</p><p class="big" data-n></p><p class="when">Sábado, 19 de junio de 2027</p><div class="rs"><span class="go">Confirmar asistencia</span><span>Cómo llegar</span></div></div>@A@B' }
+      h: function () { return '<div class="card"><p class="k">Nos casamos</p><p class="big" data-n></p><p class="when">Sábado, 19 de junio de 2027</p>' + acts('Confirmar asistencia', 'Cómo llegar') + '</div>'; } }
   };
-  var leaf = '';
-  for (var i = 0; i < 7; i++) leaf += '<path d="M' + (20 + i * 22) + ' ' + (150 - i * 17) + 'c' + (i % 2 ? '-6 -30 6 -46 22 -54c6 22 0 42 -22 54z' : '30 -4 44 8 50 24c-22 6 -40 0 -50 -24z') + '"/>';
-  var sprig = function (c) { return '<svg class="sprig ' + c + '" viewBox="0 0 210 180" aria-hidden="true"><g fill="currentColor" stroke="none">' + leaf + '</g><path d="M6 162C70 118 120 78 176 26" fill="none" stroke="currentColor" stroke-width="2"/></svg>'; };
-  T.boda.h = T.boda.h.replace('@A', sprig('a')).replace('@B', sprig('b'));
+  var BODA = { calida: 'masia', sobria: 'anells', atrevida: 'nuvis' };
+  function foto(t, s) { return t === 'boda' ? 'assets/p/boda/' + BODA[s] + '.webp' : 'assets/dw/' + t + '-' + s + '.webp'; }
+  /* la foto es descarrega mentre es dibuixa l'esbós; si triga massa, la maqueta surt igualment */
+  function llesta(src) { var im = new Image(); im.src = src; return Promise.race([im.decode().catch(function () {}), new Promise(function (r) { setTimeout(r, 2500); })]); }
 
   var form = $('lab'), name = $('lab-n'), sheets = [$('sheet'), $('sheet-m')], token = 0;
   function val(n) { var c = form.querySelector('input[name=' + n + ']:checked'); return c ? c.value : ''; }
   function label() { return name.value.trim() || T[val('t')].d; }
   function page(wire) {
-    var t = val('t'), d = T[t], el = document.createElement('div');
+    var t = val('t'), d = T[t], el = document.createElement('div'), ph;
     el.className = 'pg ' + val('s') + ' t-' + t + (wire ? ' wire' : '');
-    el.innerHTML = (d.nav ? '<div class="nav"><span class="n" data-n></span><i>' + d.nav.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</i><span class="burger"></span></div>' : '') + d.h;
+    el.innerHTML = (d.nav ? '<div class="nav"><span class="n" data-n></span><i>' + d.nav.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</i><span class="burger"></span></div>' : '') + d.h(val('s'));
+    ph = document.createElement(wire ? 'div' : 'img'); ph.className = 'ph'; if (!wire) { ph.alt = ''; ph.src = foto(t, val('s')); }
+    el.insertBefore(ph, el.firstChild);
     setName(el);
     return el;
   }
   /* el nom sempre entra com a text, mai com a HTML */
-  function setName(root) { [].forEach.call(root.querySelectorAll('[data-n]'), function (n) { n.textContent = label(); fit(n); }); }
-  function fit(n) { if (n.classList.contains('big')) { var L = label().length; n.style.zoom = L > 24 ? .58 : L > 17 ? .72 : L > 12 ? .86 : 1; } }
+  function setName(root) { [].forEach.call(root.querySelectorAll('[data-n]'), function (n) {
+    if (!n.classList.contains('big')) { n.textContent = label(); return; }
+    var i = n.firstElementChild || n.appendChild(document.createElement('span')), L = label().length;
+    i.textContent = label(); i.style.cssText = 'display:block;font-size:' + (L > 24 ? .58 : L > 17 ? .72 : L > 12 ? .9 : 1) + 'em';
+  }); }
   function layer(cls, child) { var l = document.createElement('div'); l.className = 'layer ' + cls; l.appendChild(child); return l; }
   function draw(first) {
-    var me = ++token;
+    var me = ++token, ready = llesta(foto(val('t'), val('s')));
     sheets.forEach(function (s) {
       var old = [].slice.call(s.children);
       if (still) { s.textContent = ''; s.appendChild(layer('', page())); return; }
       var w = layer('', page(true)), p = layer('paint', page()), sc = document.createElement('div');
       sc.className = 'scan'; s.appendChild(w); s.appendChild(p); s.appendChild(sc);
-      p.getBoundingClientRect();
-      p.classList.add('on'); sc.classList.add('on');
       setTimeout(function () { old.forEach(function (o) { o.remove(); }); }, 380);
-      setTimeout(function () { if (me === token) { w.remove(); sc.remove(); } }, 1500);
+      ready.then(function () {
+        if (me !== token) return;
+        p.getBoundingClientRect(); p.classList.add('on'); sc.classList.add('on');
+        setTimeout(function () { if (me === token) { w.remove(); sc.remove(); } }, 1500);
+      });
     });
     var d = T[val('t')];
     $('lab-q').textContent = d.q; $('lab-who').textContent = d.w;

@@ -47,7 +47,7 @@
   gl.uniform1i(U('nB'), mob ? 8 : 16); gl.uniform1i(U('nM'), mob ? 6 : 12); gl.uniform1i(U('nT'), mob ? 4 : 8);
   var uT = U('iTime'), uR = U('iRes'), uM = U('iMouse'), uI = U('bInf'), uP = U('par');
   /* la cinta baixa de brillantor, suaument, on hi ha text petit a sobre */
-  var small = [].slice.call(document.querySelectorAll('.lead,.say-t,.who,.lab-go .txt,.bench-note,.pla,.steps span,.build-cap,.inc-list,.proof figcaption,.price h3,.amt,.price p,.note,.more,.faq summary,.faq details p,.end-f p')), uB = U('box'), uX = U('nX'), uPx = U('px'), bx = new Float32Array(80);
+  var small = [].slice.call(document.querySelectorAll('.lead,.say-t,.who,.lab-go .txt,.bench-note,.pla,.steps span,.build-cap,.inc-list,.proof figcaption,.price h3,.amt,.price p,.note,.more,.space p:not(.bod),.faq summary,.faq details p,.end-f p')), uB = U('box'), uX = U('nX'), uPx = U('px'), bx = new Float32Array(80);
   function boxes() {
     var k = cv.width / Math.max(1, cv.clientWidth), H = cv.clientHeight, n = 0;
     for (var i = 0; i < small.length && n < 20; i++) {

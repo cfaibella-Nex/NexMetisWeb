@@ -139,6 +139,36 @@
   @media (prefers-reduced-motion: reduce) { .inv .sl, .inv .sl > * { transition: none !important; } .inv .ft img, .inv .fl.on { animation: none !important; } body, .scr img, .peek img, .inv .sl, .names a { transition: none; } .ph { transform: none; } }
   /* mateix tall reforçat de Bodoni que a la resta de pàgines */
   main h1, main h2, .own h3, .names a { font-optical-sizing: none; font-variation-settings: 'opsz' 18; letter-spacing: -.028em; }
+
+  /* Comunitat: publicar una vegada i que arribi a tothom */
+  .p-com .com-t { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 60px; align-items: end; } .p-com .com-t .d { margin-top: 0; } .p-com .acts { margin-top: 20px; }
+  .p-com .view { margin-top: 56px; padding-left: 13%; } .p-com .scr { border-radius: 18px; box-shadow: 0 30px 80px rgba(11,42,28,.18); } .p-com .ph { left: 0; bottom: 6%; width: 20%; }
+  .pub { margin-top: clamp(90px, 14vh, 150px); } .pub h3 { font-size: clamp(32px, 3.6vw, 54px); line-height: 1.05; letter-spacing: -.02em; }
+  .pub-g { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr) minmax(0, 8fr); gap: 0; align-items: start; }
+  .paso { margin: 0 0 16px; font-size: 19px; font-weight: 600; } .pub-g li + li .paso { padding-left: 44px; }
+  .tauler { position: relative; z-index: 3; background: #0B2A1C; color: #F5F0E8; padding: 26px 26px 26px; border-radius: 6px; box-shadow: 0 30px 70px rgba(11,42,28,.3); }
+  .tauler fieldset { border: 0; margin: 0; padding: 0; } .tauler legend { padding: 0; font-size: 21px; font-weight: 600; margin-bottom: 14px; }
+  .tauler label { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; padding: 9px; margin: 0 -9px; border-radius: 6px; cursor: pointer; font-size: 17px; font-weight: 600; line-height: 1.25; } .tauler label:hover { background: rgba(245,240,232,.08); } .tauler label:has(:checked) { background: #DFF0DC; color: #0B2A1C; } .tauler label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+  .tauler input { position: absolute; opacity: 0; } .tauler img { width: 76px; height: 57px; object-fit: cover; border-radius: 4px; } .pub small { display: block; font-size: 15px; font-weight: 400; margin-top: 3px; }
+  .tauler .pl { display: flex; justify-content: space-between; margin: 16px 0; padding: 12px 0; border-block: 1px solid rgba(245,240,232,.3); font-size: 17px; }
+  .tauler button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 54px; text-align: center; font-size: 18px; font-weight: 600; background: #F0B03C; color: #0B2A1C; border-radius: 6px; transition: transform 160ms var(--ease); } .tauler button:hover { background: #FFC75A; } .tauler button:active { transform: scale(.98); } .tauler button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .agenda { position: relative; z-index: 2; margin: 34px 0 0 -14px; padding: 28px 28px 28px 42px; background: #fff; border-radius: 18px; box-shadow: 0 24px 60px rgba(11,42,28,.16); overflow: hidden; } .ag-h { margin: 0 0 14px; font: 600 30px/1 var(--serif); color: #2B6B47; }
+  .ac { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #D9E6D8; font-size: 18px; line-height: 1.25; } .ac img, .ac i { width: 92px; height: 69px; object-fit: cover; border-radius: 10px; } .ac i { display: grid; place-items: center; background: #DFF0DC; color: #1D5537; font-style: normal; font-weight: 700; font-size: 20px; }
+  .pz { display: inline-block; margin-top: 7px; font-size: 15px; font-weight: 600; color: #1D5537; } .nova .pz.poc { color: #7A4B00; }
+  .xat { position: relative; z-index: 4; margin: 86px 0 0 -34px; padding: 18px 16px 24px; min-height: 420px; background: #D7E4DA; border-radius: 30px; border: 7px solid #0B0D12; box-shadow: 0 30px 70px rgba(11,42,28,.3); display: flex; flex-direction: column; gap: 9px; }
+  .xt { margin: 0 0 6px; font-weight: 600; font-size: 17px; text-align: center; } .bo { margin: 0; align-self: flex-start; max-width: 84%; padding: 10px 14px; background: #fff; border-radius: 4px 16px 16px 16px; font-size: 16px; line-height: 1.35; }
+  .bo.meu { align-self: flex-end; width: 82%; padding: 7px 7px 11px; background: #CDEFC0; border-radius: 16px 4px 16px 16px; } .bo.meu img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 11px; } .bo.meu b { display: block; padding: 7px 7px 0; } .bo.meu small { padding: 0 7px; }
+  /* estats: 0 res publicat · 1 a l'agenda · 2 enviat · 3 i 4 s'apunten */
+  .nova { transition: opacity 500ms ease 250ms, transform 700ms cubic-bezier(.22,1,.36,1); } .pub[data-s="0"] .nova { opacity: 0; transform: translateX(-60px); transition: none; }
+  .agenda .ac { transition: opacity 500ms ease 250ms, transform 700ms cubic-bezier(.22,1,.36,1); } .pub[data-s="0"] .nova ~ .ac { transform: translateY(-104px); transition: none; }
+  .bo { transition: opacity 350ms ease, transform 500ms cubic-bezier(.22,1,.36,1); transform-origin: 0 100%; } .bo.meu { transform-origin: 100% 0; }
+  .pub[data-s="0"] .bo, .pub[data-s="1"] .bo, .pub[data-s="2"] .bo:not(.meu), .pub[data-s="3"] .r2, .pub[data-s="3"] .r3 { opacity: 0; transform: translateY(18px) scale(.96); }
+  .pub-fi { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 50px; align-items: center; } .pub-fi p { margin: 0; font-size: 21px; line-height: 1.45; max-width: 46ch; } .pub-fi small { grid-column: 1 / -1; margin: 0; }
+  @media (max-width: 960px) {
+    .p-com .com-t, .pub-g, .pub-fi { grid-template-columns: minmax(0, 1fr); } .p-com .com-t { gap: 20px; } .p-com .view { padding-left: 0; margin-top: 36px; } .p-com .ph { left: 3%; bottom: 74px; width: 17%; } .p-com .pb { scroll-margin-top: 90px; }
+    .pub-g { gap: 34px; } .pub-g li + li .paso { padding-left: 0; } .agenda, .xat { margin: 0; } .agenda { padding: 24px 20px; } .xat { min-height: 0; max-width: 340px; margin-inline: auto; width: 100%; box-sizing: border-box; } .pub-fi .btn { justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nova, .ac, .bo { transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -170,12 +200,13 @@
         <li><a href="#feb" data-k="feb">Flamenco &amp; Events</a></li>
         <li><a href="#abd" data-k="abd">A BDN Planxa i Pintura</a></li>
         <li><a href="#nex" data-k="nex">NexSocial</a></li>
+        <li><a href="#com" data-k="com">Comunitat NexSocial</a></li>
         <li><a href="#can" data-k="can">AVV Canyadó</a></li>
         <li><a href="#mor" data-k="mor">Cooperativa La Moral</a></li>
         <li><a href="#boda" data-k="boda">Invitación de boda</a></li>
       </ul>
     </div>
-    <div class="peek" id="peek" aria-hidden="true"><img data-k="feb" src="assets/p/feb-1.webp" alt="" class="on"><img data-k="abd" src="assets/p/abd-1.webp" alt=""><img data-k="nex" src="assets/p/nex-1.webp" alt=""><img data-k="can" src="assets/p/can-1.webp" alt=""><img data-k="mor" src="assets/p/mor-1.webp" alt=""><img data-k="boda" src="assets/p/boda-1.webp?v=2" alt=""></div>
+    <div class="peek" id="peek" aria-hidden="true"><img data-k="feb" src="assets/p/feb-1.webp" alt="" class="on"><img data-k="abd" src="assets/p/abd-1.webp" alt=""><img data-k="nex" src="assets/p/nex-1.webp" alt=""><img data-k="com" src="assets/p/com-1.webp" alt=""><img data-k="can" src="assets/p/can-1.webp" alt=""><img data-k="mor" src="assets/p/mor-1.webp" alt=""><img data-k="boda" src="assets/p/boda-1.webp?v=2" alt=""></div>
   </section>
 
   <section class="pj p-feb" id="feb" data-b="#6E0F20" data-f="#FFF3E2">
@@ -225,6 +256,70 @@
         <h2>NexSocial</h2>
         <p class="d">Web multiidioma para una cooperativa de acompañamiento sociovital.</p>
         <div class="acts"><a class="btn" href="https://nexsocial.org" target="_blank" rel="noopener">Visitar la web<span class="sr"> de NexSocial (se abre en una pestaña nueva)</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pj p-com" id="com" data-b="#F5F0E8" data-f="#0B2A1C">
+    <div class="wrap">
+      <div class="com-t">
+        <div>
+          <p class="cat">Espacio para publicar y compartir</p>
+          <h2>Comunitat NexSocial</h2>
+        </div>
+        <div>
+          <p class="d">Una agenda y una biblioteca de recursos para un barrio. La cooperativa publica, la gente lo ve, lo comparte y se apunta.</p>
+          <div class="acts"><a class="btn" href="https://comunitat.nexsocial.org" target="_blank" rel="noopener">Visitar la web<span class="sr"> de Comunitat NexSocial (se abre en una pestaña nueva)</span></a></div>
+        </div>
+      </div>
+      <div class="view">
+        <div class="scr"><img class="on" src="assets/p/com-1.webp" alt="Comunitat NexSocial: inicio" loading="lazy"><img src="assets/p/com-2.webp" alt="Comunitat NexSocial: agenda con talleres, plazas y lista de espera" loading="lazy"><img src="assets/p/com-3.webp" alt="Comunitat NexSocial: recursos y guías" loading="lazy"></div>
+        <div class="tabs" role="group" aria-label="Pantallas de Comunitat NexSocial"><button type="button" aria-pressed="true">Inicio</button><button type="button" aria-pressed="false">Agenda</button><button type="button" aria-pressed="false">Recursos</button></div>
+        <div class="ph"><img src="assets/p/com-m.webp" alt="Comunitat NexSocial en el móvil" loading="lazy"></div>
+      </div>
+
+      <div class="pub" id="pub" data-s="4">
+        <h3>Pruébalo: publica una actividad</h3>
+        <ol class="pub-g">
+          <li class="pa">
+            <p class="paso">Lo escribes una vez</p>
+            <form class="tauler" id="pub-f">
+              <fieldset>
+                <legend>Nueva actividad</legend>
+                <label><input type="radio" name="act" value="0" checked><img src="assets/p/com-mobil.webp" alt="" width="420" height="315" loading="lazy"><span>Taller de móvil básico<small>Martes, 11:00</small></span></label>
+                <label><input type="radio" name="act" value="1"><img src="assets/p/com-paseo.webp" alt="" width="420" height="315" loading="lazy"><span>Paseo al aire libre<small>Sábado, 10:30</small></span></label>
+                <label><input type="radio" name="act" value="2"><img src="assets/p/com-cocina.webp" alt="" width="420" height="315" loading="lazy"><span>Taller de cocina fría<small>Lunes, 12:30</small></span></label>
+              </fieldset>
+              <p class="pl"><span>Plazas</span><b>10</b></p>
+              <button type="submit" id="pub-b">Publicar</button>
+            </form>
+          </li>
+          <li class="pb">
+            <p class="paso">Sale en la agenda</p>
+            <div class="agenda">
+              <p class="ag-h">Agenda</p>
+              <div class="ac nova" id="pub-c"><img src="assets/p/com-mobil.webp" alt="" width="420" height="315" loading="lazy"><div><b>Taller de móvil básico</b><small>Martes, 11:00</small><span class="pz" id="pub-p">¡Últimas plazas!</span></div></div>
+              <div class="ac"><i>JU</i><div><b>Taller de memoria</b><small>Jueves, 11:00</small><span class="pz">Reservar plaza</span></div></div>
+              <div class="ac"><i>VI</i><div><b>Taller de Excel</b><small>Viernes, 17:00</small><span class="pz">Reservar plaza</span></div></div>
+            </div>
+          </li>
+          <li class="pc">
+            <p class="paso">Compartes el enlace y se apuntan</p>
+            <div class="xat">
+              <p class="xt">Grupo del barrio</p>
+              <div class="bo meu"><img id="pub-i" src="assets/p/com-mobil.webp" alt="" width="420" height="315" loading="lazy"><b id="pub-t">Taller de móvil básico</b><small>comunitat.nexsocial.org</small></div>
+              <p class="bo r1">¡Me apunto!</p>
+              <p class="bo r2">Yo también, y se lo paso a mi hermana.</p>
+              <p class="bo r3">¿Quedan plazas?</p>
+            </div>
+          </li>
+        </ol>
+        <p class="sr" id="pub-l" aria-live="polite"></p>
+        <div class="pub-fi">
+          <p>¿Necesitas un espacio para publicar información y compartirla? Lo hacemos a medida para entidades, comercios, escuelas o equipos.</p>
+          <a class="btn" id="pub-go" href="index.html?servicio=diseno-web#nx-contacto">Cuéntanos qué quieres compartir</a>
+          <small>Demostración con datos de ejemplo.</small>
+        </div>
       </div>
     </div>
   </section>
@@ -408,6 +503,36 @@
   clock(); setInterval(function () { if (n === 2) clock(); }, 1000);
   })();
   $('boda-go').addEventListener('click', function () { try { sessionStorage.setItem('nx-idea', 'Quiero una invitación digital de boda.\nFecha aproximada: \n'); } catch (e) {} });
+})();
+(function () {
+  /* Comunitat: publicar -> agenda -> enllaç -> inscripcions */
+  var $ = function (id) { return document.getElementById(id); }, pub = $('pub'), f = $('pub-f'), b = $('pub-b'), c = $('pub-c'), pz = $('pub-p'), tm = [], tocat = false;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tria() { return f.querySelector('input:checked').closest('label'); }
+  function plazas(n) { pz.textContent = n > 3 ? n + ' plazas disponibles' : '¡Últimas plazas!'; pz.classList.toggle('poc', n <= 3); }
+  function omple() {
+    var l = tria(), nom = l.querySelector('span').firstChild.textContent, quan = l.querySelector('small').textContent, src = l.querySelector('img').getAttribute('src');
+    c.querySelector('img').src = $('pub-i').src = src; c.querySelector('b').textContent = $('pub-t').textContent = nom; c.querySelector('small').textContent = quan; return nom;
+  }
+  function luego(ms, fn) { tm.push(setTimeout(fn, ms)); }
+  function publica() {
+    tm.forEach(clearTimeout); tm = []; pub.setAttribute('data-s', 0); plazas(10); var nom = omple(); b.textContent = 'Publicada';
+    if (still) { pub.setAttribute('data-s', 4); plazas(3); }
+    else {
+      pub.getBoundingClientRect(); luego(60, function () { pub.setAttribute('data-s', 1); });
+      luego(1300, function () { pub.setAttribute('data-s', 2); });
+      luego(2500, function () { pub.setAttribute('data-s', 3); plazas(9); });
+      luego(3700, function () { pub.setAttribute('data-s', 4); plazas(7); });
+      [6, 5, 4, 3].forEach(function (n, i) { luego(4500 + i * 420, function () { plazas(n); }); });
+    }
+    luego(still ? 0 : 6200, function () { b.textContent = 'Publicar otra vez'; });
+    $('pub-l').textContent = nom + ': publicada en la agenda y compartida con el grupo.';
+  }
+  f.addEventListener('submit', function (e) { e.preventDefault(); tocat = true; publica(); if (window.innerWidth <= 960) document.querySelector('.pub .pb').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); });
+  f.addEventListener('change', function () { tocat = true; tm.forEach(clearTimeout); tm = []; pub.setAttribute('data-s', 0); b.textContent = 'Publicar'; });
+  $('pub-go').addEventListener('click', function () { try { sessionStorage.setItem('nx-idea', 'Necesito un espacio para publicar información y compartirla.\nQué publicaría: \nQuién lo vería: \n'); } catch (err) {} });
+  /* la primera vegada es publica sola en arribar-hi */
+  if (!still && 'IntersectionObserver' in window) { pub.setAttribute('data-s', 0); plazas(10); new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); setTimeout(function () { if (!tocat) publica(); }, 900); } }, { threshold: .5 }).observe(window.innerWidth <= 960 ? pub.querySelector('.agenda') : pub.querySelector('.pub-g')); }
 })();
 </script>
 </body>
