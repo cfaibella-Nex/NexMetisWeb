@@ -15,7 +15,8 @@ FONS
   index.html                video d'entrada, galeria i formulari
 
 COM CANVIAR COSES
-  Invitacio de boda:       colors de cada moment del dia a .inv[data-k] (proyectos.html)
+  Invitacio de boda:       fotos, video i musica a assets/p/boda/; segons de cada pantalla a
+                           DUR (proyectos.html). La musica es propia, sense drets de tercers
   Esbossos de Diseno web:  objecte T al final de diseno-web-badalona.html
   Pla de Consultoria:      notes i llista data-i a servicios.html (el numero les lliga)
   Colors de cada projecte: data-b (fons) i data-f (text) a proyectos.html
