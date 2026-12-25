@@ -37,8 +37,8 @@ MAQUETES DE DISEÑO WEB (assets/dw/)
   Els textos i la carta son a diseno-web-badalona.html, objectes T i CARTA. Les de boda surten d'assets/p/boda/.
 
 COMUNITAT NEXSOCIAL (proyectos.html, seccio id="com")
-  Captures: assets/p/com-1/-2/-3/-m. Demo "publica una actividad": textos al mateix HTML, passos al final (id "pub").
-  Les tres fotos de la demo venen de comunitat.nexsocial.org, i alla consten com a generades amb IA.
+  Captures: assets/p/com-1/-2/-3/-4/-m. Demo "publica una actividad": textos al mateix HTML, passos al final (id "pub").
+  Les tres fotos de la demo son reals i sense cares, d'assets/real/ de ComunitatNex.
 
 FOTOS (assets/dw/): totes CC0, Wikimedia Commons, col.leccio Unsplash. No cal citar-ne l'autor; queda aqui per si us ho demanen.
   comercio-calida, comercio-sobria  Eaters Collective (Plate of Pasta / Pesto Pasta)
