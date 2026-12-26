@@ -310,8 +310,8 @@
   @keyframes wirein { from { opacity: 0; } }
 
   /* ---------- 2 · de la conversa a la web publicada ---------- */
-  .build { position: relative; height: 420vh; }
-  .build-in { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; padding-top: 66px; overflow: clip; }
+  .build { position: relative; }
+  .build-in { position: relative; padding: 100px 0 96px; overflow: clip; }
   .build-g { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); gap: 56px; align-items: center; }
   .build h2 { font: 500 19px/1.3 var(--sans); letter-spacing: 0; color: #fff; text-shadow: 0 0 3px rgba(4,12,24,.9), 0 0 16px rgba(4,12,24,.9); }
   .steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
@@ -319,10 +319,9 @@
   .steps li.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .steps b { display: block; font-size: clamp(44px, 5vw, 80px); line-height: .94; letter-spacing: -.04em; }
   .steps span { display: block; margin-top: 20px; max-width: 26ch; font-size: 20px; line-height: 1.45; color: var(--text); }
-  .bar4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 40px; max-width: 280px; }
-  .bar4 i { height: 3px; border-radius: 3px; background: linear-gradient(#9BE2FF, #9BE2FF) 0 0 / calc(var(--k, 0) * 100%) 100% no-repeat, rgba(140,205,255,.28); }
+  .build-t .nxa { margin-top: 30px; max-width: 330px; } .build-t .nxa .nxa-b { height: 44px; } .build-t .nxa-b::before, .build-t .nxa-b::after { top: 21px; background: #9BE2FF; }
   .build-s { justify-self: end; width: min(100%, (100vh - 190px) * 1.675); margin-right: min(-60px, calc((1240px - 100vw) / 2 + 24px)); perspective: 1800px; }
-  .stage { position: relative; aspect-ratio: 1400 / 836; transform: rotateY(calc((1 - var(--f, 1)) * -20deg)) rotateX(calc((1 - var(--f, 1)) * 7deg)); }
+  .stage { transition: opacity 400ms ease; position: relative; aspect-ratio: 1400 / 836; transform: rotateY(calc((1 - var(--f, 1)) * -20deg)) rotateX(calc((1 - var(--f, 1)) * 7deg)); }
   .stage > div, .stage > svg, .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .st-img { clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0 round 12px); overflow: hidden; border-radius: 12px; }
   .st-img img { width: 100%; height: 100%; display: block; }
@@ -337,7 +336,7 @@
   .st-talk p.you { background: #1764D8; color: #fff; border-radius: 1.1em 1.1em .2em 1.1em; }
   .st-talk p:nth-child(1) { left: 0; top: 4%; } .st-talk p:nth-child(2) { right: 8%; top: 27%; } .st-talk p:nth-child(3) { left: 7%; top: 51%; } .st-talk p:nth-child(4) { right: 3%; top: 73%; }
   .st-phone { left: -5% !important; top: auto !important; right: auto; bottom: -11%; width: 20% !important; height: auto !important; aspect-ratio: 485/930; border-radius: 24px; overflow: hidden; border: 6px solid #050D18; box-shadow: 0 0 0 1px rgba(160,220,255,.5), 0 24px 60px rgba(1,6,14,.6); transform: translateY(calc((1 - var(--ph, 0)) * 60%)); opacity: var(--ph, 0); }
-  .st-phone img { width: 100%; height: auto; display: block; }
+  .st-phone { background: #0B0505; } .st-phone img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
   .build-cap { margin: 34px 0 0; max-width: 34ch; font-size: 16px; line-height: 1.5; color: var(--text); }
 
   /* ---------- 3 · què inclou, demostrat amb webs reals ---------- */
@@ -415,7 +414,7 @@
     .tilt { max-width: none; } .build-s { width: auto; justify-self: stretch; }
     .bench-note { margin-top: 74px; }
     .build-g { grid-template-columns: minmax(0, 1fr); gap: 40px; align-content: center; } .build-s { order: -1; margin: 0; min-width: 0; }
-    .build h2 { font-size: 17px; } .steps { margin-top: 8px; } .steps b { font-size: 40px; } .steps span { margin-top: 12px; font-size: 18px; max-width: 32ch; min-height: 3em; } .bar4 { margin-top: 20px; }
+    .build h2 { font-size: 17px; } .steps { margin-top: 8px; } .steps b { font-size: 40px; } .steps span { margin-top: 12px; font-size: 18px; max-width: 32ch; min-height: 3em; }
     .build-cap { margin: 18px 0 0; max-width: none; font-size: 15px; }
     .st-phone { border-width: 4px; border-radius: 15px; width: 23% !important; left: -2% !important; } .st-wire text { font-size: 40px; } .st-talk p { font-size: 15px; max-width: 13.5em; }
     .inc, .faq, .prices { grid-template-columns: minmax(0, 1fr); gap: 34px; } .inc { margin-top: 34px; } .prices { gap: 76px; margin-top: 54px; }
@@ -433,7 +432,7 @@
   /* sense JS o amb moviment reduït es veuen tots els passos i la web acabada */
   .stage { --p: 100%; --ph: 1; --to: 0; --wo: 0; --f: 1; }
   html:not(.anim) .build { height: auto; } html:not(.anim) .build-in { position: relative; height: auto; padding: 90px 0; }
-  html:not(.anim) .steps { gap: 26px; } html:not(.anim) .steps li { grid-area: auto; opacity: 1; visibility: visible; transform: none; } html:not(.anim) .steps b { font-size: 34px; } html:not(.anim) .bar4 { display: none; }
+  html:not(.anim) .steps { gap: 26px; } html:not(.anim) .steps li { grid-area: auto; opacity: 1; visibility: visible; transform: none; } html:not(.anim) .steps b { font-size: 34px; } html:not(.anim)
   .end { text-align: center; } .end h2 { font-size: clamp(54px, 9.6vw, 168px); line-height: .92; } .end-f { flex-direction: column; justify-content: center; margin-top: clamp(40px, 7vh, 70px); }
   .st-wire .d { stroke-linecap: round; }
 
@@ -441,7 +440,7 @@
   .nx-m .sec { padding: 64px 0; } .nx-m .lead { margin-top: 14px; }
   .nx-m .hero-in { padding: 92px 0 40px; } .nx-m .bench { margin-top: 38px; }
   .nx-m .build, .nx-m .build-in { height: auto; } .nx-m .build-in { position: relative; padding: 40px 0 20px; }
-  .nx-m .bar4 { display: none; } .nx-m .build-t .nxa { margin-top: 14px; } .nx-m .build-cap { margin-top: 8px; }
+  .nx-m .build-t .nxa { margin-top: 14px; max-width: none; } .nx-m .build-cap { margin-top: 8px; }
   .nx-m .build-g { gap: 48px; } .nx-m .build-t { display: flex; flex-direction: column; } .nx-m .build-cap { order: 3; } .nx-m .build-t .nxa { order: 2; }
   .nx-m .inc { gap: 0; margin-top: 24px; } .nx-m .proof { position: relative; top: 0; } .nx-m .proof::before { display: none; }
   .nx-m .inc-list button[aria-pressed=false] { display: none; } .nx-m .inc-list button { padding: 4px 0 0; cursor: default; } .nx-m .inc-list { min-height: 124px; align-content: start; } .nx-m .proof figcaption { min-height: 4.4em; box-sizing: border-box; }
@@ -528,7 +527,6 @@
             <li><b class="bod">Diseño y desarrollo</b><span>Con reuniones de seguimiento para revisar y decidir cambios.</span></li>
             <li><b class="bod">Publicación</b><span>La ponemos en marcha y te explicamos cómo funciona.</span></li>
           </ol>
-          <div class="bar4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <p class="build-cap">Ejemplo con la web de <a href="https://flamencoeventsbarcelona.com" target="_blank" rel="noopener">Flamenco &amp; Events Barcelona<span class="sr"> (se abre en una pestaña nueva)</span></a>. La conversación es ilustrativa.</p>
         </div>
         <div class="build-s">
@@ -783,25 +781,18 @@
     document.querySelector('.hero').addEventListener('pointermove', function (e) { tilt.style.setProperty('--rx', (e.clientX / innerWidth - .5).toFixed(3)); tilt.style.setProperty('--ry', (e.clientY / innerHeight - .5).toFixed(3)); }, { passive: true });
   }
 
-  /* ---------- 2 · del plànol a la web, lligat a l'scroll ---------- */
+  /* ---------- 2 · de la conversa a la web: un bàner que va en bucle ---------- */
   var mob = document.documentElement.classList.contains('nx-m') && !!window.nxAuto;
-  var build = $('build'), stage = $('stage'), li = [].slice.call($('steps').children), talk = [].slice.call(stage.querySelectorAll('.st-talk p')), bars = [].slice.call(document.querySelector('.bar4').children), q = false;
+  var build = $('build'), stage = $('stage'), li = [].slice.call($('steps').children), talk = [].slice.call(stage.querySelectorAll('.st-talk p'));
   function mp(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
-  function tick() {
-    q = false;
-    var r = build.getBoundingClientRect(), H = window.innerHeight;
-    if (r.bottom < 0 || r.top > H) return;
-    pinta(mp(-r.top, 0, r.height - H));
-  }
   function pinta(p) {
     var st = stage.style;
     var k = p < .25 ? 0 : p < .47 ? 1 : p < .8 ? 2 : 3;
     li.forEach(function (x, i) { x.classList.toggle('on', i === k); });
-    bars.forEach(function (x, i) { x.style.setProperty('--k', mp(p, [0, .25, .47, .8][i], [.25, .47, .8, .97][i]).toFixed(3)); });
     st.setProperty('--f', mp(p, .44, .72).toFixed(3));
     talk.forEach(function (t, i) { var on = p >= i * .055 - .001 && p < .23; t.style.opacity = on ? 1 : 0; t.style.transform = on ? 'none' : 'translateY(14px)'; });
     st.setProperty('--to', p < .27 ? 1 : 0);
-    st.setProperty('--wo', p > .22 ? 1 : 0);
+    st.setProperty('--wo', p > .22 && p < .775 ? 1 : 0); /* el plànol marxa quan la web ja el tapa */
     st.setProperty('--wd', mp(p, .23, .4).toFixed(3));
     st.setProperty('--wt', mp(p, .38, .44).toFixed(3));
     var im = mp(p, .47, .78);
@@ -811,15 +802,15 @@
   }
   if (!still) {
     document.documentElement.classList.add('anim');
-    if (mob) {
-      /* al mòbil el procés va sol, pas a pas, sense haver de baixar quatre pantalles */
-      var DE = [0, .25, .47, .8], A = [.21, .46, .79, 1], TR = [1500, 1700, 2300, 1100], vol = 0;
-      window.nxAuto({ root: stage, host: document.querySelector('.build-t .steps').parentNode, n: 4, ms: 4600, swipe: build, label: 'Cómo trabajamos', names: li.map(function (x) { return x.firstElementChild.textContent; }),
-        show: function (i) { var yo = ++vol, t0 = performance.now(); (function f(t) { if (yo !== vol) return; var k = Math.max(0, Math.min(1, (t - t0) / TR[i])); pinta(DE[i] + (A[i] - DE[i]) * k); if (k < 1) requestAnimationFrame(f); })(t0); } });
-    } else {
-      var on = function () { if (!q) { q = true; requestAnimationFrame(tick); } };
-      window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); tick();
-    }
+    var DE = [0, .25, .47, .8], A = [.21, .46, .79, 1], TR = [1900, 1700, 2400, 1100], vol = 0;
+    window.nxAuto({ root: stage, host: document.querySelector('.build-t .steps').parentNode, n: 4, ms: 5000, swipe: mob ? build : null, label: 'Cómo trabajamos', names: li.map(function (x) { return x.firstElementChild.textContent; }),
+      show: function (i, dir) {
+        var yo = ++vol, t0;
+        function f(t) { if (yo !== vol) return; var k = Math.max(0, Math.min(1, (t - t0) / TR[i])); pinta(DE[i] + (A[i] - DE[i]) * k); if (k < 1) requestAnimationFrame(f); }
+        function va() { if (yo !== vol) return; t0 = performance.now(); f(t0); stage.style.opacity = 1; }
+        /* en tornar a començar, s'apaga i s'encén: el bucle no fa cap salt */
+        if (!i && dir) { stage.style.opacity = 0; setTimeout(va, 420); } else va();
+      } });
   } else li.forEach(function (x) { x.classList.add('on'); });
 
   /* ---------- 3 · què inclou ---------- */

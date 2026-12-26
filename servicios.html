@@ -194,29 +194,24 @@
   .flow .det { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--text); clip-path: inset(0 0 100% 0); opacity: 0; transition: clip-path 520ms var(--ease), opacity 300ms; } .flow li.on .det { clip-path: inset(0); opacity: 1; }
   .peu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: 30px; }
 
-  /* 4 · cada canvi deixa la versió d'abans guardada al darrere */
-  .man-g { display: grid; grid-template-columns: minmax(0, 12fr) minmax(0, 11fr); gap: 90px; align-items: center; }
-  .man h2 { font-size: clamp(40px, 5.2vw, 82px); }
-  .sub { margin: 44px 0 0; font-size: 27px; line-height: 1.1; }
-  .ask { display: grid; justify-items: start; gap: 10px; margin: 18px 0 44px; }
-  .ask button { min-height: 52px; padding: 10px 22px; border: 0; border-radius: 22px 22px 22px 4px; background: #CDF3D3; color: #0B2418; font: 500 18px/1.3 var(--sans); text-align: left; cursor: pointer; transition: transform 200ms var(--ease), background-color 200ms; }
-  .ask button:hover { background: #fff; } .ask button:active { transform: scale(.98); } .ask button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .ask #mt-u { margin-top: 6px; border-radius: 999px; background: #1050C4; color: #fff; } .ask #mt-u:hover { background: #2B6FE6; } .ask #mt-u[disabled] { background: #17324F; color: #C3D6EC; cursor: default; }
-  .man .txt { margin-top: 18px; }
-  .shop { position: relative; aspect-ratio: 5 / 5.2; margin: 60px 0 0 60px; }
-  .shop > div { position: absolute; inset: 0; border-radius: 14px; }
-  .copia { background: #8FB9DC; transition: transform 620ms var(--ease), opacity 400ms; opacity: 0; } .shop.v .copia { transform: translate(-46px, -46px); opacity: 1; }
-  .copia::after { content: 'Versión anterior, guardada'; position: absolute; left: 22px; top: 11px; font: 600 16px/1.3 var(--sans); color: #071423; }
-  .cara { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 3vw, 44px); background: #FFF6E3; color: #3A1712; overflow: hidden; box-shadow: 0 0 90px rgba(80,180,255,.35), 0 50px 110px rgba(1,6,14,.6); }
-  .cara .av { position: absolute; left: 0; right: 0; top: 0; padding: 18px clamp(24px, 3vw, 44px); font-size: 22px; line-height: 1.2; background: #F0D9B0; color: #3A1712; transition: background-color 900ms, color 900ms; } .cara .av.ple { background: #B8321F; color: #fff; }
-  .cara strong { font-size: clamp(46px, 5.4vw, 84px); line-height: .9; letter-spacing: -.045em; }
-  .cara .hr { margin: 26px 0 0; font-size: 18px; line-height: 1.4; } .cara .hr .bod { font-size: clamp(24px, 2.2vw, 33px); letter-spacing: -.02em; line-height: 1.15; }
-  .cara .new { animation: nou 1100ms var(--ease); } @keyframes nou { from { background-color: #7FD4FF; color: #071423; } }
-  .log { list-style: none; margin: 26px 0 0 60px; padding: 0; min-height: 5.2em; font-size: 18px; line-height: 1.6; color: var(--text); } .log li:first-child { color: #fff; font-weight: 600; }
+  /* 3 i 4 · dos serveis, una sola franja de llum. Les files dels dos panells comparteixen graella
+     perquè la llum caigui sempre al mateix lloc quan es canvia de l'un a l'altre */
+  .aut { position: relative; } .anc { position: absolute; top: 0; }
+  .pes { position: relative; padding-right: 64px; } .pes [role=tablist] { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 44px; align-items: end; }
+  .pes [role=tab] { position: relative; padding: 0 0 24px; border: 0; background: none; color: #93B4D6; text-align: left; font-size: clamp(27px, 3.45vw, 50px); line-height: 1; cursor: pointer; transition: color 300ms; } .pes [role=tab]:hover, .pes [aria-selected=true] { color: #fff; }
+  .pes [role=tab]::before, .pes [role=tab]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #9BE2FF; } .pes [role=tab]::before { opacity: .28; } .pes [role=tab]::after { transform: scaleX(0); transform-origin: 0 50%; }
+  .pes [aria-selected=true]::after { transform: none; } .pes.va [aria-selected=true]::after { animation: nxa-fill 10.5s linear both paused; } .pes.va.vis [aria-selected=true]::after { animation-play-state: running; }
+  .pes [role=tab]:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+  .pes .nxa-pp { position: absolute; right: -8px; bottom: -21px; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; color: #9BE2FF; cursor: pointer; border-radius: 50%; } .pes .nxa-pp:focus-visible { outline: 3px solid var(--focus); }
+  .js .pans { display: grid; grid-template-columns: minmax(0, 1fr); } .js .pan { display: contents; } .js .pan > * { grid-column: 1; visibility: hidden; opacity: 0; transition: opacity 260ms ease, visibility 0s 260ms; } .js .pan.on > * { visibility: visible; opacity: 1; transition: opacity 420ms ease 160ms, visibility 0s 160ms; }
+  .js .pan > .lead { grid-row: 1; } .js .pan > .row { grid-row: 2; } .js .pan > .flow { grid-row: 3; } .js .pan > .peu { grid-row: 4; } html:not(.js) .pan + .pan { margin-top: 90px; }
+  .pan > .lead { margin-top: 34px; max-width: 62ch; } .pan > .row { margin-top: 48px; } .pan > .flow { margin-top: 104px; } .row .llarg { width: 10.4em; max-width: 100%; }
+  .flow .det { min-height: 3em; }
+  html:not(.js) .flow .det { clip-path: none; opacity: 1; }
 
   @media (max-width: 960px) {
     .sv-vid { min-height: 0; padding: 86px 0 0; } .cine { width: calc(100% - 24px); border-radius: 12px; } .sv-vid-ui { position: relative; right: auto; bottom: auto; padding: 14px 20px; }
-    .intro, .cap2, .web-h, .con-g, .man-g { grid-template-columns: minmax(0, 1fr); gap: 26px; } .intro { min-height: 0; padding: 46vh 0 50px; }
+    .intro, .cap2, .web-h, .con-g { grid-template-columns: minmax(0, 1fr); gap: 26px; } .intro { min-height: 0; padding: 46vh 0 50px; }
     .wide { width: calc(100% - 40px); } .svc { padding: 100px 0 50px; } .web-h { margin-bottom: 44px; } .web-h h2 { font-size: 58px; }
     .rz-h, .rz::before { display: none; } .mini { right: 0; } .rz { height: calc(560px * var(--s, 1)); overflow: hidden; border-radius: 14px; } .rz-in { width: var(--vw, 100%); height: 560px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
     .rz-b { display: flex; gap: 8px; margin: 0 0 14px; } .rz-b button { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 48px; text-align: center; font-size: 16px; font-weight: 600; color: #fff; background: #0F2A48; border-radius: 999px; } .rz-b button[aria-pressed=true] { background: #FDFAF5; color: #071423; } .rz-b button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -224,10 +219,9 @@
     .con-g { margin-top: 44px; gap: 60px; } .notes { gap: 18px 12px; padding-top: 22px; } .nt .in { font-size: 17px; min-height: 178px; padding: 18px 16px 56px; } .nt small { margin: -18px -16px 12px; padding: 8px 16px; font-size: 14px; } .nt.pap .in { font-size: 21px; line-height: 30px; background: repeating-linear-gradient(#FFFDF2 0 29px, #BFD3E6 29px 30px); padding-top: 0; } .nt.pap .tx { margin-top: 30px; }
     .plan { position: static; }
     .row { margin-top: 50px; } .row .btn { margin-left: 0; }
-    .flow { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 60px; } .flow li { min-height: 156px; padding: 0 0 24px 46px; } .flow li::before { left: -11px; top: 0; } .flow b { font-size: 26px; }
-    .shop { margin: 46px 0 0 30px; } .shop.v .copia { transform: translate(-30px, -42px); } .log { margin-left: 0; } .ask { margin-bottom: 30px; }
+    .flow { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 60px; } .flow li { min-height: 156px; padding: 0 0 24px calc(6.2vw + 22px); } .flow li::before { left: calc(6.2vw - 35px); top: 0; } .flow b { font-size: 26px; }
   }
-  @media (prefers-reduced-motion: reduce) { .nt, .ph li, .flow *, .flow li::before, .copia, .cara .av { transition: none !important; } .cara .new { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .nt, .ph li, .flow *, .flow li::before, .js .pan > * { transition: none !important; } }
 
   /* 5 · jeorfa i Nexmetis: una sola pel·lícula en una línia de temps de dues pistes.
      El seu món (negre, vermell de tall, Mona Sans) passa al nostre (blau, llum) quan entra la web. */
@@ -311,13 +305,13 @@
   @media (prefers-reduced-motion: reduce) { .film *, .film.anim * { animation: none !important; transition: none !important; } }
 
   /* mòbil: notes, vídeo i web en fila; menys aire entre serveis */
-  .nx-m .intro { padding: 20vh 0 20px; } .nx-m .svc { padding: 64px 0 24px; } .nx-m ul.has { font-size: 16px; line-height: 1.4; gap: 5px 24px; } .nx-m .web-h ul.has { gap: 5px; } .nx-m .web-h { margin-bottom: 30px; } .nx-m .web-h h2 { font-size: 50px; }
+  .nx-m .intro { padding: 20vh 0 20px; } .nx-m .svc { padding: 64px 0 24px; scroll-margin-top: 34px; } .nx-m .anc { scroll-margin-top: 34px; } .nx-m ul.has { font-size: 16px; line-height: 1.4; gap: 5px 24px; } .nx-m .web-h ul.has { gap: 5px; } .nx-m .web-h { margin-bottom: 30px; } .nx-m .web-h h2 { font-size: 50px; }
   .nx-m .con-g { margin-top: 28px; gap: 22px; } .nx-m .plan small { margin-top: 12px; } .nx-m .ph { padding-top: 14px; } .nx-m .ph li { font-size: 18px; }
   .nx-m .notes { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -20px; padding: 18px 20px 26px; scroll-padding-inline: 20px; }
   .nx-m .notes::-webkit-scrollbar { display: none; }
   .nx-m .notes > * { flex: 0 0 56%; scroll-snap-align: start; } .nx-m .nt { --dx: 0px !important; --dy: 0px !important; }
   .nx-m .row { margin-top: 28px; } .nx-m .flow { margin-top: 44px; } .nx-m .flow li { min-height: 126px; padding-bottom: 14px; }
-  .nx-m .mkt.svc { padding-bottom: 24px; } .nx-m .sub { margin-top: 26px; } .nx-m .shop { aspect-ratio: 5 / 5; } .nx-m .log { min-height: 3.4em; margin-top: 16px; } .nx-m .end { padding: 56px 0; }
+  .nx-m .mkt.svc { padding-bottom: 24px; } .nx-m .pes { padding-right: 0; } .nx-m .pes [role=tablist] { gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .nx-m .pes [role=tab] { font-size: 22px; line-height: 1.08; padding-bottom: 16px; vertical-align: bottom; } .nx-m .pes .nxa-pp { right: -10px; bottom: -48px; } .nx-m .pan > .lead { margin-top: 26px; padding-right: 34px; } .nx-m .pan > .row { margin-top: 26px; } .nx-m .pan > .flow { margin-top: 44px; } .nx-m .row .llarg { width: 100%; } .nx-m .flow .det { min-height: 0; } .nx-m .end { padding: 56px 0; }
   .nx-m .rz { height: calc(500px * var(--s, 1)); } .nx-m .rz-in { height: 500px; }
   .nx-m ul.has { color: #E6F1FB; }
 </style>
@@ -424,43 +418,38 @@
   </section>
 
   <section class="svc aut" id="automatizacion-ia" aria-labelledby="h-aut">
+    <span id="mantenimiento" class="anc"></span>
     <div class="wrap">
-      <div class="cap2">
-        <h2 id="h-aut">Automatización e IA</h2>
-        <p class="lead">Automatizamos tareas repetitivas con las herramientas que ya tenéis y usamos IA solo donde os ahorra tiempo de verdad.</p>
-      </div>
-      <form class="row bod" id="au-f"><label for="au-n">Entra una solicitud de</label><input type="text" id="au-n" maxlength="24" value="Marta" autocomplete="off"><button class="btn" id="au-b">Enviar</button></form>
-      <ol class="flow" id="au-l" aria-live="polite" data-llum="-.05 -.18 60 .9 .04; .06 .02 24 1 0; .3 .02 16 1 0; .7 .02 16 1 0; .94 .02 24 1 0; 1.1 .12 60 .9 0" data-llum-m="-.05 -.03 30 .7 .05; .062 .03 8 1 0; .062 .5 8 1 0; .062 .86 8 1 0; -.12 .97 20 .7 0">
-        <li><b class="bod">Te llega el aviso al correo</b><div class="det"><span>Nueva solicitud de <span data-au></span>.</span></div></li>
-        <li><b class="bod">Se apunta en tu hoja de cálculo</b><div class="det"><span><span data-au></span>, <span id="au-d"></span>, pendiente de respuesta.</span></div></li>
-        <li><b class="bod">La IA prepara un borrador</b><div class="det"><span>Hola, <span data-au></span>. Gracias por escribirnos. ¿Te va bien que te llamemos mañana?</span></div></li>
-        <li><b class="bod">Tú lo lees y decides</b><div class="det"><span>Nada se envía sin que alguien lo mire.</span></div></li>
-      </ol>
-      <div class="peu"><ul class="has"><li>Informes y tareas repetitivas</li><li>Formularios y avisos automáticos</li><li>Asistentes con IA</li><li>Puesta en marcha guiada</li></ul>
-      <a class="txt" href="index.html?servicio=automatizacion-ia#nx-contacto">Consultar este servicio</a></div>
-    </div>
-  </section>
-
-  <section class="svc man" id="mantenimiento" aria-labelledby="h-man" data-llum="1.1 .04 80 .9 0; .8 .14 100 1 0; .66 .42 120 1 0; .52 .7 50 1 0; .56 .93 60 1 0" data-llum-m="-.16 0 20 0 0; 1.16 .01 20 0 0; 1.13 .06 34 .8 0; .5 .62 60 .8 0; -.1 .95 40 .4 0">
-    <div class="wrap man-g">
-      <div>
-        <h2 id="h-man">Mantenimiento y soporte</h2>
-        <p class="lead">Nos ocupamos de que vuestra web siga funcionando: actualizaciones, copias de seguridad, pequeños cambios y una persona al otro lado.</p>
-        <p class="sub bod">Pide un cambio</p>
-        <div class="ask"><button type="button" data-m="a">«Avisad de que cerramos el 6 de enero»</button><button type="button" data-m="h">«Ahora abrimos los sábados»</button><button type="button" data-m="u" id="mt-u" disabled>Volver a la versión anterior</button></div>
-        <ul class="has"><li>Mantenimiento mensual</li><li>Copias y seguridad</li><li>Pequeños cambios y mejoras</li><li>Soporte directo</li></ul>
-        <a class="txt" href="index.html?servicio=mantenimiento#nx-contacto">Consultar este servicio</a>
-      </div>
-      <div class="shop-w">
-        <div class="shop" id="shop"><div class="copia" aria-hidden="true"></div>
-          <div class="cara"><p class="av bod" id="mt-a">Sin avisos</p><strong class="bod">Vuestro negocio</strong><p class="hr">Abrimos de<br><span class="bod" id="mt-h">lunes a viernes, 9:00 a 19:00</span></p></div>
+      <h2 class="sr" id="h-aut">Automatización, IA y mantenimiento</h2>
+      <div class="pes" id="pes"><div role="tablist" aria-labelledby="h-aut"><button type="button" role="tab" id="tb-a" aria-controls="pn-a" aria-selected="true" class="bod">Automatización e IA</button><button type="button" role="tab" id="tb-m" aria-controls="pn-m" aria-selected="false" class="bod">Mantenimiento y soporte</button></div></div>
+      <div class="pans" id="pans">
+        <div class="pan on" id="pn-a" role="tabpanel" aria-labelledby="tb-a">
+          <p class="lead">Automatizamos tareas repetitivas con las herramientas que ya tenéis y usamos IA solo donde os ahorra tiempo de verdad.</p>
+          <form class="row bod"><label for="au-n">Entra una solicitud de</label><input type="text" id="au-n" maxlength="24" value="Marta" autocomplete="off"><button class="btn">Enviar</button></form>
+          <ol class="flow" id="au-l" data-llum="-.05 -.18 60 .9 .04; .06 .02 24 1 0; .3 .02 16 1 0; .7 .02 16 1 0; .94 .02 24 1 0; 1.1 .12 60 .9 0" data-llum-m="-.05 -.03 30 .7 .05; .062 .03 8 1 0; .062 .5 8 1 0; .062 .86 8 1 0; -.12 .97 20 .7 0">
+            <li><b class="bod">Te llega el aviso al correo</b><div class="det">Nueva solicitud de <span data-v></span>.</div></li>
+            <li><b class="bod">Se apunta en tu hoja de cálculo</b><div class="det"><span data-v></span>, <span id="au-d"></span>, pendiente de respuesta.</div></li>
+            <li><b class="bod">La IA prepara un borrador</b><div class="det">Hola, <span data-v></span>. Gracias por escribirnos. ¿Te va bien que te llamemos mañana?</div></li>
+            <li><b class="bod">Tú lo lees y decides</b><div class="det">Nada se envía sin que alguien lo mire.</div></li>
+          </ol>
+          <div class="peu"><ul class="has"><li>Informes y tareas repetitivas</li><li>Formularios y avisos automáticos</li><li>Asistentes con IA</li><li>Puesta en marcha guiada</li></ul><a class="txt" href="index.html?servicio=automatizacion-ia#nx-contacto">Consultar este servicio</a></div>
         </div>
-        <ul class="log" id="mt-l" aria-live="polite"><li>Vuestra web, publicada y al día</li></ul>
+        <div class="pan" id="pn-m" role="tabpanel" aria-labelledby="tb-m">
+          <p class="lead">Nos ocupamos de que vuestra web siga funcionando: actualizaciones, copias de seguridad, pequeños cambios y una persona al otro lado.</p>
+          <form class="row bod"><label for="mt-n">Nos escribes:</label><input type="text" id="mt-n" class="llarg" maxlength="40" value="Cerramos el 6 de enero" autocomplete="off"><button class="btn">Enviar</button></form>
+          <ol class="flow">
+            <li><b class="bod">Nos llega tu mensaje</b><div class="det">«<span data-v></span>»</div></li>
+            <li><b class="bod">Guardamos una copia</b><div class="det">Si no te convence, volvemos a la versión de antes.</div></li>
+            <li><b class="bod">Hacemos el cambio</b><div class="det">Y lo revisamos en móvil y ordenador.</div></li>
+            <li><b class="bod">Queda publicado</b><div class="det">Te avisamos cuando ya se ve en la web.</div></li>
+          </ol>
+          <div class="peu"><ul class="has"><li>Mantenimiento mensual</li><li>Copias y seguridad</li><li>Pequeños cambios y mejoras</li><li>Soporte directo</li></ul><a class="txt" href="index.html?servicio=mantenimiento#nx-contacto">Consultar este servicio</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="svc mkt" id="marketing" aria-labelledby="h-mkt" data-llum="-.16 .012 60 .7 0; -.18 .16 60 .8 0" data-llum-m="-.16 .01 20 .4 0; -.16 .1 20 .4 0">
+  <section class="svc mkt" id="marketing" aria-labelledby="h-mkt" data-llum="1.16 .012 60 .7 0; 1.16 .2 60 .8 0; -.2 .56 60 .8 0" data-llum-m="-.16 .01 20 .4 0; -.16 .1 20 .4 0">
     <div class="wrap">
       <div class="cap2">
         <h2 id="h-mkt">Marketing y publicidad</h2>
@@ -503,9 +492,9 @@
     </div>
     <div class="wrap duet" data-llum="-.3 .1 50 .7 0; -.3 1.2 60 .8 0" data-llum-m="-.2 .1 20 .4 0; -.2 .98 20 .4 0">
       <div class="lligam" aria-hidden="true"><svg class="jof" viewBox="0 0 207 168" aria-hidden="true"><path fill="currentColor" d="M46 0h32v120a48 48 0 0 1-48 48H0v-32h30a16 16 0 0 0 16-16zM165 0h42v23h-15v8h12v21h-12v18h-27z"/><circle cx="121.500" cy="35" r="29.500" fill="none" stroke="currentColor" stroke-width="11"/><rect class="d" x="106.500" y="20" width="30" height="30" rx="15" fill="#ff3a24"/></svg><i></i><img src="media/logo-icon.webp" alt="" width="512" height="512" loading="lazy"></div>
-      <p class="bod">jeorfa pone la estrategia, las campañas y los vídeos. Nosotros, la web donde acaban.</p>
-      <div class="duet-t"><p>Es editor de vídeo y especialista en marketing. Su web también la hemos hecho nosotros.</p>
-        <div class="acts"><a class="btn" id="mk-go" href="index.html?servicio=web-marketing#nx-contacto">Pedir web y marketing</a><a class="txt" href="https://jeorfa.nexsocial.org/servicios/" target="_blank" rel="noopener">Ver la web de jeorfa<span class="sr"> (se abre en una pestaña nueva)</span></a></div>
+      <p class="bod">jeorfa pone la estrategia, las campañas y los vídeos. Nosotros, la web.</p>
+      <div class="duet-t"><p>Es editor de vídeo, especialista en marketing y colabora con Nexmetis.</p>
+        <div class="acts"><a class="btn" id="mk-go" href="index.html?servicio=web-marketing#nx-contacto">Pedir web y marketing</a><a class="txt" href="https://jeorfa.nexsocial.org/servicios/" target="_blank" rel="noopener">Ver sus servicios<span class="sr"> (se abre en una pestaña nueva)</span></a></div>
         <p class="jo-p">Es un servicio adicional: puedes pedir solo la web. La floristería es un ejemplo.</p></div>
     </div>
   </section>
@@ -616,34 +605,35 @@
     try { if (t.length) sessionStorage.setItem('nx-idea', 'Nos pasa esto:\n' + t.join('\n') + '\n'); } catch (err) {}
   });
 
-  /* 3 · la sol·licitud que es mou sola */
-  var al = [].slice.call($('au-l').children), tm = [];
-  function run() {
-    tm.forEach(clearTimeout); tm = [];
-    var n = $('au-n').value.trim() || 'Marta';
-    [].forEach.call(document.querySelectorAll('[data-au]'), function (s) { s.textContent = n; });
+  /* 3 i 4 · automatització i manteniment: la llum porta l'avís de punta a punta i després passa a l'altre servei */
+  (function () {
+    var pes = $('pes'), tb = [$('tb-a'), $('tb-m')], pn = [$('pn-a'), $('pn-m')], tm = [], k = 0, on = !still, vist = false, pp = document.createElement('button');
+    var PL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', PA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
     $('au-d').textContent = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-    al.forEach(function (l) { l.classList.remove('on'); });
-    $('au-b').disabled = true; window.nxLlum && nxLlum.corre(al[0], al[al.length - 1], 350 + al.length * 850);
-    al.forEach(function (l, i) { tm.push(setTimeout(function () { l.classList.add('on'); if (i === al.length - 1) { $('au-b').disabled = false; } }, still ? 0 : 350 + i * 850)); });
-  }
-  $('au-f').addEventListener('submit', function (e) { e.preventDefault(); run(); });
-  if ('IntersectionObserver' in window) { var ia = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ia.disconnect(); run(); } }, { threshold: .4 }); ia.observe($('au-l')); } else run();
-
-  /* 4 · canvis petits, amb còpia abans de tocar res */
-  var st = { h: $('mt-h').textContent, a: $('mt-a').textContent }, prev = null, log = $('mt-l'), M = { a: ['a', 'Cerrado el 6 de enero', 'Aviso publicado en la web'], h: ['h', 'lunes a sábado, 9:00 a 19:00', 'Horario cambiado en la web'] }, sense = st.a;
-  function show() {
-    [['h', 'mt-h'], ['a', 'mt-a']].forEach(function (x) { var el = $(x[1]); if (el.textContent !== st[x[0]]) { el.textContent = st[x[0]]; el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); } });
-    $('mt-a').classList.toggle('ple', st.a !== sense); $('shop').classList.toggle('v', !!prev); $('mt-u').disabled = !prev;
-  }
-  function say(a) { log.textContent = ''; a.forEach(function (t) { var l = document.createElement('li'); l.textContent = t; log.appendChild(l); }); }
-  document.querySelector('.ask').addEventListener('click', function (e) {
-    var k = e.target.getAttribute && e.target.getAttribute('data-m'); if (!k) return;
-    if (k === 'u') { if (prev) { st = prev; prev = null; show(); say(['La web vuelve a estar como antes', 'Recuperada desde la copia de seguridad']); } return; }
-    window.nxLlum && nxLlum.pols($('shop'), 1200);
-    var m = M[k]; if (st[m[0]] === m[1]) { say(['Ese cambio ya está publicado']); return; }
-    prev = { h: st.h, a: st.a }; st[m[0]] = m[1]; show(); say([m[2], 'Revisada en móvil y ordenador', 'Copia de seguridad guardada antes de empezar']);
-  });
+    pp.type = 'button'; pp.className = 'nxa-pp'; if (!still) pes.appendChild(pp);
+    function estat() { pes.classList.toggle('va', on); pp.innerHTML = on ? PA : PL; pp.setAttribute('aria-label', on ? 'Pausar' : 'Reproducir'); }
+    function para() { if (on) { on = false; estat(); } }
+    function omple(i) { var x = pn[i].querySelector('input'), t = x.value.trim() || x.defaultValue; [].forEach.call(pn[i].querySelectorAll('[data-v]'), function (s) { s.textContent = t; }); }
+    function run() {
+      tm.forEach(clearTimeout); tm = []; omple(k);
+      var l = [].slice.call(pn[k].querySelectorAll('.flow li')), b = pn[k].querySelector('.row button');
+      l.forEach(function (x) { x.classList.remove('on'); });
+      b.disabled = !still; if (window.nxLlum) nxLlum.corre(l[0], l[l.length - 1], 350 + l.length * 850);
+      l.forEach(function (x, i) { var f = function () { x.classList.add('on'); if (i === l.length - 1) b.disabled = false; }; if (still) f(); else tm.push(setTimeout(f, 350 + i * 850)); });
+    }
+    function tria(i) { k = i; tb.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; pn[j].classList.toggle('on', j === i); if (j !== i) pn[j].querySelector('.row button').disabled = false; }); run(); }
+    tb.forEach(function (t, i) {
+      t.addEventListener('click', function () { para(); tria(i); });
+      t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); para(); tria(1 - i); tb[1 - i].focus(); } });
+    });
+    pn.forEach(function (p, i) { omple(i); p.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); para(); run(); }); p.addEventListener('focusin', para); });
+    pp.addEventListener('click', function () { on = !on; estat(); });
+    pes.addEventListener('animationend', function (e) { if (e.animationName === 'nxa-fill' && on) tria(1 - k); });
+    tb[1].tabIndex = -1; estat();
+    function hash() { var h = location.hash; if (h === '#mantenimiento') { para(); tria(1); } else if (h === '#automatizacion-ia' && k) tria(0); }
+    window.addEventListener('hashchange', hash); hash();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { var v = x[x.length - 1].isIntersecting; pes.classList.toggle('vis', v); if (v && !vist) { vist = true; run(); } }, { threshold: .4 }).observe($('pans')); else run();
+  })();
 
   /* 5 · jeorfa i Nexmetis: la pel·lícula en dues pistes. El temps mou el capçal, el tall i l'escena */
   if (document.documentElement.classList.contains('nx-m') && window.nxFila) nxFila(document.querySelector('.notes'), { auto: false, label: 'Situaciones' });
