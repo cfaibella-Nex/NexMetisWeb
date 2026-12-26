@@ -20,6 +20,8 @@
       tx = e.clientX; ty = e.clientY;
       dot.style.opacity = '1';
       var hit = e.target && e.target.closest ? e.target.closest('a, button, summary, [data-cursor]') : null;
+      /* data-cursor="no": el cercle no creix, per no tapar el text de llistes i pestanyes */
+      if (hit && hit.getAttribute('data-cursor') === 'no') hit = null;
       if (!!hit !== big) {
         big = !!hit;
         dot.style.width = big ? '72px' : '12px';

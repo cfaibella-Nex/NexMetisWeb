@@ -13,7 +13,7 @@
     let i = -1, on = !still && o.auto !== false, vis = false;
     const bar = document.createElement('div');
     bar.className = 'nxa';
-    bar.style.setProperty('--nxa-ms', (o.ms || 5000) + 'ms');
+    bar.style.setProperty('--nxa-ms', (Array.isArray(o.ms) ? o.ms[0] : o.ms || 5000) + 'ms');
     const ol = document.createElement('div');
     ol.className = 'nxa-bars'; ol.setAttribute('role', 'group'); ol.setAttribute('aria-label', o.label || 'Pasos');
     const bs = [];
@@ -21,7 +21,9 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'nxa-b';
       b.setAttribute('aria-label', (o.names && o.names[k]) || String(k + 1));
-      b.addEventListener('click', () => go(k, true));
+      if (o.text) { const t = document.createElement('span'); t.textContent = o.names[k]; b.appendChild(t); }
+      if (Array.isArray(o.ms)) b.style.setProperty('--nxa-ms', o.ms[k] + 'ms');
+      b.addEventListener('click', () => go(k, !o.segueix)); /* segueix: com els capítols d'un vídeo, saltar-hi no l'atura */
       ol.appendChild(b); bs.push(b);
     }
     bar.appendChild(ol);
@@ -32,6 +34,7 @@
     o.host.appendChild(bar);
 
     const paint = () => {
+      if (o.estat) o.estat(on);
       bar.classList.toggle('is-run', on && vis);
       bar.classList.toggle('is-off', !on);
       pp.innerHTML = on ? PAUSE : PLAY;
