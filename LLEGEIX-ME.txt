@@ -60,3 +60,8 @@ MARKETING AMB JEORFA (servicios.html, seccio id="marketing")
   Demo "que es promociona": productes al final del fitxer, llista VS (foto flor-*.webp, nom, frase). 
   Enllac a https://jeorfa.nexsocial.org/servicios/. El formulari de l'inici te l'opcio "Web y marketing" (?servicio=web-marketing).
   Tambe hi ha una pregunta frequent a diseno-web-badalona.html (al text i a les dades de Google, mateix text als dos llocs).
+
+ENTRADA AMB EL LOGO ANIMAT (index.html)
+  media/logo-anim.mp4 i logo-anim-poster.webp. Nomes a l'ordinador, un cop per visita, i es pot saltar.
+  FI (script just despres de <body>): segon del video en que s'obre la web.
+  El nom s'escriu sempre NexMetis, amb M majuscula, com al logo.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- Identidad -->
-<title>Diseño web y consultoría digital en Badalona | Nexmetis Tech</title>
+<title>Diseño web y consultoría digital en Badalona | NexMetis Tech</title>
 <meta name="description" content="Diseño web a medida y consultoría digital para negocios y entidades de Badalona y el área de Barcelona. Hablamos de tu proyecto sin compromiso.">
 <meta name="author" content="NexMetis">
 <meta name="robots" content="index, follow">
@@ -29,20 +29,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NexMetis">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Nexmetis Tech | Diseño web y consultoría digital en Badalona">
+<meta property="og:title" content="NexMetis Tech | Diseño web y consultoría digital en Badalona">
 <meta property="og:description" content="Diseño web a medida y consultoría digital para negocios y entidades de Badalona.">
 <meta property="og:url" content="https://nexmetis.nexsocial.org/">
 <meta property="og:image" content="https://nexmetis.nexsocial.org/og-image.jpg">
 <meta property="og:image:secure_url" content="https://nexmetis.nexsocial.org/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Nexmetis Tech — Automatización e IA, Barcelona">
+<meta property="og:image:alt" content="NexMetis Tech — Automatización e IA, Barcelona">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NexMetis — Automatización e IA para empresas">
 <meta name="twitter:description" content="Estrategia digital, plataformas a medida y procesos automatizados. Barcelona.">
 <meta name="twitter:image" content="https://nexmetis.nexsocial.org/og-image.jpg">
-<meta name="twitter:image:alt" content="Nexmetis Tech — Automatización e IA, Barcelona">
+<meta name="twitter:image:alt" content="NexMetis Tech — Automatización e IA, Barcelona">
 
 <!-- Datos estructurados -->
 <script type="application/ld+json">
@@ -50,7 +50,7 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://nexmetis.nexsocial.org/#org",
-  "name": "Nexmetis Tech",
+  "name": "NexMetis Tech",
   "url": "https://nexmetis.nexsocial.org/",
   "logo": "https://nexmetis.nexsocial.org/icon-512.png",
   "image": "https://nexmetis.nexsocial.org/og-image.jpg",
@@ -147,6 +147,26 @@
 
 <script src="./support.js"></script>
 <script>if (matchMedia("(max-width: 900px)").matches) document.documentElement.classList.add("nx-m");</script>
+<!-- Animació del logo a l'entrada: només a l'ordinador, un cop per visita. Es pot saltar. -->
+<script>
+(function () {
+  var h = document.documentElement, vist = null;
+  try { vist = sessionStorage.getItem('nx-intro'); } catch (e) {}
+  if (vist || location.hash || h.classList.contains('nx-m') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  h.classList.add('nx-intro');
+})();
+</script>
+<style>
+  #nx-intro { display: none; }
+  .nx-intro #nx-intro { display: block; position: fixed; inset: 0; z-index: 1200; background: #00020A; cursor: pointer; transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+  #nx-intro.fora { opacity: 0 !important; pointer-events: none; }
+  #nx-intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* finestra més quadrada que el vídeo: es veu sencer i les vores es fonen amb el fons */
+  @media (max-aspect-ratio: 16/9) { #nx-intro video { inset: 0; height: auto; aspect-ratio: 16/9; margin: auto 0; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); } }
+  #nx-intro button { position: absolute; right: 40px; bottom: 32px; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(190,228,255,.5); background: rgba(6,16,36,.6); color: #FDFAF5; font: 600 16px/1 'Archivo', system-ui, sans-serif; cursor: pointer; transition: border-color 200ms, background-color 200ms; }
+  #nx-intro button:hover { border-color: #CFE6FF; background: rgba(20,50,100,.7); }
+  #nx-intro button:focus-visible { outline: 3px solid #7FC4FF; outline-offset: 3px; }
+</style>
 <link rel="stylesheet" href="./nx-mobil.css?v=1">
 <script src="./nx-mobil.js?v=1" defer></script>
 <script src="./nx-gallery.js?v=2" defer></script>
@@ -196,6 +216,42 @@ document.addEventListener('pointermove', function (e) {
 </script>
 </head>
 <body>
+<div id="nx-intro">
+  <video muted="muted" playsinline="playsinline" preload="none" poster="" aria-label="NexMetis Tech"></video>
+  <button type="button">Saltar</button>
+</div>
+<script>
+/* L'animació comença de seguida i tapa el temps que la pàgina triga a engegar.
+   FI: segon del vídeo en què el logo ja és complet i es pot obrir la web. */
+(function () {
+  var h = document.documentElement, box = document.getElementById('nx-intro');
+  if (!h.classList.contains('nx-intro')) { box.remove(); return; }
+  var FI = 3.5, v = box.querySelector('video'), t0 = performance.now(), fet = false, iv;
+  try { sessionStorage.setItem('nx-intro', '1'); } catch (e) {}
+  function tanca() {
+    if (fet) return; fet = true;
+    clearInterval(iv);
+    ['wheel', 'touchmove', 'keydown'].forEach(function (n) { window.removeEventListener(n, salta); });
+    box.classList.add('fora');
+    setTimeout(function () { box.remove(); h.classList.remove('nx-intro'); }, 650);
+  }
+  function salta(e) { if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return; tanca(); }
+  v.poster = 'media/logo-anim-poster.webp';
+  v.src = 'media/logo-anim.mp4';
+  v.muted = true;
+  var p = v.play(); if (p) p.catch(function () {});
+  v.addEventListener('playing', function () { v.removeAttribute('poster'); }, { once: true });
+  box.addEventListener('click', tanca);
+  ['wheel', 'touchmove', 'keydown'].forEach(function (n) { window.addEventListener(n, salta, { passive: true }); });
+  iv = setInterval(function () {
+    var s = (performance.now() - t0) / 1000;
+    var root = document.getElementById('nx-root'), web = !!root && !root.closest('x-dc');
+    /* si el vídeo no arrenca, es veu el logo quiet i no es fa esperar */
+    var logo = v.currentTime >= FI || v.ended || (v.currentTime === 0 && s > 2.4);
+    if ((logo && web) || s > 9) tanca();
+  }, 60);
+})();
+</script>
 <x-dc>
 <helmet>
 <link href="https://fonts.cdnfonts.com/css/sreda" rel="stylesheet">
@@ -470,7 +526,6 @@ document.addEventListener('pointermove', function (e) {
   @media (max-width: 720px) {
     header nav a:not(.nx-neon) { display: none !important; }
     header { padding: 12px 16px !important; }
-    #nx-load img { width: 78vw !important; }
   }
 
   @media (hover: none) {
@@ -527,7 +582,6 @@ document.addEventListener('pointermove', function (e) {
 
   /* ── MÒBIL (html.nx-m, ≤900 px): cada escena una pantalla i avança sola ── */
   #nx2-skip { display: none; }
-  html.nx-m #nx-load { display: none !important; }
   html.nx-m #nx2-track { height: auto !important; }
   html.nx-m #nx2-stage { position: relative !important; height: 100vh !important; height: 100svh !important; min-height: 560px; }
   html.nx-m #nx2-hint1, html.nx-m #nx2-hint { display: none !important; }
@@ -589,17 +643,6 @@ document.addEventListener('pointermove', function (e) {
 
 <div id="nx-root" style="background: #0A0A0A; color: #FDFAF5; font-family: 'Archivo', system-ui, sans-serif;">
 
-  <div id="nx-load" style="position: fixed; inset: 0; z-index: 1200; background: #0A0A0A; display: grid; place-content: center; justify-items: center; gap: 34px; transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), visibility 700ms;">
-    <img src="media/logo-icon.webp" alt="Nexmetis Tech" width="512" height="512" style="width: min(46vw, 190px); height: auto; display: block; mix-blend-mode: screen;">
-    <div style="display: flex; align-items: center; gap: 20px;">
-      <div style="width: min(46vw, 420px); height: 1px; background: rgba(255, 255, 255, 0.16);">
-        <div id="nx-load-bar" style="width: 0%; height: 100%; background: var(--nx-accent, #2E8BFF);"></div>
-      </div>
-      <span id="nx-load-num" style="font-size: 11px; font-weight: 700; letter-spacing: 0.24em; color: var(--nx-accent, #2E8BFF); min-width: 42px;">000</span>
-    </div>
-    <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #9B9189;">Inicializando arquitectura</span>
-  </div>
-
   <canvas id="nx-smoke" style="position: fixed; inset: 0; z-index: 1090; pointer-events: none;"></canvas>
 
   <div id="nx-cursor" style="position: fixed; top: 0; left: 0; z-index: 1100; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1px solid rgba(255, 255, 255, 0.75); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 300ms, width 260ms cubic-bezier(0.16,1,0.3,1), height 260ms cubic-bezier(0.16,1,0.3,1), background 260ms; display: grid; place-content: center;">
@@ -608,7 +651,7 @@ document.addEventListener('pointermove', function (e) {
 
   <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 18px 40px; background: rgba(10, 10, 10, 0.72); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
     <a href="#nx-top" style="display: flex; align-items: center; gap: 14px; color: #FDFAF5;">
-      <span class="nx-mark" style="display:inline-flex;align-items:center;gap:11px;text-decoration:none;"><img class="nx-mark-i" src="media/logo-icon.webp" alt="" width="512" height="512" style="width:40px;height:40px;display:block;mix-blend-mode:screen;will-change:transform,filter;transition:filter .35s ease;"><span style="font-family:'Archivo',sans-serif;font-weight:500;font-size:21px;letter-spacing:.2px;color:#FDFAF5;line-height:1;white-space:nowrap;">Nex<b style="font-weight:700;color:#3D97FF;">metis</b><span style="display:block;margin-top:4px;font-size:9px;font-weight:500;letter-spacing:5px;color:#8A8279;">TECH</span></span></span>
+      <span class="nx-mark" style="display:inline-flex;align-items:center;gap:11px;text-decoration:none;"><img class="nx-mark-i" src="media/logo-icon.webp" alt="" width="512" height="512" style="width:40px;height:40px;display:block;mix-blend-mode:screen;will-change:transform,filter;transition:filter .35s ease;"><span style="font-family:'Archivo',sans-serif;font-weight:500;font-size:21px;letter-spacing:.2px;color:#FDFAF5;line-height:1;white-space:nowrap;">Nex<b style="font-weight:700;color:#3D97FF;">Metis</b><span style="display:block;margin-top:4px;font-size:9px;font-weight:500;letter-spacing:5px;color:#8A8279;">TECH</span></span></span>
       <span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #9B9189;">Barcelona</span>
     </a>
     <nav style="display: flex; align-items: center; gap: 32px;">
@@ -994,8 +1037,8 @@ document.addEventListener('pointermove', function (e) {
     <p class="nxc-sub">Escríbenos como lo contarías en voz alta. Te devolvemos una propuesta técnica con alcance y fases.</p>
     <form id="nx-form" method="POST" action="https://api.web3forms.com/submit">
       <input type="hidden" name="access_key" value="7576de15-a0f1-4284-8f0a-144ed196b3b5">
-      <input type="hidden" name="subject" value="Nexmetis: nueva consulta desde la web">
-      <input type="hidden" name="from_name" value="Web Nexmetis">
+      <input type="hidden" name="subject" value="NexMetis: nueva consulta desde la web">
+      <input type="hidden" name="from_name" value="Web NexMetis">
       <input type="hidden" name="redirect" id="nx-next" value="https://nexmetis.nexsocial.org/?enviado=1#nx-contacto">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" aria-hidden="true">
       <div class="nxc-l">
@@ -1014,7 +1057,7 @@ document.addEventListener('pointermove', function (e) {
       </div>
       <label class="nxc-c">
         <input type="checkbox" name="consentimiento" required="required" value="si">
-        <span>Acepto que Nexmetis (NexSocial SCCL) trate estos datos para responder a mi consulta, según la <a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
+        <span>Acepto que NexMetis (NexSocial SCCL) trate estos datos para responder a mi consulta, según la <a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
       </label>
       <div class="nxc-s">
         <button type="submit" class="nxc-b">Enviar consulta</button>
@@ -1026,7 +1069,7 @@ document.addEventListener('pointermove', function (e) {
 <footer class="nx-foot">
   <div class="nx-foot-in">
     <div>
-      <a class="nx-foot-brand" href="#nx-top" aria-label="Nexmetis Tech, ir al inicio"><img src="media/logo-icon.webp" alt="" width="512" height="512"><span>Nex<b>metis</b><small>TECH</small></span></a>
+      <a class="nx-foot-brand" href="#nx-top" aria-label="NexMetis Tech, ir al inicio"><img src="media/logo-icon.webp" alt="" width="512" height="512"><span>Nex<b>Metis</b><small>TECH</small></span></a>
       <p>Diseño web y consultoría digital para negocios y entidades de Badalona.</p>
       <a class="nx-foot-mail" href="mailto:nexmetis@nexsocial.org">nexmetis@nexsocial.org</a>
     </div>
@@ -1035,7 +1078,7 @@ document.addEventListener('pointermove', function (e) {
       <ul><li><a href="diseno-web-badalona.html">Diseño web</a></li><li><a href="servicios.html#consultoria">Consultoría digital</a></li><li><a href="servicios.html#automatizacion-ia">Automatización e IA</a></li><li><a href="servicios.html#mantenimiento">Mantenimiento y soporte</a></li></ul>
     </div>
     <div>
-      <h2>Nexmetis</h2>
+      <h2>NexMetis</h2>
       <ul><li><a href="#nx-top">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="#nx-contacto">Contacto</a></li></ul>
     </div>
     <div>
@@ -1043,7 +1086,7 @@ document.addEventListener('pointermove', function (e) {
       <ul><li><a href="https://nexsocial.org/index.es.html#aviso-legal" target="_blank" rel="noopener">Aviso legal</a></li><li><a href="https://nexsocial.org/index.es.html#privacidad" target="_blank" rel="noopener">Privacidad</a></li><li><a href="https://nexsocial.org/index.es.html#cookies" target="_blank" rel="noopener">Cookies</a></li></ul>
     </div>
   </div>
-  <div class="nx-foot-bot"><div><span>© 2026 NexSocial SCCL. Nexmetis Tech es su división tecnológica.</span><span>08912 Badalona</span></div></div>
+  <div class="nx-foot-bot"><div><span>© 2026 NexSocial SCCL. NexMetis Tech es su división tecnológica.</span><span>08912 Badalona</span></div></div>
 </footer>
 
 </div>
@@ -1085,7 +1128,6 @@ class Component extends DCLogic {
       this.raf = requestAnimationFrame(loop);
     };
     if (!this.nxm) loop();
-    this.initIntro();
     this.initCursor();
     this.initReveal();
     this.initCycle();
@@ -2007,35 +2049,6 @@ class Component extends DCLogic {
         if (h1) h1.style.transition = '';
       }, 950);
     });
-  }
-
-  initIntro() {
-    const veil = document.getElementById('nx-load');
-    const bar = document.getElementById('nx-load-bar');
-    const num = document.getElementById('nx-load-num');
-    if (!veil) return;
-    if (this.reduced || this.nxm || window.__nxIntroDone) {
-      veil.style.display = 'none';
-      return;
-    }
-    window.__nxIntroDone = true;
-    const t0 = Date.now();
-    const dur = 1500;
-    const close = () => {
-      clearInterval(iv);
-      veil.style.opacity = '0';
-      veil.style.visibility = 'hidden';
-      setTimeout(() => { veil.style.display = 'none'; }, 720);
-    };
-    const iv = setInterval(() => {
-      if (!this.alive) { clearInterval(iv); return; }
-      const t = Math.min((Date.now() - t0) / dur, 1);
-      const pct = Math.round((1 - Math.pow(1 - t, 3)) * 100);
-      if (bar) bar.style.width = pct + '%';
-      if (num) num.textContent = String(pct).padStart(3, '0');
-      if (t >= 1) close();
-    }, 40);
-    setTimeout(close, dur + 900);
   }
 
   initCursor() {
