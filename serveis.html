@@ -336,7 +336,7 @@
 
   <section class="svc mkt" id="marketing" aria-labelledby="h-mkt" data-llum="1.16 .012 60 .7 0; 1.14 .38 60 .8 0; .9 .43 60 .8 0; -.2 .66 60 .8 0" data-llum-m="-.16 .01 20 .4 0; -.16 .1 20 .4 0">
     <div id="vm">
-      <div class="vm"><video id="vm-v" data-film="film-ca-mk" playsinline muted preload="none" poster="media/film-ca-mk-poster.webp" aria-label="Vídeo musical: estratègia, campanya, vídeo i web treballant junts, amb la floristeria d’exemple. Al final, els resultats de jeorfa: 6,9 milions de reproduccions d’un sol vídeo i més de 930.000 seguidors."></video></div>
+      <div class="vm"><video id="vm-v" data-film="film-ca-mk" playsinline muted preload="none" poster="media/film-ca-mk-poster.webp?v=7" aria-label="Vídeo musical: estratègia, campanya, vídeo i web treballant junts, amb la floristeria d’exemple. Al final, els resultats de jeorfa: 6,9 milions de reproduccions d’un sol vídeo i més de 930.000 seguidors."></video></div>
       <div class="wrap">
         <div class="vm-b">
           <h2 id="h-mkt">Màrqueting i publicitat</h2>
@@ -473,9 +473,9 @@
      Es repeteix sencer, amb la música si estava encesa. Fora de pantalla s'atura. */
   (function () {
     var b = $('vm'), v = $('vm-v'), so = $('vm-so'), pp = $('vm-p'), lb = so.querySelector('span'), dret = window.matchMedia('(max-width: 760px)').matches, base = 'media/' + v.dataset.film + (dret ? '-m' : ''), vis = false, parat = still, fet = false, hv = window.nxSo ? nxSo({ box: b, v: v, zona: v.parentNode }) : null;
-    v.muted = true; v.poster = base + '-poster.webp';
+    v.muted = true; v.poster = base + '-poster.webp?v=7';
     function pinta() { var s = !v.muted && !v.paused; b.classList.toggle('is-so', s); b.classList.toggle('is-parat', v.paused); so.setAttribute('aria-pressed', s); lb.textContent = s ? so.dataset.on : so.dataset.off; pp.setAttribute('aria-label', v.paused ? pp.dataset.play : pp.dataset.pausa); }
-    function src() { if (!fet) { fet = true; v.src = base + (dret ? '' : window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1400 ? '-1080' : '-720') + '.mp4?v=6'; } }
+    function src() { if (!fet) { fet = true; v.src = base + (dret ? '' : window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1400 ? '-1080' : '-720') + '.mp4?v=7'; } }
     function va() { src(); var p = v.play(); if (p) p.catch(pinta); }
     function musica() { parat = false; src(); v.muted = false; v.volume = .9; try { v.currentTime = 0; } catch (e) {} va(); }
     so.addEventListener('click', function () { if (hv) hv.clic(v.muted || v.paused); if (v.muted || v.paused) musica(); else { v.muted = true; pinta(); } });

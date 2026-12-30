@@ -18,7 +18,7 @@
 
   v.muted = true; v.defaultMuted = true;
   v.poster = base + '-poster.webp';
-  v.src = base + (dret ? '' : gran ? '-1080' : '-720') + '.mp4?v=4';
+  v.src = base + (dret ? '' : gran ? '-1080' : '-720') + '.mp4?v=5';
 
   var hv = window.nxSo ? window.nxSo({ box: box, v: v, zona: v.parentNode }) : null;
   function pinta() {
