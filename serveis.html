@@ -468,18 +468,18 @@
   })();
 
   /* 5 · el vídeo de màrqueting: comença mut quan es veu; en passar-hi el ratolí, o amb un clic, torna a començar amb música.
-     La música sona un cop; després continua mut. Fora de pantalla s'atura. */
+     Es repeteix sencer, amb la música si estava encesa. Fora de pantalla s'atura. */
   (function () {
     var b = $('vm'), v = $('vm-v'), so = $('vm-so'), pp = $('vm-p'), lb = so.querySelector('span'), dret = window.matchMedia('(max-width: 760px)').matches, base = 'media/' + v.dataset.film + (dret ? '-m' : ''), vis = false, parat = still, fet = false, hv = window.nxSo ? nxSo({ box: b, v: v, zona: v.parentNode }) : null;
     v.muted = true; v.poster = base + '-poster.webp';
     function pinta() { var s = !v.muted && !v.paused; b.classList.toggle('is-so', s); b.classList.toggle('is-parat', v.paused); so.setAttribute('aria-pressed', s); lb.textContent = s ? so.dataset.on : so.dataset.off; pp.setAttribute('aria-label', v.paused ? pp.dataset.play : pp.dataset.pausa); }
-    function src() { if (!fet) { fet = true; v.src = base + (dret ? '' : window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1400 ? '-1080' : '-720') + '.mp4?v=2'; } }
+    function src() { if (!fet) { fet = true; v.src = base + (dret ? '' : window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1400 ? '-1080' : '-720') + '.mp4?v=3'; } }
     function va() { src(); var p = v.play(); if (p) p.catch(pinta); }
     function musica() { parat = false; src(); v.muted = false; v.volume = .9; try { v.currentTime = 0; } catch (e) {} va(); }
     so.addEventListener('click', function () { if (hv) hv.clic(v.muted || v.paused); if (v.muted || v.paused) musica(); else { v.muted = true; pinta(); } });
     v.addEventListener('click', function () { if (v.muted) { if (hv) hv.clic(true); musica(); } });
     pp.addEventListener('click', function () { if (v.paused) { parat = false; va(); } else { parat = true; v.pause(); } });
-    v.addEventListener('ended', function () { v.muted = true; v.currentTime = 0; va(); });
+    v.loop = !still;
     ['play', 'pause', 'volumechange', 'playing'].forEach(function (n) { v.addEventListener(n, pinta); });
     if ('IntersectionObserver' in window) { new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; if (parat) return; if (vis) va(); else v.pause(); }, { threshold: .25 }).observe(v); }
     document.addEventListener('visibilitychange', function () { if (parat) return; if (document.hidden) v.pause(); else if (vis) va(); });

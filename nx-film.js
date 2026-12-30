@@ -2,7 +2,7 @@
    So: els navegadors no deixen sonar res fins que el visitant toca la pàgina. Per
    això es prova amb música i, si no es pot, comença muda amb el botó ben visible.
    En passar-hi el ratolí per sobre també s'encén (nx-so.js). Un clic al botó, o a la pel·lícula, la torna a començar amb música.
-   En acabar amb so, continua en bucle muda: la música sona un cop, no es repeteix. */
+   En acabar torna a començar, amb la música si estava encesa. */
 (function () {
   'use strict';
   var box = document.getElementById('nx-top'), v = document.getElementById('flm-v');
@@ -56,7 +56,8 @@
   });
   v.addEventListener('click', function () { if (v.muted) { if (hv) hv.clic(true); set('1'); ambSo(true); } });
   pp.addEventListener('click', function () { if (v.paused) { parat = false; iniciat = true; var p = v.play(); if (p) p.catch(pinta); } else { parat = true; v.pause(); } });
-  v.addEventListener('ended', function () { if (!v.muted) set('0'); v.currentTime = 0; mut(); });
+  /* es repeteix sencer, amb la música si estava encesa; qui demana menys moviment el veu un sol cop */
+  v.loop = !quiet;
   ['play', 'pause', 'volumechange', 'playing'].forEach(function (n) { v.addEventListener(n, pinta); });
 
   new IntersectionObserver(function (e) {
