@@ -34,3 +34,8 @@ Grotesk, Codystar, Chalkduster, Caveat, Sreda). Requiere conexión a internet.
 - `nx-flor.css` i `nx-flor.js` munten la web d'exemple (flors a `assets/flor/`). Per posar-la en un altre lloc: `<div class="flo" data-flo>`.
 - Vídeo de màrqueting: `media/film-es-mk-*` i `media/film-ca-mk-*`.
 - Fotos de flors i plats: Pexels (llicència lliure, ús comercial).
+
+## Vídeos amb so
+- `nx-so.js` encén la música en passar el ratolí per sobre d'un vídeo i l'apaga en sortir-ne. Si el navegador ho bloqueja, surt un avís i qualsevol clic l'engega.
+- Els vídeos horitzontals són de 2880x1080 amb tot el que importa als 1920 del mig: en pantalles estretes es retallen els costats, mai dalt ni baix. El de màrqueting al mòbil és de 1080x1440.
+- En canviar un vídeo, puja el número `?v=` a `nx-film.js` o a `servicios.html`.

@@ -13,6 +13,10 @@
 .flo-p img { position: absolute; left: 50%; top: var(--t); height: var(--h); width: auto; max-width: none; margin-left: calc(var(--h) * var(--r) * -.5); transform: translateY(112%) rotate(7deg); transform-origin: 50% 100%; transition: transform 620ms cubic-bezier(.6,0,.7,.2); }
 .flo-p img.on { transform: none; transition: transform 1000ms cubic-bezier(.17,1.12,.36,1) 180ms; }
 .flo-p [data-i=tulipanes] { --r: .6594; --h: min(172cqh, 90cqw); --t: 5cqh; } .flo-p [data-i=ranunculo] { --r: .8899; --h: min(142cqh, 70cqw); --t: 9cqh; } .flo-p [data-i=rosa] { --r: .4865; --h: min(222cqh, 112cqw); --t: 5cqh; }
+/* per Sant Jordi, la rosa se suma a la flor de sempre: la web no canvia, creix */
+.flo-p.duo [data-i=ranunculo] { transform: translateX(-23%); transition: transform 1000ms cubic-bezier(.17,1.12,.36,1); } .flo-p.duo [data-i=rosa] { --h: min(200cqh, 88cqw); --t: 14cqh; left: 68%; transform: none; transition: transform 1000ms cubic-bezier(.17,1.12,.36,1) 200ms; }
+/* el que s'acaba d'afegir es marca un moment */
+.flo .nou-p::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 5px #FFC52E; opacity: 0; animation: flo-nou 1700ms ease-out 350ms; } @keyframes flo-nou { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
 /* el que es toca, a baix: marca, flors i encàrrec */
 .flo-d { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: var(--dk, 92px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; background: var(--ink); color: #FFF6EC; }
 .flo-m { align-self: center; padding-left: 28px; font-family: Anton, Impact, sans-serif; font-size: 25px; line-height: 1; white-space: nowrap; } .flo-m small { display: block; margin-top: 7px; font: 400 15px/1.2 Archivo, sans-serif; color: #F2CFDA; }
@@ -33,8 +37,8 @@
 /* dreta com un mòbil: el nom es parteix i ocupa mitja pantalla; el botó, de banda a banda */
 @container flo (max-aspect-ratio: 1/1) {
   .flo-n { bottom: var(--dk2, 138px); } .flo-n b { font-size: min(calc(100cqw / var(--c2)), calc((100cqh - var(--dk2, 138px)) * .44)); line-height: .98; text-align: center; } .flo-n i { display: block; }
-  .flo-p { bottom: var(--dk2, 138px); } .flo-p [data-i=tulipanes] { --h: min(118cqh, 214cqw); --t: 16cqh; } .flo-p [data-i=ranunculo] { --h: min(82cqh, 124cqw); --t: 23cqh; } .flo-p [data-i=rosa] { --h: min(150cqh, 252cqw); --t: 17cqh; }
+  .flo-p { bottom: var(--dk2, 138px); } .flo-p [data-i=tulipanes] { --h: min(118cqh, 214cqw); --t: 16cqh; } .flo-p [data-i=ranunculo] { --h: min(82cqh, 124cqw); --t: 23cqh; } .flo-p [data-i=rosa] { --h: min(150cqh, 252cqw); --t: 17cqh; } .flo-p.duo [data-i=rosa] { --h: min(112cqh, 170cqw); --t: 26cqh; left: 74%; }
   .flo-d { height: var(--dk2, 138px); grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr 58px; } .flo-m { padding-left: 18px; font-size: 19px; } .flo-t { gap: 6px; padding-right: 16px; } .flo-t button, .flo-t span { width: 46px; height: 46px; } .flo-c { grid-column: 1 / -1; justify-self: stretch; font-size: 18px; }
-  .flo-av { height: 40px; font-size: 15px; } .flo-e { bottom: var(--dk2, 138px); font-size: 16px; } .flo-e span { padding: 10px 16px 12px; } .flo-e em { padding: 0 18px; }
+  .flo-av { height: 40px; font-size: 15px; } .flo-e { bottom: var(--dk2, 138px); font-size: 15px; grid-template-columns: minmax(0, 1fr) auto auto; } .flo-e span { padding: 10px 12px 12px; } .flo-e em { padding: 0 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .flo, .flo *, .flo-n b.on, .flo-p img.on { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .flo, .flo *, .flo *::after, .flo-n b.on, .flo-p img.on { transition: none !important; animation: none !important; } }

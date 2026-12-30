@@ -1,7 +1,7 @@
 /* nx-film.js — la pel·lícula de la portada.
    So: els navegadors no deixen sonar res fins que el visitant toca la pàgina. Per
    això es prova amb música i, si no es pot, comença muda amb el botó ben visible.
-   Un clic al botó, o a la pel·lícula, la torna a començar amb música.
+   En passar-hi el ratolí per sobre també s'encén (nx-so.js). Un clic al botó, o a la pel·lícula, la torna a començar amb música.
    En acabar amb so, continua en bucle muda: la música sona un cop, no es repeteix. */
 (function () {
   'use strict';
@@ -18,8 +18,9 @@
 
   v.muted = true; v.defaultMuted = true;
   v.poster = base + '-poster.webp';
-  v.src = base + (dret ? '' : gran ? '-1080' : '-720') + '.mp4?v=3';
+  v.src = base + (dret ? '' : gran ? '-1080' : '-720') + '.mp4?v=4';
 
+  var hv = window.nxSo ? window.nxSo({ box: box, v: v, zona: v.parentNode }) : null;
   function pinta() {
     var sona = !v.muted && !v.paused;
     box.classList.toggle('is-so', sona); box.classList.toggle('is-parat', v.paused);
@@ -49,10 +50,11 @@
   window.nxFilm = { entra: entra };
 
   so.addEventListener('click', function () {
+    if (hv) hv.clic(v.muted || v.paused);
     if (v.muted || v.paused) { set('1'); ambSo(v.muted && v.currentTime > 1.2 || v.paused && !iniciat); }
     else { set('0'); v.muted = true; pinta(); }
   });
-  v.addEventListener('click', function () { if (v.muted) { set('1'); ambSo(true); } });
+  v.addEventListener('click', function () { if (v.muted) { if (hv) hv.clic(true); set('1'); ambSo(true); } });
   pp.addEventListener('click', function () { if (v.paused) { parat = false; iniciat = true; var p = v.play(); if (p) p.catch(pinta); } else { parat = true; v.pause(); } });
   v.addEventListener('ended', function () { if (!v.muted) set('0'); v.currentTime = 0; mut(); });
   ['play', 'pause', 'volumechange', 'playing'].forEach(function (n) { v.addEventListener(n, pinta); });

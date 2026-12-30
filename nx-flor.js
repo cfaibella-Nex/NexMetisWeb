@@ -1,5 +1,6 @@
 /* nx-flor.js — munta la floristeria d'exemple a cada <div class="flo" data-flo>.
    nxFlor(el).posa('rosa') canvia de flor; .posa('rosa', 'Sant|Jordi') hi posa un altre nom.
+   Amb data-marca, els colors de la web no canvien mai: només la flor.
    La barra parteix el nom en dues línies quan la pantalla és dreta com un mòbil. */
 (function () {
   'use strict';
@@ -12,7 +13,7 @@
     var q = function (s) { return [].slice.call(el.querySelectorAll(s)); }, n = el.querySelector('.flo-n'), ara = null;
     function paraula(t) { var b = document.createElement('b'); t.split('|').forEach(function (p) { var i = document.createElement('i'); i.textContent = p; b.appendChild(i); }); b._t = t; mida(b); n.appendChild(b); return b; }
     var o = { posa: function (f, nom) {
-      el.setAttribute('data-f', f);
+      if (!el.hasAttribute('data-marca')) el.setAttribute('data-f', f);
       q('.flo-p img').forEach(function (i) { i.classList.toggle('on', i.getAttribute('data-i') === f); });
       q('.flo-t > [data-k]').forEach(function (b) { var s = b.getAttribute('data-k') === f; b.classList.toggle('on', s); if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', s); });
       nom = nom || N[f]; if (ara && ara._t === nom) return;
