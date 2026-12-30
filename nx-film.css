@@ -1,0 +1,38 @@
+/* nx-film.css — pel·lícula de la portada: omple la pantalla sota la capçalera i deixa a baix el missatge i els botons */
+.flm, .flm * { box-sizing: border-box; }
+.flm { position: relative; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100vh; height: 100svh; min-height: 560px; padding-top: 77px; background: #05070D; color: #FDFAF5; font-family: 'Archivo', system-ui, sans-serif; }
+.flm-v { position: relative; min-height: 0; overflow: hidden; background: #0A2A6E; }
+.flm-v video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; cursor: pointer; }
+.flm.is-so .flm-v video { cursor: default; }
+.flm-b { display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; padding: 18px 40px 20px; }
+.flm-t { min-width: 0; }
+.flm h1 { margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 600; font-optical-sizing: none; font-variation-settings: 'opsz' 18; font-size: clamp(26px, 2.5vw, 42px); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.flm-t p { margin: 7px 0 0; font-size: 17px; line-height: 1.4; color: #C9DDF7; }
+.flm-c { display: flex; align-items: center; gap: 12px; flex: none; }
+.flm button, .flm-go { -webkit-tap-highlight-color: transparent; font: 600 17px/1 'Archivo', system-ui, sans-serif; cursor: pointer; }
+.flm-so { display: inline-flex; align-items: center; gap: 13px; min-height: 56px; padding: 0 26px 0 22px; border: 0; border-radius: 999px; background: #FDFAF5; color: #071423; white-space: nowrap; transition: background-color 200ms, transform 200ms; }
+.flm-so:hover { background: #BFE6FF; } .flm-so:active, .flm-p:active, .flm-go:active { transform: scale(.98); }
+/* les quatre barres ballen només quan hi ha música */
+.flm-so i { display: flex; align-items: flex-end; gap: 3px; width: 21px; height: 20px; flex: none; }
+.flm-so b { flex: 1; height: 100%; border-radius: 2px; background: #1450B8; transform: scaleY(.3); transform-origin: 50% 100%; }
+.flm-so b:nth-child(2) { transform: scaleY(.75); } .flm-so b:nth-child(3) { transform: scaleY(.5); } .flm-so b:nth-child(4) { transform: scaleY(.9); }
+.flm.is-so .flm-so b { animation: flm-eq 500ms ease-in-out infinite alternate; }
+.flm.is-so .flm-so b:nth-child(2) { animation-delay: -210ms; animation-duration: 420ms; } .flm.is-so .flm-so b:nth-child(3) { animation-delay: -90ms; animation-duration: 340ms; } .flm.is-so .flm-so b:nth-child(4) { animation-delay: -330ms; animation-duration: 460ms; }
+@keyframes flm-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+.flm-p { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid rgba(190,228,255,.42); border-radius: 50%; background: none; color: #FDFAF5; transition: border-color 200ms, background-color 200ms; }
+.flm-p:hover, .flm-go:hover { border-color: #CFE6FF; background-color: rgba(127,196,255,.12); }
+.flm-p svg { width: 24px; height: 24px; } .flm-p .pl, .flm.is-parat .flm-p .pa { display: none; } .flm.is-parat .flm-p .pl { display: block; }
+.flm-go { display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border: 1px solid rgba(190,228,255,.42); border-radius: 999px; color: #FDFAF5; text-decoration: none; white-space: nowrap; transition: border-color 200ms, background-color 200ms; }
+.flm button:focus-visible, .flm-go:focus-visible { outline: 3px solid #7FC4FF; outline-offset: 3px; transition: none; }
+@media (min-width: 701px) and (max-width: 1080px) { .flm { height: auto; min-height: 0; } .flm-v { aspect-ratio: 16 / 9; } .flm-b { flex-direction: column; align-items: flex-start; padding: 22px 28px 40px; } }
+@media (max-width: 700px) {
+  .flm { height: auto; min-height: 0; display: block; padding-top: 68px; }
+  .flm-v { height: calc(100vh - 156px); height: calc(100svh - 156px); min-height: 122vw; max-height: 177vw; }
+  .flm-v video { object-position: 50% 33%; }
+  .flm-b { display: grid; gap: 20px; padding: 14px 20px 46px; }
+  .flm-c { order: -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } .flm-so { justify-content: center; padding: 0 16px; }
+  .flm-c .flm-go { display: none; }
+  .flm h1 { font-size: 36px; line-height: 1; } .flm-t p { font-size: 18px; }
+}
+@media (max-width: 700px) and (orientation: landscape) { .flm-v { height: auto; min-height: 0; aspect-ratio: 16 / 9; } .flm-v video { object-position: 50% 50%; } }
+@media (prefers-reduced-motion: reduce) { .flm.is-so .flm-so b { animation: none; } }

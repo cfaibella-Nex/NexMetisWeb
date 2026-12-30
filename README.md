@@ -24,3 +24,8 @@ quedar al mismo nivel que `index.html`.
 
 Se cargan desde Google Fonts y fonts.cdnfonts.com (Bodoni Moda, Archivo, Space
 Grotesk, Codystar, Chalkduster, Caveat, Sreda). Requiere conexión a internet.
+
+## Català i castellà
+- Els textos s'editen a les pàgines en castellà (`index.html`, `servicios.html`, `proyectos.html`, `diseno-web-badalona.html`).
+- Les catalanes (`ca.html`, `serveis.html`, `projectes.html`, `disseny-web-badalona.html`) es generen: `python3 _i18n/ca.py`. No s'editen a mà.
+- Les traduccions són a `_i18n/ca.json`. Si falta algun text, `python3 _i18n/ca.py --llista` diu quin.

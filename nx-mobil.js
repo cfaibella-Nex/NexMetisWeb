@@ -15,7 +15,7 @@
     bar.className = 'nxa';
     bar.style.setProperty('--nxa-ms', (Array.isArray(o.ms) ? o.ms[0] : o.ms || 5000) + 'ms');
     const ol = document.createElement('div');
-    ol.className = 'nxa-bars'; ol.setAttribute('role', 'group'); ol.setAttribute('aria-label', o.label || 'Pasos');
+    ol.className = 'nxa-bars'; ol.setAttribute('role', 'group'); ol.setAttribute('aria-label', o.label || (document.documentElement.lang === 'ca' ? 'Passos' : 'Pasos'));
     const bs = [];
     for (let k = 0; k < o.n; k++) {
       const b = document.createElement('button');
@@ -38,7 +38,7 @@
       bar.classList.toggle('is-run', on && vis);
       bar.classList.toggle('is-off', !on);
       pp.innerHTML = on ? PAUSE : PLAY;
-      pp.setAttribute('aria-label', on ? 'Pausar' : 'Reproducir');
+      pp.setAttribute('aria-label', on ? (document.documentElement.lang === 'ca' ? 'Posar en pausa' : 'Pausar') : (document.documentElement.lang === 'ca' ? 'Reproduir' : 'Reproducir'));
     };
     function go(k, user, silent) {
       k = ((k % o.n) + o.n) % o.n;

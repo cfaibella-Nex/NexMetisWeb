@@ -7,6 +7,9 @@
 <meta name="description" content="Hacemos webs para negocios y entidades de Badalona y seguimos trabajando en ellas: mantenimiento, mejoras, panel para tus cambios y digitalización.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nexmetis.nexsocial.org/servicios.html">
+<link rel="alternate" hreflang="es" href="https://nexmetis.nexsocial.org/servicios.html">
+<link rel="alternate" hreflang="ca" href="https://nexmetis.nexsocial.org/serveis.html">
+<link rel="alternate" hreflang="x-default" href="https://nexmetis.nexsocial.org/servicios.html">
 <meta name="theme-color" content="#071423">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -17,6 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NexMetis">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
 <meta property="og:title" content="Servicios — NexMetis">
 <meta property="og:description" content="Diseño web, mantenimiento y mejora, y digitalización. Badalona.">
 <meta property="og:url" content="https://nexmetis.nexsocial.org/servicios.html">
@@ -94,12 +98,7 @@
 <link rel="stylesheet" href="nx-llum.css">
 <style>
   /* ===== Serveis · la llum arriba embolicada i es va ordenant servei a servei ===== */
-  /* el vídeo es veu sencer a qualsevol pantalla: mana l'alçada disponible sota la capçalera */
-  .sv-vid { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 88px 0 24px; }
-  .cine { width: min(100% - 48px, (100vh - 112px) * 16 / 9); width: min(100% - 48px, (100svh - 112px) * 16 / 9); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #050D18; box-shadow: 0 0 0 1px rgba(160,220,255,.4), 0 0 120px rgba(80,180,255,.3), 0 50px 120px rgba(1,6,14,.7); }
-  .cine video { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .sv-vid-ui { position: absolute; z-index: 2; right: max(44px, calc(50vw - (100vh - 112px) * 8 / 9 + 20px)); bottom: 46px; } .sv-vid-ui .cta { min-height: 44px; background: rgba(5,13,24,.78); }
-  .intro { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 9fr); gap: 30px 60px; align-items: end; align-content: end; padding: 0 0 clamp(60px, 10vh, 110px); }
+  .intro { min-height: 88vh; min-height: 88svh; display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 9fr); gap: 30px 60px; align-items: end; align-content: end; padding: 0 0 clamp(60px, 10vh, 110px); }
   .intro h1 { font-size: clamp(56px, 11vw, 178px); line-height: .84; letter-spacing: -.05em; }
   .intro p { margin: 0 0 14px; max-width: 34ch; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.48; color: var(--text); }
   .wide { width: min(1680px, 100% - 80px); margin-inline: auto; }
@@ -210,7 +209,6 @@
   html:not(.js) .flow .det { clip-path: none; opacity: 1; }
 
   @media (max-width: 960px) {
-    .sv-vid { min-height: 0; padding: 86px 0 0; } .cine { width: calc(100% - 24px); border-radius: 12px; } .sv-vid-ui { position: relative; right: auto; bottom: auto; padding: 14px 20px; }
     .intro, .cap2, .web-h, .con-g { grid-template-columns: minmax(0, 1fr); gap: 26px; } .intro { min-height: 0; padding: 46vh 0 50px; }
     .wide { width: calc(100% - 40px); } .svc { padding: 100px 0 50px; } .web-h { margin-bottom: 44px; } .web-h h2 { font-size: 58px; }
     .rz-h, .rz::before { display: none; } .mini { right: 0; } .rz { height: calc(560px * var(--s, 1)); overflow: hidden; border-radius: 14px; } .rz-in { width: var(--vw, 100%); height: 560px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
@@ -375,7 +373,7 @@
   .nx-m .any { margin-top: 26px; gap: 30px; } .nx-m .aw { height: 410px; } .nx-m .dw img { height: 104px; } .nx-m .dw-t { flex-wrap: nowrap; padding: 14px 16px 16px; gap: 12px; } .nx-m .dw-t p { font-size: 22px; } .nx-m .dw-t em { font-size: 14px; padding: 12px 13px; } .nx-m .dw-n { padding: 11px 16px; } .nx-m .dw-n b { font-size: 21px; } .nx-m .pnl { padding: 16px 16px 18px; } .nx-m .pnl-f img { height: 58px; } .nx-m .pnl fieldset { margin-top: 14px; } .nx-m .dp-p { font-size: 17px; margin-top: 12px; } .nx-m .dp-r { min-height: 50px; } .nx-m .tot li:nth-child(n+2) { white-space: nowrap; } .nx-m .dos { margin-top: 56px; gap: 18px; } .nx-m .tot { margin-top: 34px !important; } .nx-m .dgf > .row { margin-top: 28px; } .nx-m .dgf > .flow { margin-top: 44px; } .nx-m .pde { margin-top: 54px; } .nx-m .pde + .con-g { margin-top: 24px; } .nx-m .dos-b button { padding: 0 17px; font-size: 16px; } .nx-m .man-a { margin-top: 30px; } .nx-m .ph h5 { font-size: 18px; } .nx-m .dp-x span { flex-wrap: wrap; } .nx-m .dp-x input { flex-basis: 100%; }
   @media (prefers-reduced-motion: reduce) { .aw *, .al *, .dw * { transition: none !important; animation: none !important; } }
 </style>
-<link rel="stylesheet" href="nx-mobil.css?v=1">
+<link rel="stylesheet" href="nx-mobil.css?v=2">
 <script>document.documentElement.classList.add('js'); if (matchMedia('(max-width: 760px)').matches) document.documentElement.classList.add('nx-m');</script>
 </head>
 <body>
@@ -388,7 +386,8 @@
     <a href="proyectos.html">Proyectos</a>
     <a href="index.html#nx-contacto" class="cta">Contacto</a>
   </nav>
-  <button type="button" id="nx-mbtn" aria-expanded="false" aria-controls="nx-mmenu" aria-label="Abrir menú"><span></span></button>
+  <div class="nx-lang" role="group" aria-label="Idioma"><span aria-current="true">ES</span><a href="serveis.html" lang="ca" hreflang="ca" aria-label="Català">CA</a></div>
+    <button type="button" id="nx-mbtn" aria-expanded="false" aria-controls="nx-mmenu" aria-label="Abrir menú"><span></span></button>
 </header>
 <nav id="nx-mmenu" aria-label="Menú" hidden="hidden">
     <a href="index.html">Inicio</a>
@@ -400,17 +399,6 @@
 
 <div class="fons" aria-hidden="true"><canvas id="llum"></canvas></div>
 <main>
-  <section class="sv-vid" aria-label="Vídeo de NexMetis" data-llum="-.08 .3 70 .8 1; .12 .66 90 .9 1; .5 .5 120 .8 1; .88 .34 90 .9 1; 1.08 .72 80 .8 1; .6 .97 70 .8 1" data-llum-m="-.1 .5 30 .4 1">
-    <div class="cine"><video id="sv-video" poster="media/corp-poster.webp?v=2" muted playsinline loop preload="metadata">
-      <source src="media/corp-480.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="media/corp-1080.mp4?v=2" type="video/mp4" media="(min-width: 961px)">
-      <source src="media/corp-720.mp4?v=5" type="video/mp4">
-    </video></div>
-    <div class="sv-vid-ui">
-      <button type="button" class="cta cta-sm" id="sv-sound" aria-pressed="false">Activar sonido</button>
-    </div>
-  </section>
-
   <section class="intro wrap" id="servicios" data-llum="-.06 .1 80 .9 1; .3 .2 110 1 1; .72 .14 120 1 1; .97 .34 100 1 1; 1.12 .62 80 .8 .8; 1.16 .98 70 .6 .6" data-llum-m="-.1 .06 40 .8 1; .5 .16 60 .9 1; 1.05 .26 46 .7 1; 1.15 .7 40 .4 .8">
     <h1>Nuestros servicios</h1>
     <p>Hacemos webs para negocios y entidades de Badalona y seguimos trabajando en ellas después de publicarlas. Aquí puedes probar cada servicio antes de preguntar.</p>
@@ -638,8 +626,8 @@
 </footer>
 
 <script src="nx-llum.js"></script>
-<script src="nx-mobil.js?v=2"></script>
-<script src="nx-menu.js"></script>
+<script src="nx-mobil.js?v=3"></script>
+<script src="nx-menu.js?v=2"></script>
 <script src="nx-cursor.js?v=2"></script>
 <script>
 (function () {
@@ -650,18 +638,7 @@
     var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
 
-  /* vídeo del hero: sense so fins que el visitant ho demana; s'atura fora de pantalla */
-  var v = $('sv-video'), snd = $('sv-sound');
-  if (v) {
-    var play = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (!still || !v.muted) play(); } else v.pause(); }, { threshold: 0.25 }).observe(v);
-    } else if (!still) play();
-    snd.addEventListener('click', function () {
-      v.muted = !v.muted; snd.textContent = v.muted ? 'Activar sonido' : 'Silenciar'; snd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
-      if (!v.muted) { v.currentTime = 0; play(); }
-    });
-  }
+
 
   /* 1 · la web que s'estira */
   var rz = $('rz'), h = $('rz-h'), pos = 1, touched = false;

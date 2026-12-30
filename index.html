@@ -10,6 +10,9 @@
 <meta name="author" content="NexMetis">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nexmetis.nexsocial.org/">
+<link rel="alternate" hreflang="es" href="https://nexmetis.nexsocial.org/">
+<link rel="alternate" hreflang="ca" href="https://nexmetis.nexsocial.org/ca.html">
+<link rel="alternate" hreflang="x-default" href="https://nexmetis.nexsocial.org/">
 <meta name="geo.region" content="ES-CT">
 <meta name="geo.placename" content="Badalona">
 
@@ -29,6 +32,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NexMetis">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
 <meta property="og:title" content="NexMetis Tech | Diseño y mantenimiento web en Badalona">
 <meta property="og:description" content="Webs a medida para negocios y entidades de Badalona, con mantenimiento y mejoras después de publicarlas.">
 <meta property="og:url" content="https://nexmetis.nexsocial.org/">
@@ -163,22 +167,30 @@
   #nx-intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* finestra més quadrada que el vídeo: es veu sencer i les vores es fonen amb el fons */
   @media (max-aspect-ratio: 16/9) { #nx-intro video { inset: 0; height: auto; aspect-ratio: 16/9; margin: auto 0; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); } }
-  #nx-intro button { position: absolute; right: 40px; bottom: 32px; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(190,228,255,.5); background: rgba(6,16,36,.6); color: #FDFAF5; font: 600 16px/1 'Archivo', system-ui, sans-serif; cursor: pointer; transition: border-color 200ms, background-color 200ms; }
-  #nx-intro button:hover { border-color: #CFE6FF; background: rgba(20,50,100,.7); }
+  .nx-intro-b { position: absolute; left: 0; right: 0; bottom: 7vh; display: flex; justify-content: center; align-items: center; gap: 10px 26px; flex-wrap: wrap; }
+  #nx-intro button { min-height: 58px; padding: 0 34px; border-radius: 999px; border: 0; background: #FDFAF5; color: #071423; font: 600 19px/1 'Archivo', system-ui, sans-serif; cursor: pointer; transition: background-color 200ms, transform 200ms; }
+  #nx-intro button:hover { background: #BFE6FF; } #nx-intro button:active { transform: scale(.98); }
+  #nx-intro button + button { padding: 0 10px; background: none; color: #DCEBFF; font-weight: 500; font-size: 17px; text-decoration: underline; text-decoration-color: rgba(127,196,255,.6); text-underline-offset: 6px; } #nx-intro button + button:hover { color: #fff; }
   #nx-intro button:focus-visible { outline: 3px solid #7FC4FF; outline-offset: 3px; }
 </style>
-<link rel="stylesheet" href="./nx-mobil.css?v=1">
-<script src="./nx-mobil.js?v=1" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="media/film-es-poster.webp" media="(min-width: 701px), (orientation: landscape)">
+<link rel="preload" as="image" href="media/film-es-m-poster.webp" media="(max-width: 700px) and (orientation: portrait)">
+<link rel="stylesheet" href="./nx-mobil.css?v=2">
+<link rel="stylesheet" href="./nx-film.css?v=1">
+<script src="./nx-mobil.js?v=3" defer></script>
 <script src="./nx-gallery.js?v=2" defer></script>
-<script src="./nx-cases.js?v=2" defer></script>
-<script src="./nx-menu.js" defer></script>
+<script src="./nx-cases.js?v=3" defer></script>
+<script src="./nx-menu.js?v=2" defer></script>
 <script>
 /* vores fosses: quan una escena fixada entra o surt de la pantalla, l'escena sencera
    es difumina per la vora en lloc de tallar en sec */
 (function () {
   /* al mòbil cada escena fa una pantalla i les vores ja van fetes amb CSS */
   if (document.documentElement.classList.contains('nx-m')) return;
-  var sel = ['#nx2-turb-gl', '#nx-cases-gl', '#nx2-stage'], last = {};
+  var sel = ['#nx2-turb-gl', '#nx-cases-gl'], last = {};
   function tick() {
     var H = window.innerHeight;
     sel.forEach(function (q) {
@@ -218,7 +230,7 @@ document.addEventListener('pointermove', function (e) {
 <body>
 <div id="nx-intro">
   <video muted="muted" playsinline="playsinline" preload="none" poster="" aria-label="NexMetis Tech"></video>
-  <button type="button">Saltar</button>
+  <div class="nx-intro-b"><button type="button" data-so="1">Entrar con música</button><button type="button" data-so="0">Entrar sin música</button></div>
 </div>
 <script>
 /* L'animació comença de seguida i tapa el temps que la pàgina triga a engegar.
@@ -226,40 +238,51 @@ document.addEventListener('pointermove', function (e) {
 (function () {
   var h = document.documentElement, box = document.getElementById('nx-intro');
   if (!h.classList.contains('nx-intro')) { box.remove(); return; }
-  var FI = 3.5, v = box.querySelector('video'), t0 = performance.now(), fet = false, iv;
+  var FI = 4.6, v = box.querySelector('video'), t0 = performance.now(), fet = false, iv;
   try { sessionStorage.setItem('nx-intro', '1'); } catch (e) {}
-  function tanca() {
+  /* so: true si han clicat (el navegador deixa sonar), false si volen silenci, null si s'obre sola */
+  function tanca(so) {
     if (fet) return; fet = true;
+    if (window.nxFilm) window.nxFilm.entra(so); else window.nxFilmEntra = so;
     clearInterval(iv);
     ['wheel', 'touchmove', 'keydown'].forEach(function (n) { window.removeEventListener(n, salta); });
     box.classList.add('fora');
     setTimeout(function () { box.remove(); h.classList.remove('nx-intro'); }, 650);
   }
-  function salta(e) { if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return; tanca(); }
+  function salta(e) { if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return; tanca(e.type === 'keydown' ? false : null); }
   v.poster = 'media/logo-anim-poster.webp';
   v.src = 'media/logo-anim.mp4';
   v.muted = true;
   var p = v.play(); if (p) p.catch(function () {});
   v.addEventListener('playing', function () { v.removeAttribute('poster'); }, { once: true });
-  box.addEventListener('click', tanca);
+  box.addEventListener('click', function (e) { var b = e.target.closest('[data-so]'); tanca(!b || b.dataset.so === '1'); });
   ['wheel', 'touchmove', 'keydown'].forEach(function (n) { window.addEventListener(n, salta, { passive: true }); });
   iv = setInterval(function () {
     var s = (performance.now() - t0) / 1000;
     var root = document.getElementById('nx-root'), web = !!root && !root.closest('x-dc');
     /* si el vídeo no arrenca, es veu el logo quiet i no es fa esperar */
     var logo = v.currentTime >= FI || v.ended || (v.currentTime === 0 && s > 2.4);
-    if ((logo && web) || s > 9) tanca();
+    if ((logo && web) || s > 9) tanca(null);
   }, 60);
 })();
 </script>
+<section class="flm" id="nx-top" aria-label="Presentación">
+  <div class="flm-v"><video id="flm-v" data-film="film-es" playsinline="playsinline" muted="muted" preload="none" poster="media/film-es-poster.webp" aria-label="Vídeo: seis webs que hemos hecho y cómo seguimos cuidando una web después de publicarla."></video></div>
+  <div class="flm-b">
+    <div class="flm-t"><h1>Hacemos webs y las seguimos cuidando</h1><p>Para negocios y entidades de Badalona</p></div>
+    <div class="flm-c">
+      <button type="button" class="flm-so" id="flm-so" aria-pressed="false" data-on="Quitar la música" data-off="Ver con música"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Ver con música</span></button>
+      <button type="button" class="flm-p" id="flm-p" data-pausa="Pausar el vídeo" data-play="Reproducir el vídeo" aria-label="Pausar el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="pl" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      <a class="flm-go" href="#nx-contacto">Cuéntanos tu proyecto</a>
+    </div>
+  </div>
+</section>
+<script src="./nx-film.js?v=1"></script>
 <x-dc>
 <helmet>
-<link href="https://fonts.cdnfonts.com/css/sreda" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/chalkduster" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="script" crossorigin="anonymous" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z">
 <link rel="preload" as="script" crossorigin="anonymous" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Orbitron:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&family=Walter+Turncoat&family=Caveat:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap">
+
 <style>
   html { background: #0A0A0A; overscroll-behavior-y: none; }
   body { margin: 0; background: #0A0A0A; -webkit-font-smoothing: antialiased; }
@@ -267,12 +290,6 @@ document.addEventListener('pointermove', function (e) {
   a { color: var(--nx-accent, #2E8BFF); text-decoration: none; }
   a:hover { color: #7FC4FF; }
   ::selection { background: #12467F; color: #FDFAF5; }
-  @keyframes nxPulseDown { 0% { top: 2%; opacity: 0; } 12% { opacity: 1; } 92% { opacity: 1; } 100% { top: 50%; opacity: 0; } }
-  @keyframes nxPulseUp { 0% { top: 98%; opacity: 0; } 12% { opacity: 1; } 92% { opacity: 1; } 100% { top: 50%; opacity: 0; } }
-  @keyframes nxBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-  @keyframes nxCoreGlow { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
-  @keyframes nxTrace { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(var(--nx-trace, 300px)); opacity: 0; } }
-  #nx2-cta a:hover { border-color: rgba(226,248,255,0.92);
     box-shadow: inset 0 1.6px 0 rgba(255,255,255,0.78), inset 0 -1.6px 0 rgba(110,190,255,0.45),
       inset 0 0 36px rgba(170,220,255,0.30), 0 12px 40px rgba(4,12,30,0.5), 0 0 42px rgba(70,165,255,0.58); }
   .nx-mark { --nxrx:0deg; --nxry:0deg; perspective: 620px; }
@@ -314,13 +331,6 @@ document.addEventListener('pointermove', function (e) {
   .nxt-cta:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 3px; transition: none; }
   #nx2-turb-levels > li { pointer-events: none; }
   #nx2-turb-levels > li.is-on { pointer-events: auto; }
-  html.nx-turb #nx-torre { display: none; }
-  /* amb la turbina fent de serveis: ni pluja de ratlles (anava lligada a la torre)
-     ni hèlix de targetes; el bloc queda només com la graella dels 5 serveis */
-  html.nx-turb #nx-streaks { display: none !important; }
-  html.nx-turb #nx-scroll { display: none !important; }
-  /* la quadrícula i la torre antigues dels 5 serveis ja no es fan servir */
-  #nx-scroll, #nx-torre { display: none !important; }
   #nx2-turb-rail { display: none; position: absolute; z-index: 3; bottom: 48px; left: max(40px, calc((100vw - 1360px) / 2 + 40px));
     flex-wrap: wrap; gap: 4px; margin: 0 0 0 -12px; padding: 0; list-style: none; opacity: 0; pointer-events: none; }
   #nx-servicios.nxt-on #nx2-turb-rail { display: flex; }
@@ -347,15 +357,12 @@ document.addEventListener('pointermove', function (e) {
   html.gal-on #nx-cases-track { height: calc(100vh + var(--n, 9) * 32vh); }
   html.gal-on #nx-cases-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; outline: none; }
   /* Projectes: el títol va dins l'escena de l'ADN, sense bloc a part; sense columnes d'entrada */
-  #nx-wipe { display: none !important; }
   .nxp-sub { display: none; }
   html.gal-on #nx-proyectos { padding: 0 !important; }
   html.gal-on #nxp-head { position: absolute; top: 0; left: 0; right: 0; z-index: 4; margin: 0 auto !important; padding: 92px 40px 0 !important; justify-content: center !important; text-align: center; pointer-events: none; }
   html.gal-on #nxp-head h2 { margin: 0 auto !important; max-width: 34ch !important; font-size: clamp(26px, 2.7vw, 42px) !important; text-shadow: 0 8px 36px rgba(3,6,12,.85); }
   html.gal-on .nxp-sub { display: block; margin: 16px 0 0; font-family: 'Archivo', sans-serif; font-size: 15px; color: #93A9C4; }
   html.gal-on .nxp-hint { display: none !important; }
-  /* el vídeo corporatiu ara és el hero de servicios.html */
-  #nx2-video { display: none !important; }
   .nxp-all { display: inline-flex; align-items: center; margin: 18px 0 0 10px; padding: 12px 20px; border-radius: 999px; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; pointer-events: auto; }
   @media (max-width: 760px) { .nxp-all { margin: 12px 0 0; } }
   @media (max-width: 760px) { html.gal-on #nxp-head { padding: 76px 20px 0 !important; } }
@@ -424,20 +431,10 @@ document.addEventListener('pointermove', function (e) {
   }
   @media (prefers-reduced-motion: reduce) { #nx-case-detail, .nxp-btn, .nxp-open, .nxd-visit { transition: none; } }
 
-  @keyframes nxCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  @keyframes nxHintPulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-  @keyframes nxChalkBob { 0%, 100% { transform: translateY(0) rotate(-1.6deg); } 50% { transform: translateY(9px) rotate(-1.6deg); } }
-  @keyframes nxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-  @keyframes nxChevA { 0%, 100% { opacity: 0.25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(4px); } }
-  @keyframes nxChevB { 0%, 100% { opacity: 1; transform: translateY(4px); } 50% { opacity: 0.25; transform: translateY(0); } }
   @keyframes nxMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @keyframes nxMarqueeRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
   [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 760ms cubic-bezier(0.16, 1, 0.3, 1), transform 760ms cubic-bezier(0.16, 1, 0.3, 1); }
   [data-reveal].nx-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
-  @keyframes nxGlassIn { from { transform: scale(1.14); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes nxFlash { 0% { opacity: 0; } 16% { opacity: 0.42; } 100% { opacity: 0; } }
-  @keyframes nxLineUp { from { transform: translateY(106%); } to { transform: translateY(0); } }
   .nx-neon { display: inline-flex; align-items: center; justify-content: center; padding: 11px 24px; border: 1px solid rgba(46, 139, 255, 0.7); border-radius: 999px; font-family: 'Archivo', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #EAF4FF; background: rgba(46, 139, 255, 0.06); white-space: nowrap; cursor: pointer; text-shadow: 0 0 7px rgba(46, 139, 255, 0.9), 0 0 20px rgba(46, 139, 255, 0.45); animation: nxNeonPulse 2.8s ease-in-out infinite; transition: color 250ms, background 250ms, box-shadow 250ms, transform 250ms; }
   .nx-neon:hover { color: #FFFFFF; background: rgba(46, 139, 255, 0.16); border-color: rgba(46, 139, 255, 1); transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(46, 139, 255, 0.6), 0 0 30px rgba(46, 139, 255, 0.7), inset 0 0 22px rgba(46, 139, 255, 0.25); animation: none; }
   @keyframes nxNeonPulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(46, 139, 255, 0.22), 0 0 12px rgba(46, 139, 255, 0.3), inset 0 0 12px rgba(46, 139, 255, 0.1); } 50% { box-shadow: 0 0 0 1px rgba(46, 139, 255, 0.55), 0 0 26px rgba(46, 139, 255, 0.6), inset 0 0 20px rgba(46, 139, 255, 0.2); } }
@@ -492,35 +489,11 @@ document.addEventListener('pointermove', function (e) {
     .nx-neon { padding: 9px 16px !important; font-size: 11px !important; letter-spacing: 0.14em !important; }
     .nx-neon-lg { padding: 14px 24px !important; font-size: 11px !important; }
 
-    #nx-top { padding-top: 62px !important; }
-    #nx-hero-track { height: 260vh !important; }
-    #nx-torre { padding: 72px 20px 24px !important; }
     #nx-proyectos { padding: 76px 20px 0 !important; }
     #nx-contacto { padding: 76px 20px 90px !important; }
     footer > div:first-child { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; gap: 26px 20px !important; padding: 48px 20px 28px !important; }
     footer > div:last-child { padding: 16px 20px !important; }
 
-    /* La hélice 3D pasa a lista vertical: en móvil no hay hover ni scroll fino */
-    #nx-scroll, html.nx-turb #nx-scroll { height: auto !important; }
-    #nx-stage { position: relative !important; height: auto !important; overflow: visible !important; perspective: none !important; padding: 8px 20px 64px !important; }
-    #nx-scene { position: static !important; transform: none !important; transform-style: flat !important; display: grid !important; gap: 16px !important; inset: auto !important; }
-    [data-card] { position: static !important; width: 100% !important; height: auto !important; transform: none !important; opacity: 1 !important; filter: none !important; pointer-events: auto !important; padding: 22px 20px 24px !important; background: linear-gradient(160deg, rgba(17, 28, 49, 0.78), rgba(7, 12, 22, 0.86)) !important; border-color: rgba(140, 210, 255, 0.45) !important; box-shadow: 0 0 0 1px rgba(93, 227, 255, 0.28), 0 18px 44px -24px rgba(4, 12, 30, 0.9) !important; z-index: auto !important; }
-    [data-card] h3 { font-size: 24px !important; }
-    [data-card] [data-desc] { opacity: 1 !important; }
-    [data-card] [data-list] { max-height: none !important; opacity: 1 !important; transform: none !important; overflow: visible !important; }
-    [data-card] [data-list] ul { grid-template-columns: 1fr !important; }
-    [data-card] [data-link] { display: none !important; }
-    #nx-core, #nx-hint, #nx-gridtitle, #nx-cursor, #nx-smoke { display: none !important; }
-    #nx-stage div:has(> #nx-hud-level) { display: none !important; }
-
-    /* Carrusel de casos: tarjetas a escala del viewport */
-    #nx-cases { height: clamp(360px, 56vh, 460px) !important; }
-    [data-case] { width: 280px !important; height: 176px !important; margin: -88px 0 0 -140px !important; }
-    [data-case] { border-width: 1px !important; }
-    [data-case] > div { padding: 40px 14px 12px !important; }
-    [data-case] > div > span:nth-child(1) { font-size: 10px !important; }
-    [data-case] > div > span:nth-child(2) { font-size: 19px !important; margin-top: 6px !important; }
-    [data-case] > div > span:nth-child(3) { font-size: 12px !important; margin-top: 6px !important; }
   }
 
   @media (max-width: 720px) {
@@ -581,21 +554,9 @@ document.addEventListener('pointermove', function (e) {
   @media (max-width: 900px) { .nx-foot-in { grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 48px 24px 32px; } .nx-foot-in > div:first-child { grid-column: 1 / -1; } .nx-foot-bot div { padding: 18px 24px; } }
 
   /* ── MÒBIL (html.nx-m, ≤900 px): cada escena una pantalla i avança sola ── */
-  #nx2-skip { display: none; }
-  html.nx-m #nx2-track { height: auto !important; }
-  html.nx-m #nx2-stage { position: relative !important; height: 100vh !important; height: 100svh !important; min-height: 560px; }
-  html.nx-m #nx2-hint1, html.nx-m #nx2-hint { display: none !important; }
-  html.nx-m header, html.nx-m #nx2-stage *, html.nx-m .nx-cta { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.nx-m header, html.nx-m .nx-cta { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   html.nx-m header { background: rgba(8,12,20,.985) !important; }
-  html.nx-m #nx2-lines-all { mix-blend-mode: normal !important; }
-  html.nx-m #nx2-skip { all: unset; box-sizing: border-box; position: absolute; left: 20px; bottom: 24px; z-index: 13; display: inline-flex; align-items: center; min-height: 46px; padding: 0 8px; cursor: pointer;
-    font: 500 15px/1 'Archivo', system-ui, sans-serif; color: #EAF4FF; text-decoration: underline; text-decoration-color: rgba(127,196,255,.6); text-underline-offset: 5px; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
-  html.nx-m #nx2-skip:focus-visible { outline: 2px solid #7FC4FF; outline-offset: 2px; border-radius: 6px; }
-  html.nx-m #nx2-so { right: 20px !important; bottom: 24px !important; }
-  html.nx-m #nx2-below { gap: 28px !important; }
-  html.nx-m #nx2-ph2, html.nx-m #nx2-ph3, html.nx-m #nx2-particles, html.nx-m #nx2-scrim { transform: translateY(-9vh); transform: translateY(-9svh); }
-  html.nx-m #nx2-cta { gap: 12px !important; }
-
+  html.nx-m #nx2-lines-all { display: none !important; }
   html.nx-m #nxs-track, html.nx-m.gal-on #nx-cases-track { height: auto; }
   html.nx-m #nxs-stage { position: relative; height: 100vh; height: 100svh; min-height: 600px; display: flex; flex-direction: column; justify-content: space-between; padding: 88px 24px 18px; box-sizing: border-box; touch-action: pan-y; }
   html.nx-m #nx2-turb-gl, html.nx-m #nx2-turb-leader, html.nx-m #nx-servicios nav { display: none !important; }
@@ -623,13 +584,6 @@ document.addEventListener('pointermove', function (e) {
   html.nx-m #nx-case-detail { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(3,6,12,.96); }
   html.nx-m .nxd-close { position: fixed !important; top: 14px !important; right: 16px !important; z-index: 3; background: #0A1220 !important; }
   @media (max-height: 700px) {
-    html.nx-m #nx2-chips { gap: 8px !important; }
-    html.nx-m #nx2-chips span { padding: 8px 14px !important; }
-    html.nx-m #nx2-cta a { padding: 13px 22px !important; }
-    html.nx-m #nx2-below { gap: 20px !important; }
-    html.nx-m #nx2-ph2, html.nx-m #nx2-ph3, html.nx-m #nx2-particles, html.nx-m #nx2-scrim { transform: translateY(-15vh); transform: translateY(-15svh); }
-    html.nx-m #nx2-skip { bottom: 10px; }
-    html.nx-m #nx2-so { bottom: 10px !important; }
     html.nx-m.gal-on .nxp-sub { display: none; }
     html.nx-m .nxp-title { font-size: 26px; }
   }
@@ -661,6 +615,7 @@ document.addEventListener('pointermove', function (e) {
       <a href="proyectos.html" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4BDB4;" style-hover="color: #FDFAF5;">Proyectos</a>
       <a href="#nx-contacto" class="nx-neon nx-cta">Contacto</a>
     </nav>
+    <div class="nx-lang" role="group" aria-label="Idioma"><span aria-current="true">ES</span><a href="ca.html" lang="ca" hreflang="ca" aria-label="Català">CA</a></div>
     <button type="button" id="nx-mbtn" aria-expanded="false" aria-controls="nx-mmenu" aria-label="Abrir menú"><span></span></button>
   </header>
   <nav id="nx-mmenu" aria-label="Menú" hidden="hidden">
@@ -672,104 +627,6 @@ document.addEventListener('pointermove', function (e) {
     </nav>
 
   <canvas id="nx2-lines-all" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0.20; mix-blend-mode: screen; pointer-events: none;"></canvas>
-  <div id="nx2-track" style="position: relative; height: 520vh;">
-  <section id="nx2-stage" style="position: sticky; top: 0; height: 100vh; overflow: hidden;">
-
-    <div id="nx2-fb" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none; background: radial-gradient(120% 85% at 20% 10%, rgba(46,139,255,0.26) 0%, transparent 58%), radial-gradient(90% 70% at 82% 90%, rgba(93,227,255,0.16) 0%, transparent 60%);"></div>
-
-    <div id="nx2-opaque" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; background: #0A0A0A; pointer-events: none;"></div>
-
-    <div id="nx2-ph1" style="position: absolute; inset: 0; z-index: 3; overflow: hidden;">
-      <picture><source srcset="media/hero-nm-m-poster.webp" media="(max-width: 900px) and (orientation: portrait)"><img id="nx2-hposter" src="media/hero-nm-poster.webp?v=2" alt="" width="1280" height="720" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; z-index: 1;"></picture>
-      <video id="nx2-hvideo" playsinline="playsinline" muted="muted" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; z-index: 2;">
-        <source src="media/hero-nm-m.mp4" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
-        <source src="media/hero-nm-1080.mp4" type="video/mp4" media="(min-width: 961px)">
-        <source src="media/hero-nm-720.mp4?v=2" type="video/mp4">
-      </video>
-      <audio id="nx2-haudio" preload="none" src="media/hero-nm-audio.m4a?v=2"></audio>
-      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(72% 62% at 50% 46%, transparent 0%, rgba(3,6,12,0.44) 62%, rgba(3,6,12,0.88) 100%);"></div>
-
-      <div id="nx2-type" style="position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%); width: min(86vw, 1120px); text-align: center;">
-        <p style="font-family: 'Pinyon Script', cursive; font-weight: 400; margin: 0; font-size: clamp(30px, 4.6vw, 74px); line-height: 1.28; color: #F6EEE0; text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.7), 0 0 60px rgba(0,0,0,0.5);"><span id="nx2-typetx"></span><span id="nx2-cur" style="display: inline-block; width: 0.05em; height: 0.78em; vertical-align: -0.12em; margin-left: 0.08em; background: #F6EEE0; animation: nxCaret 0.9s step-end infinite;"></span></p>
-      </div>
-
-      <div id="nx2-hint1" style="position: absolute; left: 50%; bottom: 5%; z-index: 5; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; opacity: 0; transition: opacity .9s ease; pointer-events: none;">
-        <span style="font-family: 'Pinyon Script', cursive; font-size: clamp(46px, 5.4vw, 88px); color: #F6EEE0; text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 26px rgba(0,0,0,0.6); line-height: 1;">Desliza</span>
-        <svg viewBox="0 0 60 110" aria-hidden="true" style="width: clamp(40px, 4vw, 62px); height: auto; overflow: visible; filter: drop-shadow(0 2px 8px rgba(0,0,0,.8));">
-          <g fill="none" stroke="#F0E4D2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M30 6 C 14 24, 46 40, 30 58 C 18 72, 36 80, 30 94" stroke-width="2.6"/>
-            <path d="M22 84 L30 96 L38 84" stroke-width="2.4"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-
-    <div id="nx2-gate" style="position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; cursor: pointer; background: rgba(4,7,15,0.34); backdrop-filter: blur(2px); transition: opacity .8s ease;">
-      <div style="display: grid; justify-items: center; gap: 20px; text-align: center; padding: 0 24px;">
-        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.2vw, 32px); color: #F6EEE0; text-shadow: 0 2px 14px rgba(0,0,0,.9);">Work inside</span>
-        <span id="nx2-gate-btn" style="font-family: 'Pinyon Script', cursive; font-size: clamp(34px, 4vw, 62px); color: #F6EEE0; line-height: 1; text-shadow: 0 2px 16px rgba(0,0,0,.9), 0 0 34px rgba(190,235,255,.28);">Entrar</span>
-      </div>
-    </div>
-
-    <button id="nx2-skip" type="button">Saltar intro</button>
-    <button id="nx2-so" type="button" aria-pressed="false" data-cursor="Sonido" style="position: absolute; right: 32px; bottom: 30px; z-index: 13; display: none; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer; font: 600 15px/1 'Archivo', system-ui, sans-serif; color: #FDFAF5; background: rgba(5,12,24,0.78); border: 1px solid rgba(190,228,255,0.5);">Activar sonido</button>
-
-    <div id="nx2-crack" aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; opacity: 0; pointer-events: none; background: url('assets/cracks-white.webp') center/cover no-repeat; mix-blend-mode: screen;"></div>
-    <div id="nx2-shards" aria-hidden="true" style="position: absolute; inset: -8%; z-index: 7; opacity: 0; pointer-events: none; background: url('assets/shards-alpha.webp') center/cover no-repeat; mix-blend-mode: screen; filter: saturate(0.15) brightness(1.06);"></div>
-
-    <div id="nx2-ph2" style="position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; text-align: center; padding: 90px 24px; opacity: 0;">
-      <div style="position: relative; z-index: 2;">
-        <h1 id="nx2-h1" style="margin: 0;"></h1>
-        <div id="nx2-hint" style="margin-top: 54px; display: inline-grid; justify-items: center; gap: 12px; padding: 14px 26px 16px; border-radius: 999px; background: linear-gradient(163deg, rgba(150,206,255,0.26) 0%, rgba(46,124,220,0.15) 46%, rgba(12,48,104,0.24) 100%); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(198,238,255,0.46); box-shadow: inset 0 1.4px 0 rgba(255,255,255,0.52), inset 0 -1.4px 0 rgba(90,170,255,0.28), 0 8px 26px rgba(4,12,30,0.4), 0 0 22px rgba(60,150,255,0.26); animation: nxHintPulse 2.9s ease-in-out infinite;">
-          <span style="font-family: 'Orbitron', 'Archivo', sans-serif; font-size: clamp(11px, 1vw, 14px); font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #F2FAFF;">Desliza</span>
-          <svg viewBox="-6 0 132 152" aria-hidden="true" style="width: clamp(26px, 2.1vw, 34px); height: auto; overflow: visible;"><defs><filter id="nxAg" x="-60%" y="-40%" width="220%" height="190%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="nxArrow" gradientUnits="userSpaceOnUse" x1="60" y1="8" x2="60" y2="142"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#8FD4FF"/><stop offset="1" stop-color="#2E8BFF"/></linearGradient></defs><g filter="url(#nxAg)"><path d="M46 8 L74 8 L74 80 L97 80 L60 142 L23 80 L46 80 Z" fill="rgba(46,139,255,0.12)" stroke="url(#nxArrow)" stroke-width="3" stroke-linejoin="round"/><g stroke="url(#nxArrow)" stroke-width="0.9" stroke-opacity="0.55" fill="none"><line x1="46" y1="8" x2="60" y2="8"/><line x1="60" y1="8" x2="74" y2="8"/><line x1="46" y1="8" x2="60" y2="45"/><line x1="60" y1="8" x2="60" y2="45"/><line x1="74" y1="8" x2="60" y2="45"/><line x1="46" y1="8" x2="46" y2="31"/><line x1="46" y1="31" x2="60" y2="45"/><line x1="74" y1="8" x2="74" y2="31"/><line x1="74" y1="31" x2="60" y2="45"/><line x1="46" y1="31" x2="46" y2="59"/><line x1="74" y1="31" x2="74" y2="59"/><line x1="60" y1="45" x2="46" y2="59"/><line x1="60" y1="45" x2="74" y2="59"/><line x1="46" y1="59" x2="60" y2="80"/><line x1="74" y1="59" x2="60" y2="80"/><line x1="46" y1="59" x2="46" y2="80"/><line x1="74" y1="59" x2="74" y2="80"/><line x1="46" y1="80" x2="60" y2="80"/><line x1="60" y1="80" x2="74" y2="80"/><line x1="23" y1="80" x2="41" y2="95"/><line x1="41" y1="95" x2="60" y2="80"/><line x1="60" y1="80" x2="79" y2="95"/><line x1="79" y1="95" x2="97" y2="80"/><line x1="41" y1="95" x2="60" y2="110"/><line x1="79" y1="95" x2="60" y2="110"/><line x1="60" y1="110" x2="48" y2="116"/><line x1="60" y1="110" x2="72" y2="116"/><line x1="48" y1="116" x2="60" y2="142"/><line x1="72" y1="116" x2="60" y2="142"/><line x1="41" y1="95" x2="48" y2="116"/><line x1="79" y1="95" x2="72" y2="116"/><line x1="23" y1="80" x2="46" y2="80"/><line x1="74" y1="80" x2="97" y2="80"/></g><g fill="#DFF2FF" fill-opacity="0.9"><circle cx="46" cy="8" r="1.9"/><circle cx="74" cy="8" r="1.9"/><circle cx="74" cy="80" r="1.9"/><circle cx="97" cy="80" r="1.9"/><circle cx="60" cy="142" r="1.9"/><circle cx="23" cy="80" r="1.9"/><circle cx="46" cy="80" r="1.9"/><circle cx="60" cy="8" r="1.9"/><circle cx="46" cy="31" r="1.9"/><circle cx="74" cy="31" r="1.9"/><circle cx="60" cy="45" r="1.9"/><circle cx="46" cy="59" r="1.9"/><circle cx="74" cy="59" r="1.9"/><circle cx="60" cy="80" r="1.9"/><circle cx="41" cy="95" r="1.9"/><circle cx="79" cy="95" r="1.9"/><circle cx="60" cy="110" r="1.9"/><circle cx="48" cy="116" r="1.9"/><circle cx="72" cy="116" r="1.9"/></g></g></svg>
-        </div>
-      </div>
-    </div>
-
-    <canvas id="nx2-bolts" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 4; opacity: 0; pointer-events: none; mix-blend-mode: screen;"></canvas>
-    <div id="nx2-scrim" aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none; background: radial-gradient(58% 34% at 50% 50%, rgba(2,5,12,0.86) 0%, rgba(2,5,12,0.55) 46%, rgba(2,5,12,0) 78%);"></div>
-    <canvas id="nx2-particles" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 8; pointer-events: none; opacity: 0;"></canvas>
-
-    <div id="nx2-ph3" style="position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; text-align: center; padding: 90px 24px; pointer-events: none;">
-      <div style="display: grid; justify-items: center; gap: 26px; width: 100%; max-width: 1240px;">
-        <div id="nx2-echo" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; opacity: 0; pointer-events: none; width: 100%;">
-        </div>
-
-        <p id="nx2-sub-sr" style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;">Construimos la infraestructura digital de tu empresa:</p>
-
-        <div id="nx2-below" style="position: absolute; left: 50%; top: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 80px; width: 100%; max-width: 1100px;">
-          <div id="nx2-chips" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px;"><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Diseño</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Diseño</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Mantenimiento</span><span style="font-family:'Orbitron','Archivo',sans-serif;font-weight:600;font-size:clamp(11px,0.95vw,14px);letter-spacing:0.14em;text-transform:uppercase;color:#DCEEFF;padding:11px 20px;border-radius:999px;white-space:nowrap;background:linear-gradient(155deg,rgba(236,250,255,0.16),rgba(120,182,235,0.07));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(190,235,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 20px rgba(4,10,24,0.28);">Mejora continua</span></div>
-          <div id="nx2-cta" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; pointer-events: none;">
-          <a href="#nx-contacto" class="nx-cta" data-cursor="Analizar" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Analiza mi proyecto</a>
-          <a href="servicios.html" class="nx-cta" data-cursor="Servicios" style="display: inline-flex; align-items: center; gap: 11px; padding: 17px 32px; border-radius: 999px; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; text-decoration: none; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.06); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.8px 0 rgba(255,255,255,0.66), inset 0 -1.8px 0 rgba(100,180,255,0.30), inset 0 0 36px rgba(160,215,255,0.16), 0 12px 38px rgba(4,12,30,0.42), 0 0 30px rgba(60,150,255,0.28); transition: box-shadow .3s ease, border-color .3s ease; opacity: 0;">Ver servicios</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </section>
-  </div>
-
-  <section id="nx2-video" style="position: relative; overflow: hidden; padding: 110px 24px 120px;">
-    <div style="position: relative; z-index: 2; max-width: 1180px; margin: 0 auto;">
-      <h2 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 46px); margin: 0 0 26px;">Áreas de trabajo</h2>
-      <div id="nx2-vshell" style="position: relative; max-width: calc((100vh - 150px) * 1.7778); margin: 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.13); background: #04070F; aspect-ratio: 16/9;">
-        <video id="nx2-video-el" poster="media/corp-poster.webp?v=2" muted="muted" playsinline="playsinline" loop="loop" preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <source src="media/corp-1080.mp4?v=2" type="video/mp4" media="(min-width: 961px)">
-          <source src="media/corp-720.mp4?v=5" type="video/mp4">
-        </video>
-        <button id="nx2-full" type="button" data-cursor="Pantalla" style="position: absolute; right: 16px; top: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; cursor: pointer; font-family: 'Orbitron', 'Archivo', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #F2FAFF; background: linear-gradient(163deg, rgba(170,218,255,0.20) 0%, rgba(60,140,230,0.10) 48%, rgba(14,52,110,0.16) 100%); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); border: 1px solid rgba(206,242,255,0.52); box-shadow: inset 0 1.6px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(4,12,30,0.4);">
-          <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px;"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></g></svg>
-          <span id="nx2-full-label">Pantalla completa</span>
-        </button>
-        <button id="nx2-snd" type="button" data-cursor="Sonido" style="position: absolute; right: 16px; bottom: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #EAF4FF; background: rgba(4,7,15,0.74); border: 1px solid rgba(255,255,255,0.22);">
-          <span id="nx2-snd-icon">▶</span><span id="nx2-snd-label">Activar sonido</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
   <section id="nx-servicios" aria-labelledby="nxs-h">
     <div id="nxs-track">
       <div id="nxs-stage">
@@ -798,180 +655,7 @@ document.addEventListener('pointermove', function (e) {
     </div>
   </section>
 
-  <div id="nx-torre" style="position: relative; z-index: 5; padding: 120px 40px 40px; max-width: 1360px; margin: 0 auto;">
-    <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #9B9189;">Arquitectura NexMetis</span>
-    <h2 id="nx-arch-title" style="overflow: visible; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.06; margin: 18px 0 0; max-width: 30ch;">Nuestros servicios giran en torno a ti. Descubre qué podemos hacer para ayudarte</h2>
-  </div>
-
-  <div id="nx-streaks" style="position: fixed; inset: 0; z-index: 5; opacity: 0; pointer-events: none; overflow: hidden;">
-    <span data-streak style="position: absolute; left: 14%; top: -30vh; width: 1px; height: 34vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #5DE3FF 45%, rgba(46, 139, 255, 0)); box-shadow: 0 0 12px rgba(93, 227, 255, 0.9);"></span>
-    <span data-streak style="position: absolute; left: 27%; top: -46vh; width: 2px; height: 22vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #2E8BFF 50%, rgba(46, 139, 255, 0)); box-shadow: 0 0 16px rgba(46, 139, 255, 0.8);"></span>
-    <span data-streak style="position: absolute; left: 41%; top: -22vh; width: 1px; height: 44vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #8CE8FF 40%, rgba(46, 139, 255, 0)); box-shadow: 0 0 14px rgba(140, 232, 255, 0.9);"></span>
-    <span data-streak style="position: absolute; left: 58%; top: -38vh; width: 1px; height: 30vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #5DE3FF 52%, rgba(46, 139, 255, 0)); box-shadow: 0 0 12px rgba(93, 227, 255, 0.85);"></span>
-    <span data-streak style="position: absolute; left: 72%; top: -28vh; width: 2px; height: 26vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #2E8BFF 48%, rgba(46, 139, 255, 0)); box-shadow: 0 0 16px rgba(46, 139, 255, 0.75);"></span>
-    <span data-streak style="position: absolute; left: 87%; top: -52vh; width: 1px; height: 38vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #8CE8FF 44%, rgba(46, 139, 255, 0)); box-shadow: 0 0 14px rgba(140, 232, 255, 0.85);"></span>
-    <span data-streak style="position: absolute; left: 7%; top: -40vh; width: 2px; height: 18vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #5DE3FF 50%, rgba(46, 139, 255, 0)); box-shadow: 0 0 18px rgba(93, 227, 255, 0.9);"></span>
-    <span data-streak style="position: absolute; left: 21%; top: -60vh; width: 1px; height: 48vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #2E8BFF 46%, rgba(46, 139, 255, 0)); box-shadow: 0 0 12px rgba(46, 139, 255, 0.8);"></span>
-    <span data-streak style="position: absolute; left: 34%; top: -34vh; width: 3px; height: 14vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #8CE8FF 52%, rgba(46, 139, 255, 0)); box-shadow: 0 0 22px rgba(140, 232, 255, 0.95);"></span>
-    <span data-streak style="position: absolute; left: 50%; top: -56vh; width: 1px; height: 40vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #5DE3FF 42%, rgba(46, 139, 255, 0)); box-shadow: 0 0 14px rgba(93, 227, 255, 0.85);"></span>
-    <span data-streak style="position: absolute; left: 66%; top: -44vh; width: 2px; height: 24vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #2E8BFF 50%, rgba(46, 139, 255, 0)); box-shadow: 0 0 16px rgba(46, 139, 255, 0.85);"></span>
-    <span data-streak style="position: absolute; left: 94%; top: -36vh; width: 1px; height: 30vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #8CE8FF 48%, rgba(46, 139, 255, 0)); box-shadow: 0 0 14px rgba(140, 232, 255, 0.9);"></span>
-    <span data-streak style="position: absolute; left: 10%; top: -48vh; width: 2px; height: 28vh; background: linear-gradient(180deg, rgba(230, 178, 60, 0), #F5C452 50%, rgba(230, 178, 60, 0)); box-shadow: 0 0 16px rgba(245, 196, 82, 0.9);"></span>
-    <span data-streak style="position: absolute; left: 30%; top: -26vh; width: 1px; height: 38vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #5DE3FF 46%, rgba(46, 139, 255, 0)); box-shadow: 0 0 12px rgba(93, 227, 255, 0.9);"></span>
-    <span data-streak style="position: absolute; left: 46%; top: -52vh; width: 2px; height: 20vh; background: linear-gradient(180deg, rgba(230, 178, 60, 0), #E8B33C 52%, rgba(230, 178, 60, 0)); box-shadow: 0 0 18px rgba(232, 179, 60, 0.85);"></span>
-    <span data-streak style="position: absolute; left: 62%; top: -32vh; width: 1px; height: 42vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #8CE8FF 42%, rgba(46, 139, 255, 0)); box-shadow: 0 0 14px rgba(140, 232, 255, 0.85);"></span>
-    <span data-streak style="position: absolute; left: 78%; top: -58vh; width: 3px; height: 16vh; background: linear-gradient(180deg, rgba(230, 178, 60, 0), #F5C452 48%, rgba(230, 178, 60, 0)); box-shadow: 0 0 22px rgba(245, 196, 82, 0.95);"></span>
-    <span data-streak style="position: absolute; left: 4%; top: -24vh; width: 1px; height: 34vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #2E8BFF 44%, rgba(46, 139, 255, 0)); box-shadow: 0 0 12px rgba(46, 139, 255, 0.8);"></span>
-    <span data-streak style="position: absolute; left: 55%; top: -42vh; width: 2px; height: 26vh; background: linear-gradient(180deg, rgba(230, 178, 60, 0), #E8B33C 50%, rgba(230, 178, 60, 0)); box-shadow: 0 0 16px rgba(232, 179, 60, 0.8);"></span>
-    <span data-streak style="position: absolute; left: 90%; top: -30vh; width: 1px; height: 36vh; background: linear-gradient(180deg, rgba(46, 139, 255, 0), #5DE3FF 46%, rgba(46, 139, 255, 0)); box-shadow: 0 0 14px rgba(93, 227, 255, 0.85);"></span>
-  </div>
-
-  <div id="nx-scroll" style="position: relative; height: 860vh;">
-    <div id="nx-stage" style="position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1500px; perspective-origin: 50% 50%;">
-
-      <div style="position: absolute; inset: 0; background: radial-gradient(58% 46% at 50% 50%, rgba(46, 139, 255, 0.10), rgba(10, 10, 10, 0) 70%), radial-gradient(90% 70% at 50% 120%, rgba(46, 139, 255, 0.09), rgba(10, 10, 10, 0) 70%); pointer-events: none;"></div>
-      <div id="nx-gridtex" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px); background-size: 88px 88px; mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent 78%); -webkit-mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent 78%); pointer-events: none;"></div>
-
-      <div id="nx-light" style="position: absolute; inset: 0; z-index: 0; opacity: 0; background: linear-gradient(180deg, rgba(4, 9, 22, 0.55) 0%, rgba(4, 9, 22, 0.2) 30%, rgba(4, 9, 22, 0.3) 100%), url('assets/services-bg.webp') center / cover no-repeat; pointer-events: none;"></div>
-
-      <div id="nx-core" style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-1px); pointer-events: none;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46, 139, 255, 0) 0%, var(--nx-accent, #2E8BFF) 22%, #FDFAF5 50%, var(--nx-accent, #2E8BFF) 78%, rgba(46, 139, 255, 0) 100%);"></div>
-        <div style="position: absolute; left: -13px; top: 0; bottom: 0; width: 28px; background: linear-gradient(180deg, rgba(46, 139, 255, 0), rgba(46, 139, 255, 0.30) 50%, rgba(46, 139, 255, 0)); filter: blur(9px); animation: nxCoreGlow 4.4s ease-in-out infinite;"></div>
-        <div style="position: absolute; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; margin-top: -3.5px; background: #FDFAF5; box-shadow: 0 0 14px 4px rgba(46, 139, 255, 0.9); animation: nxPulseDown 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;"></div>
-        <div style="position: absolute; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; margin-top: -3.5px; background: #FDFAF5; box-shadow: 0 0 14px 4px rgba(46, 139, 255, 0.9); animation: nxPulseUp 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite 1.3s;"></div>
-        <div style="position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin-left: -23px; margin-top: -23px; border: 1px solid rgba(46, 139, 255, 0.45); transform: rotate(45deg);"></div>
-        <div style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: rgba(46, 139, 255, 0.55); writing-mode: vertical-rl;">NexMetis Core</div>
-      </div>
-
-      <div id="nx-scene" style="position: absolute; inset: 0; transform-style: preserve-3d;">
-
-        <a data-card data-index="0" href="#nx-contacto" style="position: absolute; left: 50%; top: 50%; width: 440px; box-sizing: border-box; padding: 30px 32px 32px; background: linear-gradient(160deg, rgba(26, 26, 26, 0.94), rgba(10, 10, 10, 0.96)); border: 1px solid rgba(255, 255, 255, 0.13); color: #FDFAF5; transform-style: preserve-3d; will-change: transform, opacity;">
-          <span data-link style="position: absolute; left: 0; top: 50%; width: 320px; height: 1px; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(46, 139, 255, 0), var(--nx-accent, #2E8BFF)); pointer-events: none;"></span>
-          <div style="display: flex; align-items: flex-start; justify-content: flex-end; gap: 20px;">
-            <span class="nx-badge">Nivel 1 / 5</span>
-          </div>
-          <h3 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.1; margin: 16px 0 0;">Estrategia digital</h3>
-          <p data-desc style="font-size: 14px; line-height: 1.6; color: #C4BDB4; margin: 14px 0 0; text-wrap: pretty;">Analizamos procesos, definimos la arquitectura tecnológica y trazamos una hoja de ruta realista para crecer sin deuda técnica.</p>
-          <div data-list style="overflow: hidden;">
-            <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin: 18px 0 0; padding: 0;">
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Consultoría tecnológica</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Análisis de procesos</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Arquitectura de sistemas</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Hoja de ruta por fases</li>
-            </ul>
-            <span style="display: inline-block; margin-top: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--nx-accent, #2E8BFF);">Consultar servicio →</span>
-          </div>
-        </a>
-
-        
-        <a data-card data-index="1" href="#nx-contacto" style="position: absolute; left: 50%; top: 50%; width: 440px; box-sizing: border-box; padding: 30px 32px 32px; background: linear-gradient(160deg, rgba(26, 26, 26, 0.94), rgba(10, 10, 10, 0.96)); border: 1px solid rgba(255, 255, 255, 0.13); color: #FDFAF5; transform-style: preserve-3d; will-change: transform, opacity;">
-          <span data-link style="position: absolute; left: 0; top: 50%; width: 320px; height: 1px; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(46, 139, 255, 0), var(--nx-accent, #2E8BFF)); pointer-events: none;"></span>
-          <div style="display: flex; align-items: flex-start; justify-content: flex-end; gap: 20px;">
-            <span class="nx-badge">Nivel 2 / 5</span>
-          </div>
-          <h3 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.1; margin: 16px 0 0;">Desarrollo web</h3>
-          <p data-desc style="font-size: 14px; line-height: 1.6; color: #C4BDB4; margin: 14px 0 0; text-wrap: pretty;">Construimos webs corporativas, plataformas y aplicaciones a medida con rendimiento, seguridad y mantenimiento previsible.</p>
-          <div data-list style="overflow: hidden;">
-            <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin: 18px 0 0; padding: 0;">
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Webs corporativas</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Plataformas y apps</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Comercio electrónico</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Áreas privadas y portales</li>
-            </ul>
-            <span style="display: inline-block; margin-top: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--nx-accent, #2E8BFF);">Consultar servicio →</span>
-          </div>
-        </a>
-
-        <a data-card data-index="2" href="#nx-contacto" style="position: absolute; left: 50%; top: 50%; width: 440px; box-sizing: border-box; padding: 30px 32px 32px; background: linear-gradient(160deg, rgba(26, 26, 26, 0.94), rgba(10, 10, 10, 0.96)); border: 1px solid rgba(255, 255, 255, 0.13); color: #FDFAF5; transform-style: preserve-3d; will-change: transform, opacity;">
-          <span data-link style="position: absolute; left: 0; top: 50%; width: 320px; height: 1px; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(46, 139, 255, 0), var(--nx-accent, #2E8BFF)); pointer-events: none;"></span>
-          <div style="display: flex; align-items: flex-start; justify-content: flex-end; gap: 20px;">
-            <span class="nx-badge">Nivel 3 / 5</span>
-          </div>
-          <h3 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.1; margin: 16px 0 0;">Automatización</h3>
-          <p data-desc style="font-size: 14px; line-height: 1.6; color: #C4BDB4; margin: 14px 0 0; text-wrap: pretty;">Eliminamos el trabajo repetitivo conectando flujos, datos y comunicaciones entre las herramientas que ya usáis.</p>
-          <div data-list style="overflow: hidden;">
-            <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin: 18px 0 0; padding: 0;">
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Flujos de trabajo</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">CRM y formularios</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Comunicaciones automáticas</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Gestión documental</li>
-            </ul>
-            <span style="display: inline-block; margin-top: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--nx-accent, #2E8BFF);">Consultar servicio →</span>
-          </div>
-        </a>
-
-        <a data-card data-index="3" href="#nx-contacto" style="position: absolute; left: 50%; top: 50%; width: 440px; box-sizing: border-box; padding: 30px 32px 32px; background: linear-gradient(160deg, rgba(26, 26, 26, 0.94), rgba(10, 10, 10, 0.96)); border: 1px solid rgba(255, 255, 255, 0.13); color: #FDFAF5; transform-style: preserve-3d; will-change: transform, opacity;">
-          <span data-link style="position: absolute; left: 0; top: 50%; width: 320px; height: 1px; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(46, 139, 255, 0), var(--nx-accent, #2E8BFF)); pointer-events: none;"></span>
-          <div style="display: flex; align-items: flex-start; justify-content: flex-end; gap: 20px;">
-            <span class="nx-badge">Nivel 4 / 5</span>
-          </div>
-          <h3 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.1; margin: 16px 0 0;">Inteligencia artificial</h3>
-          <p data-desc style="font-size: 14px; line-height: 1.6; color: #C4BDB4; margin: 14px 0 0; text-wrap: pretty;">Aplicamos IA donde aporta margen real: asistentes, agentes operativos y procesamiento documental con control humano.</p>
-          <div data-list style="overflow: hidden;">
-            <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin: 18px 0 0; padding: 0;">
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Asistentes y agentes</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Generación de contenido</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Procesamiento documental</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Análisis y clasificación</li>
-            </ul>
-            <span style="display: inline-block; margin-top: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--nx-accent, #2E8BFF);">Consultar servicio →</span>
-          </div>
-        </a>
-
-        
-        <a data-card data-index="4" href="#nx-contacto" style="position: absolute; left: 50%; top: 50%; width: 440px; box-sizing: border-box; padding: 30px 32px 32px; background: linear-gradient(160deg, rgba(26, 26, 26, 0.94), rgba(10, 10, 10, 0.96)); border: 1px solid rgba(255, 255, 255, 0.13); color: #FDFAF5; transform-style: preserve-3d; will-change: transform, opacity;">
-          <span data-link style="position: absolute; left: 0; top: 50%; width: 320px; height: 1px; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(46, 139, 255, 0), var(--nx-accent, #2E8BFF)); pointer-events: none;"></span>
-          <div style="display: flex; align-items: flex-start; justify-content: flex-end; gap: 20px;">
-            <span class="nx-badge">Nivel 5 / 5</span>
-          </div>
-          <h3 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.1; margin: 16px 0 0;">Evolución tecnológica</h3>
-          <p data-desc style="font-size: 14px; line-height: 1.6; color: #C4BDB4; margin: 14px 0 0; text-wrap: pretty;">Auditamos, mantenemos y optimizamos lo construido para que el sistema siga siendo rápido, seguro y escalable.</p>
-          <div data-list style="overflow: hidden;">
-            <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin: 18px 0 0; padding: 0;">
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Auditoría técnica</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Mantenimiento evolutivo</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Optimización y rendimiento</li>
-              <li style="font-size: 12px; letter-spacing: 0.04em; color: #9B9189; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px;">Seguridad y escalabilidad</li>
-            </ul>
-            <span style="display: inline-block; margin-top: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--nx-accent, #2E8BFF);">Consultar servicio →</span>
-          </div>
-        </a>
-
-      </div>
-
-      <div id="nx-gridtitle" style="position: absolute; top: 76px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; pointer-events: none;">
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--nx-accent, #2E8BFF);">NexMetis</span>
-        <span style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: 34px; color: #FDFAF5; text-shadow: 0 2px 18px rgba(4, 9, 22, 0.8);">Nuestros servicios</span>
-      </div>
-
-      <div style="position: absolute; left: 40px; bottom: 40px; display: flex; align-items: center; gap: 18px; pointer-events: none;">
-        <span id="nx-hud-level" style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: 30px; color: #FDFAF5; min-width: 92px;">01 / 05</span>
-        <div style="width: 240px; height: 2px; background: rgba(255, 255, 255, 0.14);">
-          <div id="nx-hud-bar" style="width: 0%; height: 100%; background: var(--nx-accent, #2E8BFF);"></div>
-        </div>
-        <span id="nx-hud-name" style="font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #9B9189;">Estrategia digital</span>
-      </div>
-
-      <div id="nx-hint" style="position: absolute; right: 40px; bottom: 42px; display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #9B9189;">
-        <span style="width: 6px; height: 6px; background: var(--nx-accent, #2E8BFF); animation: nxBlink 1.8s ease-in-out infinite;"></span>
-        <span id="nx-hint-text"></span>
-      </div>
-
-    </div>
-  </div>
-
   <section id="nx-proyectos" style="position: relative; padding: 130px 0 0;">
-    <div id="nx-wipe" style="position: absolute; inset: 0; z-index: 6; display: grid; grid-template-columns: repeat(9, 1fr); pointer-events: none;">
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 0ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 91ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 182ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 273ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 364ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 455ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 546ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 637ms;"></span>
-      <span style="background: linear-gradient(180deg, #17202C 0%, #0A0A0A 78%); border-right: 1px solid rgba(46, 139, 255, 0.4); box-shadow: inset 0 -2px 0 0 rgba(93, 227, 255, 0.55), 0 0 30px rgba(46, 139, 255, 0.18); transform: translateY(0); transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1) 728ms;"></span>
-    </div>
     <div id="nxp-head" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1360px; margin: 0 auto 44px; padding: 0 40px;">
       <div>
         <h2 data-reveal style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.06; margin: 18px 0 0; max-width: 26ch;">Los proyectos que ya hemos hecho para ti son parte de nuestro ADN</h2>
@@ -992,7 +676,7 @@ document.addEventListener('pointermove', function (e) {
           </div>
           <div class="nxp-nav">
             <button type="button" class="nxp-btn nx-cta" id="nxp-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <span class="nxp-count" id="nxp-count">01 / 10</span>
+            <span class="nxp-count" id="nxp-count">01 / 09</span>
             <button type="button" class="nxp-btn nx-cta" id="nxp-next" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
@@ -1006,7 +690,6 @@ document.addEventListener('pointermove', function (e) {
       <li data-case="1" data-img="assets/p/card-com.webp" data-full="assets/p/full-com.webp"><a href="https://comunitat.nexsocial.org" target="_blank" rel="noopener"><img src="assets/p/card-com.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Espacio para publicar y compartir</em><strong>Comunitat NexSocial</strong><span class="d">Agenda de actividades con inscripciones, plazas y recursos para compartir en el barrio.</span></span></a></li>
       <li data-case="1" data-img="assets/p/card-can.webp" data-full="assets/p/full-can.webp"><a href="https://www.avcanyado.org" target="_blank" rel="noopener"><img src="assets/p/card-can.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Web asociativa</em><strong>AV Canyadó</strong><span class="d">Web de la asociación vecinal de Canyadó (Badalona): agenda de actividades, espacios del barrio y alta de socios.</span></span></a></li>
       <li data-case="1" data-img="assets/case-booking.webp" data-full="assets/web-booking.webp"><a href="https://booking.flamencoeventsbarcelona.com" target="_blank" rel="noopener"><img src="assets/case-booking.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Plataforma de eventos</em><strong>Reservas Flamenco &amp; Events</strong><span class="d">Gestor de eventos y reservas con venta de entradas y agenda multiidioma.</span></span></a></li>
-      <li data-case="1" data-img="assets/p/card-boda.webp?v=2"><div class="nxp-card"><img src="assets/p/card-boda.webp?v=2" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Invitación digital</em><strong>Invitación de boda</strong><span class="d">Cuenta atrás, lugar, programa y confirmación por WhatsApp. Nombres y fecha cambiados por privacidad.</span></span></div></li>
       <li data-case="1" data-img="assets/case-nexlicitia.webp"><div class="nxp-card"><img src="assets/case-nexlicitia.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Gestor automatizado de licitaciones</em><strong>NexlicitIA</strong><span class="d">Detección, análisis y seguimiento automático de licitaciones públicas.</span></span></div></li>
       <li data-case="1" data-img="assets/p/card-portal.webp"><div class="nxp-card"><img src="assets/p/card-portal.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>Intranet corporativa y CRM</em><strong>Portal Corporativo</strong><span class="d">Portal de equipo con gestión de casos, documentos compartidos y accesos por rol.</span></span></div></li>
       <li data-case="1" data-img="assets/p/card-traca.webp"><div class="nxp-card"><img src="assets/p/card-traca.webp" alt="" width="840" height="524" loading="lazy"><span class="nxp-txt"><em>CRM a medida</em><strong>TraçaNex</strong><span class="d">CRM a medida: casos, personas, facturación y cuadro de mando en tiempo real.</span></span></div></li>
@@ -1038,16 +721,17 @@ document.addEventListener('pointermove', function (e) {
       <input type="hidden" name="access_key" value="7576de15-a0f1-4284-8f0a-144ed196b3b5">
       <input type="hidden" name="subject" value="NexMetis: nueva consulta desde la web">
       <input type="hidden" name="from_name" value="Web NexMetis">
+      <input type="hidden" name="idioma" value="castellano">
       <input type="hidden" name="redirect" id="nx-next" value="https://nexmetis.nexsocial.org/?enviado=1#nx-contacto">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" aria-hidden="true">
       <div class="nxc-l">
         <span class="nxc-g"><label for="nxc-n">Hola, soy</label> <input class="nxc-f" id="nxc-n" type="text" name="nombre" required="required" placeholder="tu nombre y empresa" autocomplete="organization"></span>
         <span class="nxc-g"><label for="nx-servicio">y me interesa</label> <select class="nxc-f" name="servicio" id="nx-servicio">
         <option value="">elige un servicio</option>
-        <option value="Diseño web">Diseño web</option>
-        <option value="Mantenimiento y mejora">Mantenimiento y mejora</option>
-        <option value="Digitalización">Digitalización</option>
-        <option value="Web y marketing">Web y marketing</option>
+        <option value="Diseño web" data-s="diseno-web">Diseño web</option>
+        <option value="Mantenimiento y mejora" data-s="mantenimiento">Mantenimiento y mejora</option>
+        <option value="Digitalización" data-s="digitalizacion">Digitalización</option>
+        <option value="Web y marketing" data-s="web-marketing">Web y marketing</option>
         <option value="Varios o aún no lo sé">Varios o aún no lo sé</option>
         </select></span>
         <span class="nxc-g nxc-w"><label for="nxc-m">Os cuento:</label> <textarea class="nxc-f" id="nxc-m" name="mensaje" required="required" rows="1" placeholder="qué web queréis, o qué queréis mejorar"></textarea></span>
@@ -1092,56 +776,24 @@ document.addEventListener('pointermove', function (e) {
 <script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2E8BFF&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#2E8BFF&quot;,&quot;#00E5FF&quot;,&quot;#7FC4FF&quot;,&quot;#C49A3C&quot;],&quot;section&quot;:&quot;Estilo&quot;},&quot;helixRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:330,&quot;min&quot;:220,&quot;max&quot;:460,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Servicios 3D&quot;},&quot;angleStep&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:64,&quot;min&quot;:36,&quot;max&quot;:100,&quot;step&quot;:2,&quot;unit&quot;:&quot;°&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Servicios 3D&quot;},&quot;unfoldToGrid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Servicios 3D&quot;},&quot;showConnections&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Servicios 3D&quot;}}">
 class Component extends DCLogic {
   componentDidMount() {
-    this.names = ['Estrategia digital', 'Desarrollo web', 'Automatización', 'Inteligencia artificial', 'Evolución tecnológica'];
     this.alive = true;
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* mòbil: una pantalla per escena, tot avança per temps i no per scroll */
     this.nxm = document.documentElement.classList.contains('nx-m');
-    this.onScroll = () => { this.updateHero(); this.update(); this.updateCases(); this.updateGlyphs(); };
-    this.ebFrame = this.ebFrame.bind(this);
-    // audio needs a real user gesture: pre-create the context on the first one
-    const audioEvents = ['pointerdown', 'keydown', 'touchstart'];
-    this.armAudio = () => {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC && !this.ac) { try { this.ac = new AC(); } catch (e2) {} }
-      if (!this.ac) return;
-      if (this.ac.state === 'suspended') { this.ac.resume().catch(() => {}); return; }
-      // ya esta corriendo: sin gesto real el navegador solo emite avisos
-      audioEvents.forEach((ev) => document.removeEventListener(ev, this.armAudio));
-    };
-    audioEvents.forEach((ev) => document.addEventListener(ev, this.armAudio, { passive: true }));
-    if (!this.nxm) {
-      window.addEventListener('scroll', this.onScroll, { passive: true });
-      document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
-      window.addEventListener('resize', this.onScroll);
-    }
     this.cur = { x: -100, y: -100, tx: -100, ty: -100 };
     const loop = () => {
       if (!this.alive) return;
-      this.updateHero();
-      this.update();
-      this.updateCases();
-      this.updateGlyphs();
       this.moveCursor();
       this.raf = requestAnimationFrame(loop);
     };
     if (!this.nxm) loop();
     this.initCursor();
     this.initReveal();
-    this.initCycle();
-    this.initParallax();
-    this.initGridFocus();
     this.initCases();
     this.initSmoke();
-    this.initRunic();
-    this.initHero2();
     this.initMarkTilt();
-    this.initHeroVideo();
     this.initHeroTurbine();
-    this.initUnclip();
-    this.initGlyphs();
-    this.initWipe();
-    this.initVideo();
+    this.initFons();
     this.initForm();
     setTimeout(() => this.auditTail(), 3500);
   }
@@ -1155,9 +807,11 @@ class Component extends DCLogic {
     const msg = document.getElementById('nx-form-msg');
     if (!form) return;
     const q = new URLSearchParams(location.search);
-    const names = { 'diseno-web': 'Diseño web', 'mantenimiento': 'Mantenimiento y mejora', 'digitalizacion': 'Digitalización', 'consultoria': 'Digitalización', 'automatizacion-ia': 'Digitalización', 'web-marketing': 'Web y marketing' };
+    /* els noms antics dels serveis van a Digitalización */
+    const slug = { 'consultoria': 'digitalizacion', 'automatizacion-ia': 'digitalizacion' }[q.get('servicio')] || q.get('servicio');
     const sel = document.getElementById('nx-servicio');
-    if (sel && names[q.get('servicio')]) sel.value = names[q.get('servicio')];
+    const op = sel && slug ? [...sel.options].find((o) => o.dataset.s === slug) : null;
+    if (op) sel.value = op.value;
     /* el que s'ha triat a les demos de Diseño web, Servicios o Proyectos arriba
        escrit al missatge; es pot canviar abans d'enviar */
     try {
@@ -1189,7 +843,6 @@ class Component extends DCLogic {
     });
   }
 
-
   auditTail() {
     // diagnostico: avisa en consola si algo desborda por debajo del footer
     const foot = document.querySelector('footer');
@@ -1204,454 +857,6 @@ class Component extends DCLogic {
       return r.bottom + window.scrollY > f + 2;
     }).map((el) => el.tagName + '#' + (el.id || '-') + ' h=' + Math.round(el.getBoundingClientRect().height));
     console.log('[nx] sobran ' + gap + 'px bajo el footer. Culpables:', culprits.slice(0, 8));
-  }
-
-  initVideo() {
-    const v = document.getElementById('nx-hero-video');
-    if (!v) return;
-    v.muted = true;
-    v.defaultMuted = true;
-    v.loop = false;
-    v.playbackRate = 0.85;
-    const kick = () => { if (this.videoEnded) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-    this.kickVideo = kick;
-    // al terminar no reencadena: para, corta la musica y ofrece repetir
-    v.addEventListener('ended', () => {
-      this.videoEnded = true;
-      this.videoStarted = false;
-      this.soundWasOn = false;
-      v.pause();
-      this.syncSoundBtn();
-    });
-    // hold on the first frame until the visitor starts scrolling
-    const hold = () => { v.pause(); v.currentTime = 0; };
-    v.addEventListener('loadeddata', hold, { once: true });
-    v.addEventListener('canplay', () => { if (!this.videoStarted) hold(); }, { once: true });
-    hold();
-    // cambiar de pestana tambien corta la musica
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) return;
-      if (!v.muted) { this.soundWasOn = true; v.muted = true; this.syncSoundBtn(); }
-      this.videoStarted = false;
-      if (!v.paused) v.pause();
-    });
-    this.videoWatch = setInterval(() => {
-      if (!this.alive) { clearInterval(this.videoWatch); return; }
-      if (this.videoStarted && v.paused && !v.ended && !this.videoEnded) kick();
-    }, 1200);
-
-    const btn = document.getElementById('nx-sound');
-    const icon = document.getElementById('nx-sound-icon');
-    const label = document.getElementById('nx-sound-label');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      if (this.videoEnded) {
-        this.videoEnded = false;
-        this.videoStarted = true;
-        v.currentTime = 0;
-        v.volume = 1;
-        kick();
-        this.syncSoundBtn();
-        return;
-      }
-      v.muted = !v.muted;
-      v.volume = 1;
-      this.soundWasOn = false;
-      if (v.paused) this.videoStarted = true;
-      kick();
-      this.syncSoundBtn();
-    });
-  }
-
-  initUnclip() {
-    // the entrance uses overflow:hidden to clip-reveal each line; keeping it
-    // would also clip the title's glow into a visible rectangle
-    const wraps = document.querySelectorAll('[data-clip]');
-    const open = () => wraps.forEach((w) => { w.style.overflow = 'visible'; });
-    setTimeout(open, 2100);
-  }
-
-  applyPalette(u) {
-    // the helix inverts to a light palette as it unfolds into the grid
-    const light = document.getElementById('nx-light');
-    const k = Math.min(Math.max((u - 0.18) / 0.6, 0), 1);
-    if (light) light.style.opacity = k.toFixed(3);
-    const on = k > 0.5;
-    if (this.lightOn === on) return;
-    this.lightOn = on;
-    document.querySelectorAll('#nx-scene [data-card]').forEach((c) => {
-      c.style.transition = 'background 520ms ease, border-color 520ms ease, color 520ms ease';
-      c.style.background = on ? 'linear-gradient(160deg, #111C31 0%, #0B1322 58%, #070C16 100%)' : 'linear-gradient(160deg, rgba(26, 26, 26, 0.94), rgba(10, 10, 10, 0.96))';
-      c.style.borderColor = on ? 'rgba(140, 210, 255, 0.5)' : 'rgba(255, 255, 255, 0.13)';
-      c.style.boxShadow = on ? '0 24px 58px rgba(7, 14, 28, 0.5)' : 'none';
-      c.style.color = on ? '#FFFFFF' : '#FDFAF5';
-      c.querySelectorAll('[data-desc]').forEach((d) => { d.style.transition = 'color 520ms ease'; d.style.color = on ? 'rgba(220, 236, 255, 0.88)' : '#C4BDB4'; });
-      c.querySelectorAll('li').forEach((li) => {
-        li.style.transition = 'color 520ms ease, border-color 520ms ease';
-        li.style.color = on ? 'rgba(180, 214, 255, 0.9)' : '#9B9189';
-        li.style.borderTopColor = on ? 'rgba(160, 205, 255, 0.28)' : 'rgba(255, 255, 255, 0.1)';
-      });
-    });
-    const hud = ['nx-hud-level', 'nx-hud-name', 'nx-hint-text'];
-    hud.forEach((id, i) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.style.transition = 'color 520ms ease';
-      el.style.color = on ? (i === 0 ? '#CFE6FF' : '#9FC4EE') : (i === 0 ? '#FDFAF5' : '#9B9189');
-    });
-    const core = document.getElementById('nx-core');
-    if (core) { core.style.transition = 'opacity 520ms ease'; core.style.opacity = on ? '0' : '1'; }
-    const tex = document.getElementById('nx-gridtex');
-    if (tex) { tex.style.transition = 'opacity 520ms ease'; tex.style.opacity = on ? '0' : '1'; }
-  }
-
-  popChips() {
-    if (this.chipsPopped) return;
-    this.chipsPopped = true;
-    document.querySelectorAll('[data-chip]').forEach((c, i) => {
-      c.style.transition = 'opacity 420ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1)';
-      setTimeout(() => {
-        c.style.opacity = '1';
-        c.style.transform = 'scale(1)';
-        setTimeout(() => { c.style.transition = 'none'; c.style.animation = 'nxFloat ' + (2.6 + i * 0.35) + 's ease-in-out ' + (i * 0.4) + 's infinite'; }, 460);
-      }, 140 * i);
-    });
-  }
-
-  playCrash() {
-    try {
-      if (!this.crashEl) {
-        this.crashEl = new Audio('media/glass-break.mp3');
-        this.crashEl.preload = 'auto';
-        this.crashEl.volume = 0.9;
-      }
-      this.crashEl.currentTime = 0;
-      this.crashEl.play().catch(() => {});
-    } catch (err) { /* audio blocked — silent break */ }
-  }
-
-  shatterHero(k) {
-    // never split before initRunic has installed the opening state — a split on
-    // restored-scroll load would otherwise capture the wrong text
-    if (this.reduced || !this.problemStyle) return;
-    const lines = [...document.querySelectorAll('#nx-h1 [data-runic]'), ...document.querySelectorAll('#nx-hero-mid p[data-reveal]')];
-    if (!lines.length) return;
-    if (k <= 0.0005) {
-      if (this.heroShards) {
-        lines.forEach((el, i) => { el.textContent = this.heroText[i]; el.style.whiteSpace = ''; });
-        (this.ctaShards || []).forEach((el) => { el.style.transform = this.decoded ? 'none' : 'translateY(18px)'; el.style.opacity = this.decoded ? '1' : '0'; el.style.transition = 'opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1)'; });
-        this.heroShards = null;
-        this.ctaShards = null;
-      }
-      return;
-    }
-    if (this.runicBusy) return;
-    if (!this.heroShards) {
-      document.querySelectorAll('[data-clip]').forEach((w) => { w.style.overflow = 'visible'; });
-      this.heroText = lines.map((el) => el.textContent);
-      this.heroShards = [];
-      const cx = window.innerWidth / 2;
-      lines.forEach((el) => {
-        const txt = el.textContent;
-        el.textContent = '';
-        el.style.whiteSpace = 'pre-wrap';
-        const parts = el.tagName === 'P' ? txt.split(/(\s+)/) : [...txt];
-        for (const part of parts) {
-          const sp = document.createElement('span');
-          sp.textContent = /^\s+$/.test(part) ? '\u00A0' : part;
-          sp.style.display = 'inline-block';
-          sp.style.willChange = 'transform, opacity';
-          el.appendChild(sp);
-          this.heroShards.push(sp);
-        }
-      });
-      // the CTA buttons fly out as whole pieces
-      this.ctaShards = [...document.querySelectorAll('#nx-hero-mid div[data-hero-sub] > a, #nx-hero-mid [data-chip]')];
-      this.ctaShards.forEach((el) => { el.style.transition = 'none'; el.style.animation = 'none'; el.style.willChange = 'transform, opacity'; this.heroShards.push(el); });
-      // each shard is blown sideways, away from the centre of the screen
-      const W = window.innerWidth;
-      this.heroShards.forEach((sp) => {
-        const r = sp.getBoundingClientRect();
-        const off = (r.left + r.width / 2) - cx;
-        const dir = off === 0 ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(off);
-        const push = 0.35 + Math.abs(off) / cx;
-        sp.dataset.dx = (dir * W * 0.62 * push * (0.75 + Math.random() * 0.6)).toFixed(0);
-        sp.dataset.dy = ((Math.random() - 0.55) * 220).toFixed(0);
-        sp.dataset.rz = (dir * (25 + Math.random() * 95)).toFixed(1);
-        sp.dataset.ry = (-dir * (35 + Math.random() * 70)).toFixed(1);
-        sp.dataset.sc = (0.45 + Math.random() * 0.4).toFixed(2);
-        sp.dataset.lag = (Math.random() * 0.3).toFixed(3);
-      });
-    }
-    this.heroShards.forEach((sp) => {
-      const lag = +sp.dataset.lag;
-      const t = Math.min(Math.max((k - lag) / (1 - lag), 0), 1);
-      const e = t * t * (3 - 2 * t);
-      sp.style.transform = 'translate3d(' + (+sp.dataset.dx * e).toFixed(1) + 'px,' + (+sp.dataset.dy * e).toFixed(1) + 'px,0) rotate(' + (+sp.dataset.rz * e).toFixed(1) + 'deg) rotateY(' + (+sp.dataset.ry * e).toFixed(1) + 'deg) scale(' + (1 + (+sp.dataset.sc - 1) * e).toFixed(3) + ')';
-      sp.style.opacity = (1 - Math.pow(e, 1.4) * 0.99).toFixed(3);
-    });
-  }
-
-  initGlyphs() {
-    const h = document.getElementById('nx-arch-title');
-    if (!h || this.reduced) return;
-    const text = h.textContent;
-    h.textContent = '';
-    const spans = [];
-    // words stay whole (no mid-word wrapping); "Descubre" starts its own line
-    text.split(' ').forEach((word, wi) => {
-      if (!word) return;
-      if (word === 'Descubre') h.appendChild(document.createElement('br'));
-      const w = document.createElement('span');
-      w.style.display = 'inline-block';
-      w.style.whiteSpace = 'nowrap';
-      for (const ch of word) {
-        const sp = document.createElement('span');
-        sp.textContent = ch;
-        sp.style.display = 'inline-block';
-        sp.style.willChange = 'transform, opacity, filter';
-        const a = Math.random() * Math.PI * 2;
-        const d = 260 + Math.random() * 460;
-        sp.dataset.dx = (Math.cos(a) * d).toFixed(1);
-        sp.dataset.dy = (Math.sin(a) * d * 0.85).toFixed(1);
-        sp.dataset.rz = ((Math.random() - 0.5) * 210).toFixed(1);
-        sp.dataset.sc = (0.35 + Math.random() * 0.5).toFixed(2);
-        sp.dataset.sp = (Math.random() * 0.5).toFixed(3);
-        sp.dataset.gold = Math.random() < 0.22 ? '1' : '';
-        w.appendChild(sp);
-        spans.push(sp);
-      }
-      h.appendChild(w);
-      h.appendChild(document.createTextNode(' '));
-    });
-    this.glyphs = spans;
-    const apply = (k, fall, vis) => {
-      // k: 0 = assembled, 1 = fully dispersed. fall = px of downward travel
-      spans.forEach((sp, i) => {
-        const lag = (i / spans.length) * 0.45;
-        const t = Math.min(Math.max((k - lag) / (1 - lag), 0), 1);
-        const drift = 1 + (+sp.dataset.sp);
-        const ty = (+sp.dataset.dy * t) + (fall || 0) * drift;
-        sp.style.transform = 'translate(' + (+sp.dataset.dx * t).toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + (+sp.dataset.rz * t).toFixed(1) + 'deg) scale(' + (1 + (+sp.dataset.sc - 1) * t).toFixed(3) + ')';
-        sp.style.opacity = ((1 - t * 0.42) * (vis === undefined ? 1 : vis)).toFixed(3);
-        sp.style.filter = t > 0.02 ? 'blur(' + (t * 6).toFixed(1) + 'px)' : 'none';
-        const gold = sp.dataset.gold === '1';
-        sp.style.color = t > 0.15 ? (gold ? 'rgba(245, 196, 82, ' + (0.6 + t * 0.4).toFixed(2) + ')' : 'rgba(140, 232, 255, ' + (0.55 + t * 0.45).toFixed(2) + ')') : '';
-        sp.style.textShadow = t > 0.15 ? (gold ? '0 0 10px rgba(245, 196, 82, ' + (t * 0.9).toFixed(2) + '), 0 0 28px rgba(232, 179, 60, ' + (t * 0.65).toFixed(2) + ')' : '0 0 10px rgba(93, 227, 255, ' + (t * 0.9).toFixed(2) + '), 0 0 28px rgba(46, 139, 255, ' + (t * 0.7).toFixed(2) + ')') : 'none';
-      });
-    };
-    apply(0, 0, 1);
-    this.applyGlyphs = apply;
-  }
-
-  updateGlyphs() {
-    if (!this.applyGlyphs) return;
-    const h = document.getElementById('nx-arch-title');
-    if (!h) return;
-    const vh = window.innerHeight;
-    const y = window.scrollY || window.pageYOffset;
-    if (this.glyphAnchor === undefined) {
-      // page offset at which the title sits 26% down the viewport
-      this.glyphAnchor = h.getBoundingClientRect().top + y - vh * 0.26;
-    }
-    const d = y - this.glyphAnchor;
-    if (d < -vh * 0.6 || d > vh * 7.6) return;
-    // stays readable, then bursts apart and rains down the helix
-    const k = Math.min(Math.max(d / (vh * 0.42), 0), 1);
-    // letters descend the screen: they fall faster than the page scrolls away
-    const fall = Math.max(d, 0) * 1.18;
-    // they stay lit all the way down and only burn out near the bottom of the helix
-    const vis = Math.min(Math.max((vh * 6.8 - d) / (vh * 0.9), 0), 1);
-    this.applyGlyphs(k, fall, vis);
-    const st = document.getElementById('nx-streaks');
-    if (st) {
-      const on = Math.min(Math.max(d / (vh * 0.3), 0), 1) * Math.min(Math.max((vh * 7.0 - d) / (vh * 0.8), 0), 1) * (1 - (this.gridU || 0));
-      st.style.opacity = on.toFixed(3);
-      if (on > 0.001) {
-        st.style.display = '';
-        [...st.children].forEach((sp, i) => {
-          const sp2 = 0.5 + (i % 5) * 0.24;
-          const cycle = vh * (1.7 + (i % 4) * 0.25);
-          sp.style.transform = 'translateY(' + (((d * sp2 + vh * 0.3 + i * vh * 0.31) % cycle) + vh * 0.1).toFixed(0) + 'px)';
-        });
-      } else {
-        st.style.display = 'none';
-      }
-    }
-  }
-
-  initWipe() {
-    const wrap = document.getElementById('nx-wipe');
-    if (!wrap) return;
-    const stripes = [...wrap.children];
-    if (this.reduced) { stripes.forEach((s) => { s.style.transform = 'translateY(-101%)'; }); return; }
-    const set = (open) => stripes.forEach((st) => { st.style.transform = open ? 'translateY(-101%)' : 'translateY(0)'; });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.intersectionRatio > 0.12) {
-          wrap.style.pointerEvents = 'none';
-          set(true);
-        } else if (en.intersectionRatio === 0) {
-          set(false);
-        }
-      });
-    }, { threshold: [0, 0.12, 0.3] });
-    io.observe(document.getElementById('nx-proyectos'));
-  }
-
-  initRunic() {
-    const els = [...document.querySelectorAll('[data-runic]')];
-    if (!els.length) return;
-    const runes = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒ10ᛖᛗᛚᛜ10ᛞᛟᚸᛝ01ᛠᛡ10';
-    const glow = '0 0 12px rgba(93, 227, 255, 0.95), 0 0 38px rgba(46, 139, 255, 0.6)';
-    const blueShadow = '0 0 8px rgba(190, 245, 255, 0.95), 0 0 22px rgba(93, 227, 255, 0.9), 0 0 54px rgba(46, 160, 255, 0.7), 0 0 110px rgba(25, 110, 240, 0.45)';
-    const BLUE = '#4DA3FF';
-    const BLUE_STROKE = 'rgba(215, 248, 255, 0.95)';
-    const BLUE_FILL = 'rgba(140, 232, 255, 0.97)';
-    const lines = els.map((el) => ({
-      el,
-      target: el.textContent,
-      shadow: el.style.textShadow,
-      fill: el.style.color,
-      stroke: el.style.webkitTextStroke || el.style.WebkitTextStroke || '',
-      size: el.style.fontSize,
-      italic: el.style.fontStyle,
-      spacing: el.style.letterSpacing,
-    }));
-    // opening state: the "problem" phrase, plain grey, sub-content hidden
-    const problem = ['Tareas repetitivas y monótonas,', 'exceso de manualidades, sistemas de trabajo arcaicos…'];
-    const subs = [...document.querySelectorAll('[data-hero-sub]')];
-    subs.forEach((el) => { el.dataset.disp = el.style.display || ''; el.style.display = 'none'; el.style.opacity = '0'; el.style.transform = 'translateY(18px)'; el.style.pointerEvents = 'none'; });
-    const problemStyle = () => lines.forEach((l, i) => {
-      l.el.textContent = problem[i] || '';
-      l.el.style.fontFamily = "'Chalkduster', 'Walter Turncoat', 'Caveat', cursive";
-      l.el.style.fontWeight = '400';
-      l.el.style.fontSize = i === 0 ? '0.46em' : '0.36em';
-      l.el.style.transform = 'rotate(' + (i === 0 ? -2.4 : -1.2) + 'deg)';
-      l.el.style.webkitTextStroke = '0px transparent';
-      l.el.style.fontStyle = 'normal';
-      l.el.style.letterSpacing = '0.01em';
-      l.el.style.webkitTextStroke = '0px transparent';
-      l.el.style.color = '#FFFFFF';
-      l.el.style.textShadow = '0 0 2px rgba(255, 255, 255, 0.9), 0 0 10px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.28), 1px 2px 0 rgba(210, 218, 228, 0.35), 0 3px 22px rgba(4, 7, 15, 0.7)';
-      l.el.style.lineHeight = '1.25';
-    });
-    const bigStyle = () => lines.forEach((l) => {
-      l.el.style.fontFamily = '';
-      l.el.style.fontWeight = '';
-      l.el.style.transform = '';
-      l.el.style.fontSize = l.size;
-      l.el.style.fontStyle = l.italic;
-      l.el.style.letterSpacing = l.spacing;
-      l.el.style.webkitTextStroke = l.stroke;
-      l.el.style.lineHeight = '';
-    });
-    this.decoded = false;
-    const revealSubs = () => {
-      if (this.decoded) return;
-      this.decoded = true;
-      subs.forEach((el) => { el.style.display = el.dataset.disp; el.classList.add('nx-in'); if (!el.hasAttribute('aria-hidden')) el.style.pointerEvents = 'auto'; });
-      const board = document.getElementById('nx-board');
-      if (board) board.style.opacity = '0';
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        subs.forEach((el) => { el.style.transition = 'opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1)'; el.style.opacity = '1'; el.style.transform = 'none'; });
-      }));
-      // fast typewriter on the subtitle
-      const tw = document.querySelector('[data-typewriter]');
-      if (!tw || this.reduced || this.heroShards) this.popChips();
-      if (tw && !this.reduced && !this.heroShards) {
-        const full = tw.textContent;
-        tw.style.minHeight = tw.offsetHeight + 'px';
-        tw.textContent = '';
-        let i = 0;
-        const iv = setInterval(() => {
-          if (!this.alive || this.heroShards) { clearInterval(iv); tw.textContent = full; return; }
-          i += 1;
-          tw.textContent = full.slice(0, i) + (i < full.length ? '▌' : '');
-          if (i >= full.length) { clearInterval(iv); tw.textContent = full; this.popChips(); }
-        }, 22);
-      }
-    };
-    problemStyle();
-    this.problemStyle = problemStyle;
-    this.revealSubs = revealSubs;
-    const paint = (l, k) => {
-      // k: 0 = original grey glass, 1 = electric blue
-      if (k <= 0) {
-        l.el.style.color = l.fill;
-        if (l.stroke) l.el.style.webkitTextStroke = l.stroke;
-        return;
-      }
-      l.el.style.color = BLUE_FILL;
-      if (l.stroke) l.el.style.webkitTextStroke = '0.7px ' + BLUE_STROKE;
-      l.el.style.opacity = '1';
-      void BLUE;
-    };
-    let running = false;
-
-    const scramble = (l) => {
-      let out = '';
-      for (const ch of l.target) out += ch === ' ' ? ' ' : runes[Math.floor(Math.random() * runes.length)];
-      return out;
-    };
-
-    const run = (hold, dur) => {
-      if (running || this.reduced || this.heroShards) return;
-      running = true;
-      this.runicBusy = true;
-      const bl = document.getElementById('nx-board-list');
-      if (bl) { bl.style.opacity = '0'; bl.style.filter = 'blur(7px)'; }
-      // phase 1 — pure runes, held (already at the big glass size)
-      bigStyle();
-      lines.forEach((l) => { l.el.textContent = scramble(l); l.el.style.textShadow = glow; paint(l, 0); });
-      const cycle = setInterval(() => {
-        lines.forEach((l) => { l.el.textContent = scramble(l); });
-      }, 80);
-      setTimeout(() => {
-        clearInterval(cycle);
-        // phase 2 — decode into the real letters
-        const t0 = Date.now();
-        const iv = setInterval(() => {
-          if (!this.alive) { clearInterval(iv); return; }
-          const t = Math.min((Date.now() - t0) / dur, 1);
-          lines.forEach((l, li) => {
-            const n = l.target.length;
-            const lag = li * 0.14;
-            const lt = Math.min(Math.max((t - lag) / (1 - lag), 0), 1);
-            const settled = Math.floor(Math.pow(lt, 1.55) * n * 1.05);
-            let out = '';
-            for (let i = 0; i < n; i++) {
-              const ch = l.target[i];
-              if (ch === ' ') { out += ' '; continue; }
-              out += i < settled ? ch : runes[Math.floor(Math.random() * runes.length)];
-            }
-            l.el.textContent = out;
-            l.el.style.textShadow = lt < 1 ? glow : blueShadow;
-            paint(l, lt > 0.06 ? 1 : 0);
-          });
-          if (t >= 1) {
-            clearInterval(iv);
-            lines.forEach((l) => {
-              l.el.textContent = l.target;
-              l.el.style.textShadow = blueShadow;
-              paint(l, 1);
-            });
-            running = false;
-            this.runicBusy = false;
-            this.revealSubs();
-          }
-        }, 55);
-      }, hold);
-    };
-
-    const h1 = document.getElementById('nx-h1');
-    if (h1) {
-      h1.style.cursor = 'default';
-      h1.addEventListener('pointerenter', () => run(560, 1350));
-    }
-    // fallback: decode on its own if nobody hovers (touch screens)
-    setTimeout(() => { if (!this.decoded && !this.heroShards) run(560, 1350); }, 10000);
-    if (this.reduced) { bigStyle(); lines.forEach((l) => { l.el.textContent = l.target; paint(l, 1); }); revealSubs(); }
   }
 
   initSmoke() {
@@ -1736,317 +941,6 @@ class Component extends DCLogic {
       if (window.NxCases) go(); else window.addEventListener('load', go, { once: true });
       return;
     }
-    const stage = document.getElementById('nx-cases');
-    const ring = document.getElementById('nx-ring');
-    if (!stage || !ring) return;
-    this.cases = [...ring.querySelectorAll('[data-case]')];
-    const N = this.cases.length;
-    this.caseStep = 360 / N;
-    this.ringAngle = 0;
-    this.ringTarget = 0;
-    this.ringVel = 0;
-    this.dragging = false;
-    this.caseActive = -1;
-
-    const snap = (dir) => {
-      const cur = Math.round(-this.ringTarget / this.caseStep);
-      this.ringTarget = -(cur + dir) * this.caseStep;
-      this.caseNext = performance.now() + 7000;
-      this.ringVel = 0;
-    };
-    const prev = document.getElementById('nx-case-prev');
-    const next = document.getElementById('nx-case-next');
-    if (prev) prev.addEventListener('click', () => snap(-1));
-    if (next) next.addEventListener('click', () => snap(1));
-
-    this.cases.forEach((c, i) => {
-      c.addEventListener('click', () => {
-        if (this.dragMoved) return;
-        const cur = -this.ringTarget / this.caseStep;
-        const k = Math.round((cur - i) / N);
-        this.ringTarget = -(i + k * N) * this.caseStep;
-        this.ringVel = 0;
-      });
-    });
-
-    let lastX = 0;
-    stage.addEventListener('pointerdown', (e) => {
-      this.dragging = true;
-      this.caseNext = 0;
-      this.dragMoved = false;
-      lastX = e.clientX;
-      this.ringVel = 0;
-      stage.style.cursor = 'grabbing';
-      stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
-    });
-    stage.addEventListener('pointermove', (e) => {
-      if (!this.dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      if (Math.abs(dx) > 2) this.dragMoved = true;
-      this.ringTarget += dx * 0.28;
-      this.ringVel = dx * 0.28;
-    });
-    const end = () => {
-      if (!this.dragging) return;
-      this.dragging = false;
-      stage.style.cursor = 'grab';
-      this.ringTarget += this.ringVel * 6;
-      const cur = Math.round(-this.ringTarget / this.caseStep);
-      this.ringTarget = -cur * this.caseStep;
-      setTimeout(() => { this.dragMoved = false; }, 60);
-    };
-    stage.addEventListener('pointerup', end);
-    stage.addEventListener('pointercancel', end);
-    stage.addEventListener('pointerleave', end);
-  }
-
-  syncSoundBtn() {
-    const v = document.getElementById('nx-hero-video');
-    const btn = document.getElementById('nx-sound');
-    if (!v || !btn) return;
-    const icon = document.getElementById('nx-sound-icon');
-    const label = document.getElementById('nx-sound-label');
-    if (this.videoEnded) {
-      if (icon) icon.textContent = '\u21BB';
-      if (label) label.textContent = 'Reproducir de nuevo';
-      btn.style.borderColor = '#7FC4FF';
-      btn.style.color = '#7FC4FF';
-      return;
-    }
-    if (icon) icon.textContent = v.muted ? '\u25B6' : '\u275A\u275A';
-    if (label) label.textContent = v.muted ? 'Activar sonido' : 'Silenciar';
-    btn.style.borderColor = v.muted ? 'rgba(255, 255, 255, 0.32)' : '#7FC4FF';
-    btn.style.color = v.muted ? '#FDFAF5' : '#7FC4FF';
-  }
-
-  updateHero() {
-    const track = document.getElementById('nx-hero-track');
-    if (!track) return;
-    // el video (y su musica) solo vive dentro del hero: fuera se para y se silencia
-    const hv = document.getElementById('nx-hero-video');
-    if (hv) {
-      const rr = track.getBoundingClientRect();
-      const onScreen = rr.bottom > window.innerHeight * 0.2 && rr.top < window.innerHeight;
-      if (!onScreen) {
-        if (!hv.muted) { this.soundWasOn = true; hv.muted = true; this.syncSoundBtn(); }
-        this.videoStarted = false;
-        if (!hv.paused) hv.pause();
-      } else if (this.soundWasOn && hv.muted) {
-        this.soundWasOn = false;
-        hv.muted = false;
-        hv.volume = 1;
-        this.syncSoundBtn();
-      }
-    }
-    if (!this.near(track, 120)) return;
-    const vid = document.getElementById('nx-hero-video');
-    const vh = window.innerHeight;
-    const r = track.getBoundingClientRect();
-    let q = Math.min(Math.max(-r.top / Math.max(r.height - vh, 1), 0), 1);
-    if (this.reduced) q = Math.round(q);
-    const e = q * q * (3 - 2 * q);
-    // the glass breaks and the photo clears well before the end of the track,
-    // so the video gets a long stretch of its own
-    const gT = Math.min(e / 0.6, 1);
-    const pT = Math.min(e / 0.42, 1);
-    // glass sequence: intact window → crack web snaps in → explosion bursts out
-    const pane = document.getElementById('nx-pane');
-    if (pane) {
-      const gone = Math.min(e / 0.13, 1);
-      pane.style.opacity = String(0.9 * Math.pow(1 - gone, 1.6));
-      pane.style.transform = 'scale(' + (1 + gone * 0.06) + ')';
-      const board = document.getElementById('nx-board');
-      if (board && !this.decoded) board.style.opacity = String(Math.pow(1 - gone, 1.6));
-      if (gone > 0.14 && !this.crashPlayed) { this.crashPlayed = true; this.playCrash(); }
-      if (e < 0.004) this.crashPlayed = false;
-    }
-    const cracks = document.getElementById('nx-cracks');
-    if (cracks) {
-      const inn = Math.min(Math.max((e - 0.015) / 0.06, 0), 1);
-      const out = Math.min(Math.max((e - 0.2) / 0.2, 0), 1);
-      cracks.style.opacity = String(inn * (1 - out));
-      cracks.style.transform = 'scale(' + (1 + e * 0.9) + ')';
-    }
-    const boom = document.getElementById('nx-boom');
-    if (boom) {
-      const inn = Math.min(Math.max((e - 0.09) / 0.07, 0), 1);
-      const out = Math.min(Math.max((e - 0.4) / 0.32, 0), 1);
-      boom.style.opacity = String(inn * (1 - out));
-      boom.style.transform = 'scale(' + (1 + Math.max(e - 0.09, 0) * 2.8) + ') rotate(' + (Math.max(e - 0.09, 0) * 12).toFixed(1) + 'deg)';
-    }
-    const debris = Math.min(Math.max((e - 0.06) / 0.1, 0), 1);
-    const shards = document.getElementById('nx-shards');
-    if (shards) {
-      shards.style.opacity = String(0.5 * debris * Math.pow(1 - gT, 1.15));
-      shards.style.transform = 'scale(' + (1 + gT * 1.9) + ')';
-      shards.style.filter = 'brightness(1.3) contrast(1.22) drop-shadow(0 10px 26px rgba(0,0,0,0.55)) blur(' + (gT * 5).toFixed(2) + 'px)';
-    }
-    const glint = document.getElementById('nx-shards-glint');
-    if (glint) {
-      glint.style.opacity = String(0.6 * debris * Math.pow(1 - gT, 1.3));
-      glint.style.transform = 'scale(' + (1 + gT * 2.1) + ')';
-    }
-    const photo = document.getElementById('nx-photo');
-    if (photo) {
-      photo.style.opacity = String(Math.pow(1 - pT, 1.3));
-      photo.style.transform = 'scale(' + (1 + pT * 0.14) + ')';
-    }
-    const scrim = document.getElementById('nx-scrim');
-    if (scrim) scrim.style.opacity = String(1 - gT * 0.82);
-
-    if (vid) {
-      if (e < 0.006) {
-        // parked at the top: first frame, frozen y listo para volver a sonar
-        this.videoStarted = false;
-        if (this.videoEnded) { this.videoEnded = false; this.syncSoundBtn(); }
-        if (!vid.paused) vid.pause();
-        if (vid.currentTime > 0.05) vid.currentTime = 0;
-      } else if (!this.videoStarted) {
-        this.videoStarted = true;
-        if (this.kickVideo) this.kickVideo();
-      }
-    }
-    this.shatterHero(Math.min(Math.max((e - 0.004) / 0.24, 0), 1));
-    const btn = document.getElementById('nx-sound');
-    if (btn) {
-      // visible desde el arranque del video y hasta que el hero sale de pantalla
-      const show = 1 - Math.min(Math.max((e - 0.72) / 0.16, 0), 1);
-      btn.style.opacity = String(show);
-      btn.style.pointerEvents = show > 0.4 ? 'auto' : 'none';
-    }
-    const mid = document.getElementById('nx-hero-mid');
-    if (mid) {
-      mid.style.opacity = String(Math.max(0, 1 - Math.max(e - 0.3, 0) / 0.3));
-      mid.style.transform = 'translateY(' + (-e * 72).toFixed(1) + 'px)';
-      mid.style.pointerEvents = e > 0.55 ? 'none' : 'auto';
-    }
-  }
-
-  updateCases() {
-    const ring = document.getElementById('nx-ring');
-    if (!ring || !this.cases || !this.cases.length) return;
-    if (!this.near(document.getElementById('nx-cases'), 200)) return;
-    const N = this.cases.length;
-    const step = this.caseStep;
-    const vw = window.innerWidth;
-    const R = Math.round(Math.max(330, Math.min(vw * 0.40, 560)));
-
-    // avance por pasos: se detiene en un angulo exacto para que el texto quede nitido
-    const diff = this.ringTarget - this.ringAngle;
-    const settled = Math.abs(diff) < 0.02;
-    if (settled) this.ringAngle = this.ringTarget;
-    else this.ringAngle += diff * 0.09;
-    if (!this.dragging && !this.reduced) {
-      const now = performance.now();
-      if (!this.caseNext) this.caseNext = now + 5000;
-      if (settled && now > this.caseNext) {
-        this.ringTarget -= step;
-        this.caseNext = now + 5000;
-      }
-    }
-    ring.style.transform = 'rotateY(' + this.ringAngle.toFixed(3) + 'deg)';
-
-    let bestI = 0, bestC = -2;
-    this.cases.forEach((c, i) => {
-      const ang = i * step;
-      /* Nitidesa: la targeta es maqueta 1,875x mes gran i es contraescala.
-         La perspectiva (1200/(1200-560)=1,875) la torna a la mida original,
-         pero el text ja s'ha rasteritzat a resolucio completa. Al mobil el 3D
-         esta desactivat i el CSS torna les mides petites: alli, escala 1. */
-      /* Nitidesa. La targeta es maqueta 1,875x mes gran i es contraescala pel
-         mateix factor: la mida projectada no canvia gens, pero el navegador
-         rasteritza el text a partir d'un layout de 787px en comptes de 420.
-         La contraescala nomes desfa l'inflat, per tant es constant encara que
-         el radi R sigui dinamic. Amb R<560 l'escala neta queda per sota d'1,
-         o sigui reduccio: encara mes nitid. Al mobil el 3D esta desactivat i
-         el CSS torna les mides petites, aixi que alli l'escala ha de ser 1. */
-      const RS = window.innerWidth > 900 ? (1 / 1.875) : 1;
-      c.style.transform = 'rotateY(' + ang + 'deg) translateZ(' + R + 'px) scale(' + RS + ')';
-      const eff = (ang + this.ringAngle) * Math.PI / 180;
-      const cos = Math.cos(eff);
-      if (cos > bestC) { bestC = cos; bestI = i; }
-      const front = Math.max(cos, 0);
-      c.style.opacity = String(0.14 + 0.86 * Math.pow(front, 0.85));
-      c.style.filter = front > 0.72 ? 'none' : 'blur(' + ((0.72 - front) * 2.6).toFixed(2) + 'px)';
-      c.style.borderColor = front > 0.985 ? (this.props.accent || '#2E8BFF') : 'rgba(255,255,255,0.14)';
-      c.style.pointerEvents = front > 0.2 ? 'auto' : 'none';
-      c.style.willChange = settled ? 'auto' : 'transform, opacity';
-    });
-
-    if (bestI !== this.caseActive) {
-      this.caseActive = bestI;
-      const c = this.cases[bestI];
-      const t = document.getElementById('nx-case-title');
-      const d = document.getElementById('nx-case-desc');
-      const ix = document.getElementById('nx-case-idx');
-      if (t) t.textContent = c.dataset.title || '';
-      if (d) d.textContent = c.dataset.desc || '';
-      if (ix) ix.textContent = String(bestI + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
-    }
-  }
-
-  initCycle() {
-    const el = document.getElementById('nx-cycle');
-    if (!el || this.reduced) return;
-    const words = ['Diagnosticar', 'Diseñar', 'Construir', 'Automatizar', 'Escalar'];
-    let i = 0;
-    this.cycleIv = setInterval(() => {
-      if (!this.alive) { clearInterval(this.cycleIv); return; }
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(-8px)';
-      setTimeout(() => {
-        i = (i + 1) % words.length;
-        el.textContent = words[i];
-        el.style.transform = 'translateY(8px)';
-        requestAnimationFrame(() => {
-          el.style.opacity = '1';
-          el.style.transform = 'none';
-        });
-        setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, 60);
-      }, 340);
-    }, 2400);
-  }
-
-  initGridFocus() {
-    this.watermarks = [];
-    document.querySelectorAll('#nx-scene [data-card]').forEach((c) => {
-      const i = Number(c.dataset.index);
-      c.addEventListener('pointerenter', () => { this.gridFocus = i; });
-      const wm = document.createElement('span');
-      wm.textContent = String(i + 1).padStart(2, '0');
-      wm.setAttribute('aria-hidden', 'true');
-      wm.style.cssText = 'position:absolute;right:10px;bottom:-18px;font-family:Archivo,sans-serif;font-weight:800;font-size:148px;line-height:1;letter-spacing:-0.05em;color:rgba(93,227,255,0.1);pointer-events:none;user-select:none;';
-      c.style.overflow = 'hidden';
-      c.appendChild(wm);
-      this.watermarks[i] = wm;
-    });
-    const stage = document.getElementById('nx-stage');
-    if (stage) stage.addEventListener('pointerleave', () => { this.gridFocus = null; });
-  }
-
-  initParallax() {
-    const media = document.getElementById('nx-parallax');
-    const h1 = document.getElementById('nx-h1');
-    const hero = document.getElementById('nx-top');
-    if (!hero || this.reduced) return;
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      if (media) media.style.transform = 'translate3d(' + (nx * 22).toFixed(1) + 'px,' + (ny * 18).toFixed(1) + 'px,0)';
-      if (h1) h1.style.transform = 'translate3d(' + (nx * -12).toFixed(1) + 'px,' + (ny * -8).toFixed(1) + 'px,0)';
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => {
-      if (media) media.style.transition = 'transform 900ms cubic-bezier(0.16,1,0.3,1)';
-      if (h1) h1.style.transition = 'transform 900ms cubic-bezier(0.16,1,0.3,1)';
-      if (media) media.style.transform = 'none';
-      if (h1) h1.style.transform = 'none';
-      setTimeout(() => {
-        if (media) media.style.transition = '';
-        if (h1) h1.style.transition = '';
-      }, 950);
-    });
   }
 
   initCursor() {
@@ -2109,174 +1003,15 @@ class Component extends DCLogic {
     }, 2500);
   }
 
-  /* ===== Electric Border =====================================================
-     Port vanilla del component ElectricBorder de React Bits.
-     Copyright (c) 2026 David Haz — MIT + Commons Clause License Condition v1.0.
-     Us permes dins d'un lloc web o producte; prohibida la venda o redistribucio
-     del component, tambe en versio portada.
-     Nomes s'encen una targeta alhora: la enfocada dins la graella de serveis. */
-
-  ebNoise(x, y) {
-    const rnd = (n) => (Math.sin(n * 12.9898) * 43758.5453) % 1;
-    const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
-    const a = rnd(i + j * 57), b = rnd(i + 1 + j * 57);
-    const c = rnd(i + (j + 1) * 57), d = rnd(i + 1 + (j + 1) * 57);
-    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
-    return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
-  }
-
-  ebOctaved(x, amp, freq, t, seed) {
-    let y = 0, a = amp, f = freq;
-    for (let i = 0; i < 10; i++) {
-      y += (i === 0 ? 0 : a) * this.ebNoise(f * x + seed * 100, t * f * 0.3);
-      f *= 1.6; a *= 0.7;
-    }
-    return y;
-  }
-
-  ebPoint(t, l, tp, w, h, r) {
-    const sw = w - 2 * r, sh = h - 2 * r, arc = Math.PI * r / 2;
-    const per = 2 * sw + 2 * sh + 4 * arc;
-    const d = t * per;
-    let acc = 0;
-    const corner = (cx, cy, sa, p) => {
-      const an = sa + p * (Math.PI / 2);
-      return { x: cx + r * Math.cos(an), y: cy + r * Math.sin(an) };
-    };
-    if (d <= acc + sw) return { x: l + r + (d - acc), y: tp };
-    acc += sw;
-    if (d <= acc + arc) return corner(l + w - r, tp + r, -Math.PI / 2, (d - acc) / arc);
-    acc += arc;
-    if (d <= acc + sh) return { x: l + w, y: tp + r + (d - acc) };
-    acc += sh;
-    if (d <= acc + arc) return corner(l + w - r, tp + h - r, 0, (d - acc) / arc);
-    acc += arc;
-    if (d <= acc + sw) return { x: l + w - r - (d - acc), y: tp + h };
-    acc += sw;
-    if (d <= acc + arc) return corner(l + r, tp + h - r, Math.PI / 2, (d - acc) / arc);
-    acc += arc;
-    if (d <= acc + sh) return { x: l, y: tp + h - r - (d - acc) };
-    acc += sh;
-    return corner(l + r, tp + r, Math.PI, (d - acc) / arc);
-  }
-
-  /* La targeta viu dins d'una escena amb scale() i preserve-3d. El canvas es
-     filla seva i es dimensiona amb offsetWidth/offsetHeight (mida de layout,
-     sense transformar) perque hereti l'escala en comptes d'aplicar-la dos cops. */
-  ebCanvas(card) {
-    let cv = card.__eb;
-    if (cv) return cv;
-    cv = document.createElement('canvas');
-    cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);' +
-                       'pointer-events:none;z-index:5;display:block';
-    card.appendChild(cv);
-    card.__eb = cv;
-    return cv;
-  }
-
-  ebStop() {
-    if (this.ebRaf) cancelAnimationFrame(this.ebRaf);
-    this.ebRaf = null;
-    const cv = this.ebCv;
-    if (cv) {
-      const c = cv.getContext('2d');
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.clearRect(0, 0, cv.width, cv.height);
-    }
-    this.ebCv = null;
-    this.ebIndex = null;
-  }
-
-  ebApply(card, index) {
-    if (this.ebIndex === index) return;
-    this.ebStop();
-    if (index == null || !card) return;
-    const cv = this.ebCanvas(card);
-    this.ebCv = cv;
-    this.ebIndex = index;
-    this.ebCard = card;
-    this.ebT = 0;
-    this.ebLast = performance.now();
-    this.ebRaf = requestAnimationFrame(this.ebFrame);
-  }
-
-  ebFrame(now) {
-    if (!this.alive || !this.ebCv || !this.ebCard) return;
-    const OFF = 60, DISP = 60;
-    const color = this.props.accent || '#2E8BFF';
-    const speed = 1, chaos = 0.12, lineWidth = 1, glow = 1;
-
-    const cv = this.ebCv, ctx = cv.getContext('2d');
-    const bw = this.ebCard.offsetWidth, bh = this.ebCard.offsetHeight;
-    if (!bw || !bh) { this.ebRaf = requestAnimationFrame(this.ebFrame); return; }
-
-    const W = bw + OFF * 2, H = bh + OFF * 2;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    }
-
-    this.ebT += ((now - this.ebLast) / 1000) * speed;
-    this.ebLast = now;
-
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.scale(dpr, dpr);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    const r = Math.max(2, Math.min(2, Math.min(bw, bh) / 2));
-    const n = Math.floor((2 * (bw + bh) + 2 * Math.PI * r) / 2);
-    const t = this.ebT;
-
-    /* El soroll es calcula UN cop per fotograma i les tres passades reutilitzen
-       els mateixos punts. Recalcular-lo a cada passada triplicava el cost
-       (5,3 ms -> 1,8 ms per fotograma en un perimetre de 758 mostres). */
-    if (!this.ebPts || this.ebPts.length !== (n + 1) * 2) this.ebPts = new Float32Array((n + 1) * 2);
-    const pts = this.ebPts;
-    for (let i = 0; i <= n; i++) {
-      const p = i / n;
-      const pt = this.ebPoint(p, OFF, OFF, bw, bh, r);
-      pts[i * 2] = pt.x + this.ebOctaved(p * 8, chaos, 10, t, 0) * DISP;
-      pts[i * 2 + 1] = pt.y + this.ebOctaved(p * 8, chaos, 10, t, 1) * DISP;
-    }
-
-    const stroke = (width, alpha, blur) => {
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.globalAlpha = alpha;
-      if (blur) { ctx.shadowColor = color; ctx.shadowBlur = blur; }
-      ctx.beginPath();
-      ctx.moveTo(pts[0], pts[1]);
-      for (let i = 1; i <= n; i++) ctx.lineTo(pts[i * 2], pts[i * 2 + 1]);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
-    };
-
-    if (glow > 0) {
-      stroke(lineWidth * 3, 0.16 * glow, 22 * glow);
-      stroke(lineWidth * 1.7, 0.30 * glow, 9 * glow);
-    }
-    stroke(lineWidth, 1, 0);
-
-    this.ebRaf = requestAnimationFrame(this.ebFrame);
-  }
-
   /* ===== FloatingLines ======================================================
      Shader del component FloatingLines de React Bits, sobre WebGL2 pelat.
      Copyright (c) 2026 David Haz — MIT + Commons Clause License Condition v1.0.
      Us permes dins d'un lloc web o producte; prohibida la venda o redistribucio
      del component, tambe en versio portada.
-
      El component original munta el shader amb three.js: un quad a pantalla
      completa i una camera ortografica. Aqui es fa amb WebGL2 directe i
      s'estalvien ~150 KB comprimits i una peticio a un CDN extern.
      Nomes dibuixa quan la capa es visible (this.linesVisible). */
-
   initLines(id) {
     const cv = document.getElementById(id);
     if (!cv || this.reduced) return null;
@@ -2382,643 +1117,7 @@ class Component extends DCLogic {
     };
   }
 
-  /* ===== Hero 2 ==============================================================
-     Seqüencia per fases governada per l'scroll de #nx2-track:
-       1 pissarra  2 trencament  3 titol en volum  4 el titol explota en
-       particules que es reagrupen escrivint el subtitol  5 xips i CTA
-     DepthText i ParticleText son ports vanilla de components de React Bits.
-     Copyright (c) 2026 David Haz — MIT + Commons Clause License Condition v1.0.
-     Us permes dins d'un lloc web o producte; prohibida la venda o redistribucio
-     del component, tambe en versio portada. */
-
-  initHero2() {
-    const track = document.getElementById('nx2-track');
-    if (!track) return;
-    const lite = this.reduced || window.innerWidth <= 900;
-
-    this.h2 = {
-      track,
-      ph1: document.getElementById('nx2-ph1'),
-      opaque: document.getElementById('nx2-opaque'),
-      ph2: document.getElementById('nx2-ph2'),
-      crack: document.getElementById('nx2-crack'),
-      shards: document.getElementById('nx2-shards'),
-      chips: document.getElementById('nx2-chips'),
-      below: document.getElementById('nx2-below'),
-      cta: document.getElementById('nx2-cta'),
-      hint: document.getElementById('nx2-hint'),
-      fb: document.getElementById('nx2-fb'),
-      pcv: document.getElementById('nx2-particles'),
-      scrim: document.getElementById('nx2-scrim'),
-    };
-
-    this.buildDepthTitle(lite);
-    this.buildMorph(lite);
-
-    /* Un sol shader per tota la web: continuitat visual i una unica capa de
-       GPU en comptes d'una per seccio. La intensitat la mou l'scroll. */
-    const drawAll = this.initLines('nx2-lines-all');
-    const drawBolts = this.initBolts();
-    if (!drawAll && this.h2.fb) { this.h2.fb.style.opacity = '1'; }
-
-    const vsh = document.getElementById('nx2-vshell');
-    let vVis = false;
-    if (vsh) new IntersectionObserver((es) => { vVis = es[0].isIntersecting; }, { threshold: 0.2 }).observe(vsh);
-
-    if (this.nxm) { this.heroMobil(drawAll, drawBolts); this.initHero2Video(); return; }
-    const loop = () => {
-      this.h2Raf = requestAnimationFrame(loop);
-      if (!this.alive) return;
-      const p = this.heroPhase();
-      /* el fons de linies no cal mentre el nucli tapa tota la pantalla */
-      if (drawAll && !(this.turb && this.turb.covering)) drawAll();
-      if (this.turb) this.turb.draw();
-      if (drawBolts && this.h2.boltsOn) drawBolts();
-      if (p > 0.5) this.drawMorph();
-    };
-    this.h2Raf = requestAnimationFrame(loop);
-    this.initHero2Video();
-    this.initFullscreen();
-  }
-
-  /* ---------- portada al mòbil ----------
-     Les mateixes escenes, però les mou un rellotge: el visitant no ha de baixar
-     cinc pantalles per arribar al missatge. Només dibuixa mentre es veu, a 30
-     fotogrames, i quan la seqüència acaba només queden els llamps. */
-  heroMobil(drawAll, drawBolts) {
-    const h = this.h2, all = document.getElementById('nx2-lines-all');
-    const v = document.getElementById('nx2-hvideo'), au = document.getElementById('nx2-haudio');
-    const skip = document.getElementById('nx2-skip');
-    const K = [[0, 0.09], [1.7, 0.34], [3.9, 0.50], [6.6, 0.82], [7.8, 0.955]], END = 7.8;
-    h.t = this.reduced ? END : 0; h.go = this.reduced;
-    const at = (t) => {
-      for (let k = 1; k < K.length; k++) if (t <= K[k][0]) {
-        const a = K[k - 1], b = K[k]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
-      }
-      return K[K.length - 1][1];
-    };
-    let vis = true, last = 0, done = false, n = 0;
-    const label = () => { if (skip) skip.textContent = h.t >= END ? 'Ver otra vez' : 'Saltar intro'; };
-    if (skip) {
-      if (this.reduced) skip.style.display = 'none';
-      skip.addEventListener('click', () => {
-        if (h.t >= END) { h.t = 0; h.go = false; done = false; h.pOut = 0; this.heroReplay && this.heroReplay(); }
-        else { h.t = END; h.go = true; this.heroQuiet && this.heroQuiet(); }
-        label();
-      });
-    }
-    const tick = (now) => {
-      if (!vis || !this.alive) { this.h2Raf = 0; return; }
-      this.h2Raf = requestAnimationFrame(tick);
-      const dt = Math.min(0.05, (now - last) / 1000); last = now; n++;
-      if (h.go && h.t < END) { h.t = Math.min(END, h.t + dt); if (h.t >= END) label(); }
-      h.pOut = h.go ? at(h.t) : 0;
-      const p = h.pOut;
-      if (!done) { this.heroPhase(); done = h.t >= END; }
-      if (n % 2) {
-        if (drawAll && p > 0.14) drawAll();
-        if (drawBolts && h.boltsOn) drawBolts();
-      }
-      if (p > 0.5 && p < 0.79) this.drawMorph();
-    };
-    const wake = () => { if (vis && !this.h2Raf) { last = performance.now(); this.h2Raf = requestAnimationFrame(tick); } };
-    new IntersectionObserver((e) => {
-      vis = e[e.length - 1].isIntersecting;
-      if (all) all.style.display = vis ? 'block' : 'none';
-      if (vis) { wake(); if (h.pOut < 0.2 && this.heroStarted && v) v.play().catch(() => {}); if (h.pOut < 0.2 && this.audioArmed && au) au.play().catch(() => {}); }
-      else { if (v) v.pause(); if (au) au.pause(); }
-    }, { threshold: 0.02 }).observe(h.track);
-    h.pOut = 0;
-    label(); wake();
-  }
-
-  /* ---------- titol en volum ---------- */
-  buildDepthTitle(lite) {
-    const host = document.getElementById('nx2-h1');
-    if (!host) return;
-    const LINES = ['Rompamos', 'los esquemas'];
-    const SIZES = ['clamp(46px, 8.4vw, 118px)', 'clamp(56px, 10.4vw, 146px)'];
-    const N = lite ? 12 : 30, D = 2.4;
-    const FACE = [253, 250, 245], DEEP = [46, 139, 255];
-    this.h2Stages = [];
-    LINES.forEach((txt, li) => {
-      const root = document.createElement('span');
-      root.style.cssText = 'display:block;perspective:900px;perspective-origin:50% 48%';
-      const st = document.createElement('span');
-      st.style.cssText = 'position:relative;display:inline-grid;place-items:center;' +
-                         'transform-style:preserve-3d;will-change:transform';
-      const base = 'grid-area:1/1;display:block;font-family:\'Bodoni Moda\',Georgia,serif;font-weight:700;' +
-                   'line-height:.92;letter-spacing:-.02em;white-space:nowrap;user-select:none;' +
-                   'transform-style:preserve-3d;backface-visibility:hidden;font-size:' + SIZES[li] + ';';
-      for (let k = N; k >= 1; k--) {
-        const pr = k / N, e = pr * pr, m = (Math.round((1 - e) * 72 + 4)) / 100;
-        const sp = document.createElement('span');
-        sp.setAttribute('aria-hidden', 'true');
-        sp.textContent = txt;
-        sp.style.cssText = base + 'position:absolute;inset:0;pointer-events:none;' +
-          'filter:saturate(.95) brightness(.92);color:rgb(' +
-          Math.round(FACE[0] * m + DEEP[0] * (1 - m)) + ',' +
-          Math.round(FACE[1] * m + DEEP[1] * (1 - m)) + ',' +
-          Math.round(FACE[2] * m + DEEP[2] * (1 - m)) + ');' +
-          'transform:translateZ(' + (-k * D) + 'px)';
-        st.appendChild(sp);
-      }
-      const face = document.createElement('span');
-      face.textContent = txt;
-      face.style.cssText = base + 'position:relative;z-index:1;color:#FDFAF5;' +
-        'text-shadow:0 22px 34px rgba(46,139,255,.36),0 4px 8px rgba(0,0,0,.28);transform:translateZ(.6px)';
-      st.appendChild(face);
-      root.appendChild(st);
-      host.appendChild(root);
-      this.h2Stages.push(st);
-    });
-    if (lite) return;
-    const TILT = 7.5, b = { x: -TILT * 0.32, y: TILT * 0.42 };
-    const cur = { x: b.x, y: b.y }, tgt = { x: b.x, y: b.y };
-    let act = false, t0 = performance.now();
-    window.addEventListener('pointermove', (e) => {
-      const r = host.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      act = true;
-      const cl = (v) => Math.max(-1, Math.min(1, v));
-      tgt.x = b.x - cl((e.clientY - (r.top + r.height / 2)) / (r.height * 0.8)) * TILT;
-      tgt.y = b.y + cl((e.clientX - (r.left + r.width / 2)) / (r.width * 0.8)) * TILT;
-    }, { passive: true });
-    const tick = (now) => {
-      this.h2TiltRaf = requestAnimationFrame(tick);
-      if (!this.alive) return;
-      if (!act) {
-        const o = ((now - t0) / 1000) * 0.35 * Math.PI * 2;
-        tgt.x = b.x + Math.sin(o) * TILT * 0.18;
-        tgt.y = b.y + Math.cos(o * 0.85) * TILT * 0.18;
-      }
-      cur.x += (tgt.x - cur.x) * 0.14;
-      cur.y += (tgt.y - cur.y) * 0.14;
-      const t = 'rotateX(' + cur.x.toFixed(3) + 'deg) rotateY(' + cur.y.toFixed(3) + 'deg)';
-      this.h2Stages.forEach((st) => { st.style.transform = t; });
-    };
-    this.h2TiltRaf = requestAnimationFrame(tick);
-  }
-
-  /* La mida d'una cadena de font es treu amb regex, no amb parseFloat:
-     parseFloat("700 84px 'Bodoni Moda'") retorna 700, que es el PES.
-     Aquest error feia que el text real es rendritzes a 700px i sortis fora
-     de pantalla; per aixo no es veien lletres. */
-  pxOf(font) {
-    const m = /([\d.]+)px/.exec(font);
-    return m ? parseFloat(m[1]) : 16;
-  }
-
-  /* ---------- mostreig de diverses linies en un sol camp de particules ---------- */
-  sampleBlock(rows, W, H, step) {
-    const off = document.createElement('canvas');
-    const oc = off.getContext('2d', { willReadFrequently: true });
-    const maxW = W * 0.9;
-    const meas = rows.map((r) => {
-      let font = r.font;
-      oc.font = font;
-      let m = oc.measureText(r.text);
-      if (m.width > maxW) {
-        const size = Math.max(12, this.pxOf(font) * (maxW / m.width));
-        font = font.replace(/[\d.]+px/, size + 'px');
-        oc.font = font;
-        m = oc.measureText(r.text);
-      }
-      const asc = Math.ceil(m.actualBoundingBoxAscent || this.pxOf(font) * 0.78);
-      const desc = Math.ceil(m.actualBoundingBoxDescent || this.pxOf(font) * 0.22);
-      return { text: r.text, font, w: Math.ceil(m.width), asc, desc, gap: r.gap || 0 };
-    });
-    const pad = 12;
-    const totalH = meas.reduce((a, r) => a + r.asc + r.desc + r.gap, 0);
-    off.width = Math.max(...meas.map((r) => r.w)) + pad * 2;
-    off.height = totalH + pad * 2;
-    oc.textAlign = 'center';
-    oc.textBaseline = 'alphabetic';
-    oc.fillStyle = '#fff';
-    let y = pad;
-    meas.forEach((r) => {
-      y += r.gap + r.asc;
-      oc.font = r.font;
-      oc.fillText(r.text, off.width / 2, y);
-      y += r.desc;
-    });
-    /* Es desa la mida FINAL de cada fila, ja encongida per cabre. El text
-       real del DOM l'ha de fer servir: si no, el canvas s'ajusta i el DOM no. */
-    this.lastFonts = meas.map((r) => this.pxOf(r.font));
-    this.lastBlockH = off.height;
-    const img = oc.getImageData(0, 0, off.width, off.height).data;
-    const out = [];
-    for (let yy = 0; yy < off.height; yy += step) {
-      for (let xx = 0; xx < off.width; xx += step) {
-        if (img[(yy * off.width + xx) * 4 + 3] > 40) {
-          out.push([W / 2 - off.width / 2 + xx, H / 2 - off.height / 2 + yy]);
-        }
-      }
-    }
-    return out;
-  }
-
-  /* ---------- mostreig d'un text en objectius de particula ---------- */
-  sampleGlyphs(text, font, W, H, step) {
-    const off = document.createElement('canvas');
-    const oc = off.getContext('2d', { willReadFrequently: true });
-    oc.font = font;
-    let m = oc.measureText(text);
-    let size = this.pxOf(font);
-    const maxW = W * 0.9;
-    if (m.width > maxW) {
-      size = Math.max(14, size * (maxW / m.width));
-      font = font.replace(/[\d.]+px/, size + 'px');
-      oc.font = font;
-      m = oc.measureText(text);
-    }
-    const L = Math.ceil(m.actualBoundingBoxLeft || 0);
-    const R = Math.ceil(m.actualBoundingBoxRight || m.width);
-    const A = Math.ceil(m.actualBoundingBoxAscent || size * 0.78);
-    const Dd = Math.ceil(m.actualBoundingBoxDescent || size * 0.22);
-    const pad = 10;
-    off.width = Math.max(1, L + R) + pad * 2;
-    off.height = Math.max(1, A + Dd) + pad * 2;
-    oc.font = font; oc.textAlign = 'left'; oc.textBaseline = 'alphabetic'; oc.fillStyle = '#fff';
-    oc.fillText(text, pad - L, pad + A);
-    const img = oc.getImageData(0, 0, off.width, off.height).data;
-    const out = [];
-    for (let y = 0; y < off.height; y += step) {
-      for (let x = 0; x < off.width; x += step) {
-        if (img[(y * off.width + x) * 4 + 3] > 40) {
-          out.push([W / 2 - off.width / 2 + x, H / 2 - off.height / 2 + y]);
-        }
-      }
-    }
-    return out;
-  }
-
-  /* ---------- el titol explota i les mateixes particules escriuen el subtitol ---------- */
-  buildMorph(lite) {
-    const cv = this.h2.pcv;
-    if (!cv) return;
-    this.morph = { ready: false, m: 0, N: 0 };
-    const build = () => {
-      const st = document.getElementById('nx2-stage');
-      const W = st.clientWidth, H = st.clientHeight;
-      if (!W || !H) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, this.nxm ? 1.5 : 2);
-      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
-      const ctx = cv.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const titleSize = Math.min(146, Math.max(56, W * 0.104));
-      /* Llegibilitat: a 31px amb pas de 3px el traç d'una lletra rebia 0,9
-         mostres — menys d'una — i el text sortia esquitxat. A 45px amb pas 2
-         en rep 2, i el subtitol passa d'uns 636 punts a uns 2.987. */
-      const subSize = W <= 900 ? Math.max(22, W * 0.058) : Math.min(66, Math.max(32, W * 0.046));
-      const A = this.sampleGlyphs('Rompamos los esquemas',
-        "700 " + titleSize + "px 'Bodoni Moda', Georgia, serif", W, H, lite ? 5 : 4);
-      /* El subtitol i les quatre arees son ara UN SOL camp de particules:
-         la mateixa pols que formava el titular escriu les dues linies. */
-      /* El subtitol es parteix SEMPRE. En una sola linia els 53 caracters
-         omplen el 90% de l'amplada i el mostreig l'encongeix fins a cabre: la
-         mida la decidia la llargada del text, no el disseny. Partit, cada
-         linia fa la meitat i la lletra pot ser molt mes gran. */
-      /* Les particules ja nomes escriuen el SUBTITOL. Les quatre arees han
-         passat a xips del DOM amb vora propia: era l'unica manera que es
-         llegissin com QUATRE coses i no com una linia correguda. */
-      const rows = [
-        { text: 'Construimos la infraestructura',
-          font: "500 " + subSize + "px 'Orbitron', 'Archivo', sans-serif" },
-        { text: 'digital de tu empresa:',
-          font: "500 " + subSize + "px 'Orbitron', 'Archivo', sans-serif", gap: subSize * 0.26 }
-      ];
-      const B = this.sampleBlock(rows, W, H, lite ? 3 : 2);
-      if (!A.length || !B.length) return;
-
-      /* Un sol joc de particules amb dos destins. El recompte es fixa i cada
-         llista es remostreja, perque els dos textos no en generen el mateix. */
-      const N = Math.min(lite ? 3200 : 12000, Math.max(A.length, B.length));
-      const pts = new Float32Array(N * 8);
-      for (let i = 0; i < N; i++) {
-        const a = A[Math.floor(i * A.length / N)];
-        const b = B[Math.floor(i * B.length / N)];
-        const seed = ((i * 9301 + 49297) % 233280) / 233280;
-        const ang = seed * Math.PI * 2;
-        const amp = 120 + seed * 260;
-        const o = i * 8;
-        pts[o] = a[0]; pts[o + 1] = a[1];
-        pts[o + 2] = b[0]; pts[o + 3] = b[1];
-        pts[o + 4] = Math.cos(ang) * amp;
-        pts[o + 5] = Math.sin(ang) * amp * 0.72;
-        pts[o + 6] = 0.55 + seed * 0.9;
-        pts[o + 7] = seed;
-      }
-      /* Els CTA es col·loquen a partir de l'alçada REAL del bloc de particules,
-         no a una distancia fixa. Sense aixo, la linia d'arees i els botons es
-         trepitjaven en quant canviava la mida del text o del viewport. */
-      this.buildEcho(rows);
-
-      const below = document.getElementById('nx2-below');
-      if (below) below.style.marginTop = Math.round((this.lastBlockH || 140) / 2 + (this.nxm ? 26 : 48)) + 'px';
-
-      this.morph = { ready: true, m: 0, N: N, pts: pts, cv: cv, ctx: ctx, W: W, H: H,
-                     gcv: document.createElement('canvas') };
-      this.morph.gcv.width = Math.max(1, Math.floor(W / 2));
-      this.morph.gcv.height = Math.max(1, Math.floor(H / 2));
-      this.morph.gctx = this.morph.gcv.getContext('2d');
-    };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build).catch(build);
-    else build();
-    let to = null;
-    let bw = window.innerWidth;
-    window.addEventListener('resize', () => {
-      /* al mòbil la barra del navegador canvia l'alçada en fer scroll: no cal refer res */
-      if (this.nxm && window.innerWidth === bw) return;
-      bw = window.innerWidth; clearTimeout(to); to = setTimeout(build, 220);
-    });
-  }
-
-  drawMorph() {
-    const M = this.morph;
-    if (!M || !M.ready) return;
-    const ctx = M.ctx, m = M.m, N = M.N, pts = M.pts;
-    const e = m < 0.5 ? 4 * m * m * m : 1 - Math.pow(-2 * m + 2, 3) / 2;
-    const bulge = Math.sin(Math.PI * Math.min(1, Math.max(0, m)));
-    ctx.clearRect(0, 0, M.W, M.H);
-    for (let i = 0; i < N; i++) {
-      const o = i * 8;
-      const x = pts[o] + (pts[o + 2] - pts[o]) * e + pts[o + 4] * bulge;
-      const y = pts[o + 1] + (pts[o + 3] - pts[o + 1]) * e + pts[o + 5] * bulge;
-      /* en explotar son pols fina; en formar el text s'engreixen i s'aclareixen
-         perque el subtitol es pugui llegir de veritat sobre el fons de linies */
-      const s = pts[o + 6] * (1 + (1 - bulge) * 0.55);
-      const t = pts[o + 7];
-      ctx.fillStyle = 'rgb(' + Math.round(190 + (93 - 190) * t) + ',' +
-                               Math.round(245 + (200 - 245) * t) + ',255)';
-      ctx.globalAlpha = 0.5 + 0.5 * (1 - bulge * 0.75);
-      ctx.fillRect(x - s / 2, y - s / 2, s, s);
-    }
-    ctx.globalAlpha = 1;
-    if (this.nxm) return;
-    /* halo en una sola passada, no per particula */
-    M.gctx.clearRect(0, 0, M.gcv.width, M.gcv.height);
-    M.gctx.drawImage(M.cv, 0, 0, M.gcv.width, M.gcv.height);
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.5;
-    ctx.filter = 'blur(6px)';
-    ctx.drawImage(M.gcv, 0, 0, M.W, M.H);
-    ctx.restore();
-    ctx.filter = 'none';
-  }
-
-  /* ===== Lightning ===========================================================
-     Shader del component Lightning de React Bits, sobre WebGL1 pelat.
-     Copyright (c) 2026 David Haz — MIT + Commons Clause License Condition v1.0.
-     Us permes dins d'un lloc web o producte; prohibida la venda o redistribucio
-     del component, tambe en versio portada.
-
-     El component original dibuixa UN llamp per instancia. Aqui el shader en
-     calcula DOS amb desplaçaments oposats dins la mateixa passada: un sol
-     context WebGL en comptes de dos, i una sola crida de dibuix. */
-
-  initBolts() {
-    /* Llamps que cauen a ràfegues: cada llamp neix, parpelleja dues o tres vegades
-       i s'apaga, amb una forma nova a cada descàrrega. Nucli blanc, halo blau,
-       una branca curta, i un flaix que il·lumina l'escena i el títol. */
-    const cv = document.getElementById('nx2-bolts');
-    if (!cv || this.reduced) return null;
-    const mobB = window.innerWidth <= 900;
-    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false });
-    if (!gl) return null;
-    const NB = 5;
-
-    const VS = 'attribute vec2 aP;void main(){gl_Position=vec4(aP,0.0,1.0);}';
-    const FS = [
-      'precision mediump float;',
-      'uniform vec2 iRes;uniform float iTime;uniform float uFlash;',
-      'uniform vec4 uB[' + NB + '];',
-      'float hash12(vec2 p){vec3 p3=fract(vec3(p.xyx)*0.1031);p3+=dot(p3,p3.yzx+33.33);',
-      ' return fract((p3.x+p3.y)*p3.z);}',
-      'mat2 rot2(float t){float c=cos(t),s=sin(t);return mat2(c,-s,s,c);}',
-      'float noise(vec2 p){vec2 ip=floor(p),fp=fract(p);',
-      ' float a=hash12(ip),b=hash12(ip+vec2(1.0,0.0)),c=hash12(ip+vec2(0.0,1.0)),d=hash12(ip+vec2(1.0,1.0));',
-      ' vec2 t=smoothstep(0.0,1.0,fp);return mix(mix(a,b,t.x),mix(c,d,t.x),t.y);}',
-      'float fbm(vec2 p){float v=0.0,a=0.5;',
-      ' for(int i=0;i<7;++i){v+=a*noise(p);p*=rot2(0.45);p*=2.0;a*=0.5;}return v;}',
-      /* b = (x, inclinació, llavor, intensitat) */
-      'vec3 bolt(vec2 uv,vec4 b){',
-      ' vec2 q=uv;q.x-=b.x+b.y*q.y;',
-      ' float n=fbm(vec2(q.y*1.6,b.z)+b.z*3.1)*2.0-1.0;',
-      ' float d=abs(q.x-n*0.55);',
-      /* branca: surt del llamp a mitja alçada i s'obre cap a un costat */
-      ' float side=hash12(vec2(b.z,7.0))>0.5?1.0:-1.0;',
-      ' float by=0.15-hash12(vec2(b.z,3.0))*0.5;',
-      ' float bt=clamp((by-q.y)/0.7,0.0,1.0);',
-      ' float bn=fbm(vec2(q.y*3.2,b.z+9.0))*2.0-1.0;',
-      ' float dbr=abs(q.x-n*0.55-side*bt*0.55-bn*0.25*bt)+ (1.0-step(0.001,bt))*9.0;',
-      ' float core=0.0028/max(d,0.0008)+0.0012/max(dbr,0.0008)*(1.0-bt);',
-      ' float glow=0.045/(d+0.03)+0.015/(dbr+0.04)*(1.0-bt);',
-      ' return (vec3(0.92,0.97,1.0)*core+vec3(0.18,0.55,1.0)*glow)*b.w;}',
-      'void main(){',
-      ' vec2 uv=gl_FragCoord.xy/iRes.xy;uv=2.0*uv-1.0;uv.x*=iRes.x/iRes.y;',
-      ' vec3 col=vec3(0.0);',
-      ' for(int i=0;i<' + NB + ';++i){if(uB[i].w>0.003)col+=bolt(uv,uB[i]);}',
-      ' float v=1.0-0.35*dot(uv*0.6,uv*0.6);',
-      ' col+=vec3(0.16,0.42,0.9)*uFlash*0.55*v;',
-      ' float a=clamp(max(col.r,max(col.g,col.b)),0.0,1.0);',
-      ' gl_FragColor=vec4(min(col,vec3(1.0)),a);}'
-    ].join('\n');
-
-    const sh = (t, src) => {
-      const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x);
-      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.error('[nx-bolts]', gl.getShaderInfoLog(x)); return null; }
-      return x;
-    };
-    const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return null;
-    const pr = gl.createProgram();
-    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error('[nx-bolts]', gl.getProgramInfoLog(pr)); return null; }
-    gl.useProgram(pr);
-
-    const b = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const aP = gl.getAttribLocation(pr, 'aP');
-    gl.enableVertexAttribArray(aP);
-    gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
-
-    const U = (n) => gl.getUniformLocation(pr, n);
-    const uR = U('iRes'), uT = U('iTime'), uBs = U('uB'), uF = U('uFlash');
-    const title = document.getElementById('nx2-echo');
-    const t0 = performance.now();
-    const live = mobB ? 2 : NB;
-    /* cada llamp: on cau, quan comença i quan toca el següent */
-    const st = [];
-    for (let k = 0; k < NB; k++) st.push({ x: 0, tilt: 0, seed: Math.random() * 50, start: -9, next: 0.25 + k * 0.55 + Math.random() * 0.8 });
-    const arr = new Float32Array(NB * 4);
-    let lastFlash = -1;
-
-    return () => {
-      const d = Math.min(window.devicePixelRatio || 1, mobB ? 1 : 1.5);
-      const w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
-      if (!w || !h) return;
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      const asp = w / h, t = (performance.now() - t0) / 1000;
-      let flash = 0;
-      for (let k = 0; k < NB; k++) {
-        const s = st[k];
-        if (k >= live) { arr[k * 4 + 3] = 0; continue; }
-        if (t >= s.next) {
-          /* cau a un costat del títol, mai just al mig */
-          const side = Math.random() < 0.5 ? -1 : 1;
-          s.x = asp > 1.2 ? side * (0.85 + Math.random() * (asp - 0.95)) : side * (0.25 + Math.random() * Math.max(0.1, asp - 0.35));
-          s.tilt = (Math.random() - 0.5) * 0.35;
-          s.seed = Math.random() * 50;
-          s.start = t;
-          s.next = t + 1.1 + Math.random() * 2.8;
-        }
-        const e = t - s.start;
-        let env = 0;
-        if (e >= 0 && e < 0.7) {
-          /* dues o tres guspires i una cua que s'apaga */
-          const pulses = Math.max(Math.exp(-e * 22), 0.8 * Math.exp(-Math.abs(e - 0.12) * 30), 0.55 * Math.exp(-Math.abs(e - 0.27) * 26));
-          env = pulses + 0.25 * Math.exp(-e * 5);
-        }
-        arr[k * 4] = s.x; arr[k * 4 + 1] = s.tilt; arr[k * 4 + 2] = s.seed; arr[k * 4 + 3] = env;
-        flash = Math.max(flash, e >= 0 && e < 0.35 ? Math.exp(-e * 14) : 0);
-      }
-      gl.viewport(0, 0, cv.width, cv.height);
-      gl.uniform2f(uR, cv.width, cv.height);
-      gl.uniform1f(uT, t);
-      gl.uniform4fv(uBs, arr);
-      gl.uniform1f(uF, flash);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      /* el flaix també toca el títol */
-      if (title) {
-        const f = Math.round(flash * 20) / 20;
-        if (f !== lastFlash) {
-          lastFlash = f;
-          title.style.filter = f > 0 ? 'drop-shadow(0 0 ' + (6 + 22 * f).toFixed(0) + 'px rgba(127,196,255,' + (0.55 * f).toFixed(2) + '))' : '';
-        }
-      }
-    };
-  }
-
-
-  /* ===== EchoText ============================================================
-     Port vanilla del component EchoText de React Bits.
-     Copyright (c) 2026 David Haz — MIT + Commons Clause License Condition v1.0.
-     Us permes dins d'un lloc web o producte; prohibida la venda o redistribucio
-     del component, tambe en versio portada.
-
-     Rellevament: les particules fan l'espectacle de la transicio i, un cop el
-     text esta format, entren aquestes copies de DOM al mateix lloc. A partir
-     d'aqui el text es real: nitid, seleccionable i indexable.
-     El tint de cada capa es calcula en JS en comptes de color-mix(). */
-
-  buildEcho(rows) {
-    const wrap = document.getElementById('nx2-echo');
-    if (!wrap || !rows || !rows.length) return;
-    if (this.echoRaf) { cancelAnimationFrame(this.echoRaf); this.echoRaf = null; }
-    wrap.innerHTML = '';
-    const soft = (i) => i < 2;
-    const nodes = rows.map((r, i) => {
-      const el = document.createElement('span');
-      el.className = 'nx2-et';
-      el.dataset.et = r.text;
-      const fs = (this.lastFonts && this.lastFonts[i]) || this.pxOf(r.font);
-      el.style.cssText = 'font-family:' + (soft(i) ? "'Bodoni Moda',Georgia,serif" : "'Archivo',sans-serif") +
-        ';white-space:pre;display:block;font-weight:700;' +
-        'font-size:' + fs.toFixed(1) + 'px;' +
-        'letter-spacing:' + (soft(i) ? '-0.015em' : '0.07em') + ';' +
-        'margin-top:' + (i ? Math.round(r.gap || 0) + 'px' : '0');
-      wrap.appendChild(el);
-      return el;
-    });
-
-    const ECHOES = this.reduced || this.nxm ? 0 : (window.innerWidth <= 900 ? 4 : 9);
-    const OFFSET = 30, FADE = 0.72, BLUR = 3, LAG = 0.24;
-    const FRONT = [234, 250, 255], TINT = [125, 211, 252];
-    this.echoSets = [];
-
-    nodes.forEach((host) => {
-      const txt = host.dataset.et;
-      host.textContent = '';
-      host.style.position = 'relative';
-      host.style.display = 'inline-block';
-      host.style.whiteSpace = 'nowrap';
-      host.style.lineHeight = '1.05';
-      const copies = [];
-      for (let i = ECHOES; i >= 1; i--) {
-        const e = document.createElement('span');
-        e.setAttribute('aria-hidden', 'true');
-        const mix = Math.min(72, 18 + i * 5) / 100;
-        e.style.cssText = 'position:absolute;inset:0;display:block;pointer-events:none;' +
-          'will-change:transform,opacity;backface-visibility:hidden;opacity:0;color:rgb(' +
-          Math.round(TINT[0] * mix + FRONT[0] * (1 - mix)) + ',' +
-          Math.round(TINT[1] * mix + FRONT[1] * (1 - mix)) + ',' +
-          Math.round(TINT[2] * mix + FRONT[2] * (1 - mix)) + ')';
-        e.textContent = txt;
-        host.appendChild(e);
-        copies[i] = e;
-      }
-      const front = document.createElement('span');
-      front.style.cssText = 'position:relative;z-index:2;display:block;color:#EAFAFF;' +
-        'text-shadow:0 0 18px rgba(93,227,255,0.34), 0 0 46px rgba(46,139,255,0.22)';
-      front.textContent = txt;
-      host.appendChild(front);
-      copies[0] = front;
-      this.echoSets.push({ copies: copies, pos: copies.map(() => ({ x: 0, y: 0 })) });
-    });
-
-    let tx = 0, ty = 0;
-    if (!this.reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      window.addEventListener('pointermove', (ev) => {
-        if (!this.h2 || !this.h2.echoOn) return;
-        const r = wrap.getBoundingClientRect();
-        if (!r.width) return;
-        const dx = ev.clientX - (r.left + r.width / 2);
-        const dy = ev.clientY - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy);
-        const reach = d > 0 ? Math.min(1, d / 320) : 0;
-        tx = (d > 0 ? dx / d : 0) * reach * OFFSET;
-        ty = (d > 0 ? dy / d : 0) * reach * OFFSET * 0.72;
-      }, { passive: true });
-    }
-
-    const tick = () => {
-      this.echoRaf = requestAnimationFrame(tick);
-      if (!this.alive || !this.h2 || !this.h2.echoOn) return;
-      this.echoSets.forEach((set) => {
-        let maxSep = 0;
-        for (let i = 0; i < set.copies.length; i++) {
-          const c = set.copies[i], cur = set.pos[i];
-          if (!c || !cur) continue;
-          /* Entrada des de sota: cada copia arrenca mes avall que l'anterior
-             i van convergint. No va per temps sino per scroll, aixi el text
-             puja mentre el rellevas de les particules. */
-          const rest = 1 - Math.max(0, Math.min(1, (this.h2.echoIn || 0)));
-          const lerp = Math.min(0.36, Math.max(0.018, 0.34 / (1 + i * LAG * 4.2)));
-          cur.x += (tx - cur.x) * lerp;
-          cur.y += (ty + rest * OFFSET * (i + 0.35) - cur.y) * lerp;
-          c.style.transform = 'translate3d(' + cur.x.toFixed(2) + 'px,' + cur.y.toFixed(2) + 'px,0)';
-          if (i > 0) {
-            const f = set.pos[0];
-            maxSep = Math.max(maxSep, Math.hypot(cur.x - f.x, cur.y - f.y));
-            c.style.filter = 'blur(' + (BLUR * (i / set.copies.length)).toFixed(2) + 'px)';
-          }
-        }
-        /* els ecos nomes es veuen quan hi ha moviment: quiets, text net */
-        const act = Math.min(1, maxSep / (OFFSET * 2.25));
-        for (let i = 1; i < set.copies.length; i++) {
-          if (set.copies[i]) set.copies[i].style.opacity = String(Math.pow(FADE, i) * act);
-        }
-      });
-    };
-    if (!this.nxm) this.echoRaf = requestAnimationFrame(tick);
-  }
-
   /* ---------- turbina 3D: columna de vidre i baixada pels 5 nivells ---------- */
-
   /* Substitueix la turbina de 165 divs en CSS 3D. Ara es un sol shader
      WebGL2 (raymarching de SDF, sense llibreries): eix, 5 rotors de pales
      corbades, closca de vidre tornasolat, fragments de vidre que cauen al
@@ -3228,177 +1327,7 @@ class Component extends DCLogic {
     if (window.nxAuto) go(); else { show(0); window.addEventListener('load', go, { once: true }); }
   }
 
-  /* ---------- hero: video de biblioteca + text a maquina ---------- */
-
-  /* Muntatge v2 (des. 2026): sense fotogrames repetits i sense el pla de la
-     rotonda. La maquina d'escriure entra al segon 7,57 (abans 12,1). El pla de
-     les mans va endavant i enrere (7,87 -> 12,8), aixi que en tornar a 7,87 el
-     fotograma es el mateix i el bucle no es nota. La musica s'ha retallat els
-     mateixos segons perque l'accent segueixi caient sobre el text. */
-  initHeroVideo() {
-    const v = document.getElementById('nx2-hvideo');
-    const tx = document.getElementById('nx2-typetx');
-    const cur = document.getElementById('nx2-cur');
-    const po = document.getElementById('nx2-hposter');
-    const gate = document.getElementById('nx2-gate');
-    const hint = document.getElementById('nx2-hint1');
-    if (!v || !tx) return;
-
-    const TXT = 'Tareas repetitivas y monótonas, exceso de manualidades, sistemas de trabajo arcaicos…';
-    /* el vídeo vertical del mòbil ja comença a la biblioteca, 4 s més endavant */
-    const OFF = this.nxm && window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches ? 4 : 0;
-    const START = 7.57 - OFF, LOOP_IN = 7.87 - OFF, CPS = this.nxm ? 21 : 14;
-    if (!this.nxm) { const a0 = document.getElementById('nx2-haudio'); if (a0) a0.preload = 'auto'; }
-    let typed = -1, t0 = null, begun = 0;
-    /* en un equip lent el video pot arribar al final abans que el bucle el faci
-       tornar enrere; sense aixo, play() tornava a comencar des de la facana */
-    v.addEventListener('ended', () => { v.currentTime = LOOP_IN; v.play().catch(() => {}); });
-
-    v.addEventListener('loadeddata', () => {
-      if (po) { po.style.transition = 'opacity .6s ease'; po.style.opacity = '0'; }
-    });
-
-    /* ---- so de tecla, sintetitzat ----
-       No hi ha cap fitxer: cada pulsacio es un pols de soroll amb un cop greu
-       a sota, generat amb WebAudio. Pesa zero i va SEMPRE sincronitzat amb la
-       lletra que s'escriu, cosa que amb un mp3 en bucle no passaria. */
-    let ac = null;
-    const key = () => {
-      if (!ac) return;
-      const now = ac.currentTime;
-      const n = ac.createBufferSource();
-      const len = Math.floor(ac.sampleRate * 0.045);
-      const buf = ac.createBuffer(1, len, ac.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 7);
-      n.buffer = buf;
-      const bp = ac.createBiquadFilter();
-      bp.type = 'bandpass'; bp.frequency.value = 1900 + Math.random() * 900; bp.Q.value = 1.1;
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.16 + Math.random() * 0.06, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      n.connect(bp); bp.connect(g); g.connect(ac.destination); n.start(now);
-
-      const o = ac.createOscillator(), og = ac.createGain();
-      o.type = 'triangle'; o.frequency.setValueAtTime(150, now);
-      o.frequency.exponentialRampToValueAtTime(62, now + 0.05);
-      og.gain.setValueAtTime(0.10, now);
-      og.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-      o.connect(og); og.connect(ac.destination); o.start(now); o.stop(now + 0.07);
-    };
-
-    /* ---- la porta: un clic desbloqueja l'audio del navegador ---- */
-    const enter = () => {
-      if (gate) { gate.style.opacity = '0'; setTimeout(() => { gate.style.display = 'none'; }, 800); }
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC && !ac) ac = new AC();
-        if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
-      } catch (e) {}
-      /* La musica va en una PISTA A PART. El video es queda mut i nomes
-         aporta la imatge, que si que fa bucle. Abans el bucle del video
-         reiniciava tambe la musica i se sentia el salt just quan
-         s'escrivien les lletres. */
-      const au = document.getElementById('nx2-haudio');
-      if (au) { au.volume = 0.85; au.currentTime = OFF; au.play().catch(() => {}); }
-      v.muted = true;
-      v.currentTime = 0;
-      v.play().catch(() => {});
-      this.audioArmed = true; this.heroStarted = true; begun = performance.now();
-      soBtn();
-    };
-    /* Boto de so sempre a ma un cop fora la porta: qui ha baixat sense clicar
-       "Entrar", o ha recarregat la pagina a mig cami, tambe el pot activar. */
-    const so = document.getElementById('nx2-so');
-    const soBtn = () => {
-      if (!so) return;
-      const au = document.getElementById('nx2-haudio');
-      const on = !!(this.audioArmed && au && !au.muted);
-      so.style.display = 'inline-flex';
-      so.textContent = on ? 'Silenciar' : 'Activar sonido';
-      so.setAttribute('aria-pressed', on ? 'true' : 'false');
-    };
-    if (so) so.addEventListener('click', () => {
-      const au = document.getElementById('nx2-haudio');
-      if (!au) return;
-      if (!this.audioArmed) {
-        this.audioArmed = true; au.muted = false; au.volume = 0.85;
-        try { au.currentTime = Math.min((v.currentTime || 0) + OFF, 12); } catch (e) {}
-        au.play().catch(() => {});
-      } else au.muted = !au.muted;
-      soBtn();
-    });
-    if (gate) gate.addEventListener('click', enter);
-    /* Si es baixa sense clicar "Entrar", la porta se'n va sola (sense so: els
-       navegadors no deixen sonar res sense un clic). Abans es quedava a sobre
-       del titular, de les particules i dels botons durant tot el hero. */
-    const skipGate = () => {
-      if (!gate || this.audioArmed || window.scrollY < 40) return;
-      window.removeEventListener('scroll', skipGate);
-      if (gate.style.display === 'none') return;
-      gate.style.opacity = '0';
-      gate.style.pointerEvents = 'none';
-      setTimeout(() => { gate.style.display = 'none'; }, 800);
-      soBtn();
-      v.muted = true;
-      v.play().catch(() => {});
-    };
-    if (!this.nxm) window.addEventListener('scroll', skipGate, { passive: true });
-    else {
-      /* al mòbil la porta s'obre sola: sense so, que els navegadors no el deixen
-         engegar sense un toc. Qui toca "Entrar" abans, el sent. */
-      this.heroQuiet = () => {
-        if (this.heroStarted) return;
-        this.heroStarted = true; begun = performance.now();
-        if (gate) { gate.style.opacity = '0'; gate.style.pointerEvents = 'none'; setTimeout(() => { gate.style.display = 'none'; }, 800); }
-        soBtn(); v.muted = true; v.play().catch(() => {});
-      };
-      this.heroReplay = () => {
-        t0 = null; typed = -1; tx.textContent = ''; begun = performance.now();
-        try { v.currentTime = 0; } catch (e) {}
-        v.play().catch(() => {});
-        const au = document.getElementById('nx2-haudio');
-        if (this.audioArmed && au) { try { au.currentTime = OFF; } catch (e) {} au.play().catch(() => {}); }
-      };
-      if (!this.reduced) setTimeout(this.heroQuiet, 2400);
-      else if (gate) gate.style.display = 'none';
-    }
-
-    if (this.reduced) {
-      tx.textContent = TXT;
-      if (cur) cur.style.display = 'none';
-      if (hint) hint.style.opacity = '1';
-      try { v.currentTime = LOOP_IN; v.pause(); } catch (e) {}
-      return;
-    }
-
-    const step = () => {
-      this.typeRaf = requestAnimationFrame(step);
-      if (!this.alive) return;
-      const t = v.currentTime || 0;
-
-      /* les mans segueixen teclejant: el bucle passa dins del mateix pla */
-      if (t >= v.duration - 0.08) { try { v.currentTime = LOOP_IN; } catch (e) {} }
-      /* si el mòbil no deixa reproduir el vídeo (estalvi de bateria), el text surt igual */
-      if (t < START && !(this.nxm && begun && performance.now() - begun > 6500)) return;
-
-      if (t0 === null) t0 = performance.now();
-      const n = Math.min(TXT.length, Math.floor((performance.now() - t0) / 1000 * CPS));
-      if (this.nxm && n >= TXT.length && !this.h2.go && performance.now() - t0 > TXT.length / CPS * 1000 + 900) this.h2.go = true;
-      if (n !== typed) {
-        if (n > typed && typed >= 0 && TXT[n - 1] !== ' ') key();
-        typed = n;
-        tx.textContent = TXT.slice(0, n);
-      }
-      if (cur) cur.style.display = n >= TXT.length ? 'none' : 'inline-block';
-      /* el retol nomes apareix quan el text ja esta escrit */
-      if (hint && !this.nxm && n >= TXT.length) hint.style.opacity = '1';
-    };
-    this.typeRaf = requestAnimationFrame(step);
-  }
-
   /* ---------- la icona respon al punter ---------- */
-
   /* Inclinacio 3D suavitzada mentre el punter es a sobre. Un sol rAF per a
      totes les icones, i nomes corre mentre n'hi ha una d'activa: quiet, zero
      cost. Al mobil i amb moviment reduit no s'activa. */
@@ -3439,235 +1368,27 @@ class Component extends DCLogic {
     this.markTiltRun = run;
   }
 
-  /* ---------- so del vidre: dos impactes encavalcats ---------- */
-
-  /* Dos elements <audio> separats, no un de sol reiniciat: amb un de sol el
-     segon cop talla el primer i el que es guanya en repeticio es perd en cua.
-     El segon entra 1s despres, mes fluix i lleugerament mes lent, que fa
-     l'efecte d'un impacte mes gran i mes lluny. */
-  primeCrash() {
-    if (this.crashA) return;
-    this.crashA = new Audio('media/glass-break.mp3');
-    this.crashB = new Audio('media/glass-break.mp3');
-    this.crashA.preload = 'auto';
-    this.crashB.preload = 'auto';
-    this.crashA.volume = 0.55;
-    this.crashB.volume = 0.32;
-    this.crashB.playbackRate = 0.92;
-  }
-
-  playCrashPair() {
-    /* Chrome no considera l'scroll un gest d'usuari: si encara no ha clicat
-       ni premut cap tecla, aixo no sonara i no ha de petar res. */
-    try {
-      this.primeCrash();
-      this.crashA.currentTime = 0;
-      this.crashA.play().catch(() => {});
-      clearTimeout(this.crashTimer);
-      this.crashTimer = setTimeout(() => {
-        try { this.crashB.currentTime = 0; this.crashB.play().catch(() => {}); } catch (e) {}
-      }, 1000);
-    } catch (err) { /* audio bloquejat: el trencament es queda mut */ }
-  }
-
-  /* ---------- orquestracio per scroll ---------- */
-  heroPhase() {
-    const h = this.h2;
-    if (!h) return 0;
-    const r = h.track.getBoundingClientRect();
-    const den = h.track.offsetHeight - window.innerHeight;
-    const p = this.nxm ? (h.pOut || 0) : Math.max(0, Math.min(1, den > 0 ? -r.top / den : 0));
-    const mp = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
-
-    const a1 = 1 - mp(p, 0.10, 0.26);
-    const tr = mp(p, 0.16, 0.30);
-    const a2 = mp(p, 0.24, 0.34) * (1 - mp(p, 0.52, 0.60));
-    const mm = mp(p, 0.54, 0.90);
-    const pa = mp(p, 0.50, 0.58);
-    const late = mp(p, 0.86, 0.95);
-
-    h.ph1.style.opacity = a1.toFixed(3);
-    /* el video es desenfoca i s'apaga a mesura que es trenca el vidre, i
-       s'atura del tot quan surt de pantalla: no te sentit descodificar
-       fotogrames que ningu veu */
-    const hv = document.getElementById('nx2-hvideo');
-    if (hv) {
-      if (!this.nxm) hv.style.filter = 'brightness(' + (1 - mp(p, 0.14, 0.40) * 0.55).toFixed(2) +
-                        ') blur(' + (mp(p, 0.18, 0.44) * 7).toFixed(1) + 'px)';
-      /* nomes s'atura quan el hero ja no es a pantalla: mentre es vegi,
-         el video segueix sonant encara que la imatge estigui congelada */
-      const ha = document.getElementById('nx2-haudio');
-      const sb = document.getElementById('nx2-so');
-      if (sb) { sb.style.opacity = a1.toFixed(2); sb.style.visibility = a1 < 0.3 ? 'hidden' : 'visible'; }
-      if (a1 < 0.02) {
-        if (!hv.paused) hv.pause();
-        if (ha && !ha.paused) ha.pause();
-      } else if (this.audioArmed) {
-        if (hv.paused && !hv.ended && hv.readyState > 2) hv.play().catch(() => {});
-        if (ha && ha.paused) ha.play().catch(() => {});
-      }
-    }
-    /* El retol el governa initHeroVideo: nomes apareix quan el text ja s'ha
-       acabat d'escriure. Aqui nomes se'n va en començar a baixar. */
-    const hint1 = document.getElementById('nx2-hint1');
-    if (hint1 && p > 0.02) hint1.style.opacity = '0';
-    h.ph1.style.transform = 'translateY(' + (-22 * (1 - a1)).toFixed(1) + 'px)';
-    /* El so dispara un sol cop. El hero es escombrable endavant i enrere, i
-       sense aixo el vidre petaria a cada passada. Es rearma nomes quan tornes
-       clarament amunt, per si vols tornar a veure l'escena. */
-    const crash = !this.nxm || this.audioArmed;
-    if (crash && p > 0.05 && !this.crashA) this.primeCrash();
-    if (crash && tr > 0.18 && !this.crashFired) { this.crashFired = true; this.playCrashPair(); }
-    if (p < 0.10 && this.crashFired) { this.crashFired = false; }
-    h.crack.style.opacity = (Math.sin(tr * Math.PI) * 0.9).toFixed(3);
-    h.shards.style.opacity = (Math.sin(tr * Math.PI) * 0.75).toFixed(3);
-    h.shards.style.transform = 'scale(' + (1 + tr * 0.22).toFixed(3) + ')';
-    h.ph2.style.opacity = a2.toFixed(3);
-    /* la turbina entra amb el titular i se'n va amb ell, un pel mes tard
-       perque no arribi alhora que el text */
-    if (h.hint) h.hint.style.opacity = (a2 * (1 - mp(p, 0.44, 0.52))).toFixed(3);
-    /* Rellevament particules -> text real. Les particules s'apaguen just
-       quan el text de DOM acaba d'entrar, aixi no hi ha ni salt ni doble
-       imatge, i a partir d'aqui el titular es text de veritat. */
-    /* De 0,88-0,945 a 0,70-0,78: amb la finestra antiga et passaves gairebe
-       tot el tram final mirant particules clapejades. Les particules son la
-       TRANSICIO, no l'estat en que et quedes. */
-    const hand = mp(p, 0.70, 0.78);
-    h.echoIn = hand;
-    const echo = document.getElementById('nx2-echo');
-    if (echo) {
-      echo.style.opacity = hand.toFixed(3);
-      h.echoOn = hand > 0.02;
-    }
-    h.pcv.style.opacity = (pa * (1 - hand)).toFixed(3);
-    /* els llamps nomes a la pantalla final, entrant despres del text */
-    const bolts = document.getElementById('nx2-bolts');
-    if (bolts) {
-      const bk = mp(p, 0.78, 0.92) * (1 - mp(p, 0.985, 1));
-      bolts.style.opacity = (this.nxm ? bk * 0.6 : bk).toFixed(3);
-      h.boltsOn = bk > 0.02;
-    }
-    if (h.scrim) h.scrim.style.opacity = (pa * 0.92).toFixed(3);
-    /* L'opacitat va a cada <a>, no al contenidor: una opacitat en un
-       ancestre aïlla el fons i deixa backdrop-filter sense res a desenfocar.
-       Era per aixo que els botons es veien grisos i plans. */
-    /* Els xips entren primer i els botons despres: primer sabent QUE fem,
-       despres l'accio. L'opacitat va a cada element, no al contenidor, que
-       trencaria el backdrop-filter del vidre. */
-    const chipsIn = mp(p, 0.80, 0.89), ctaIn = mp(p, 0.86, 0.94);
-    if (h.chips) for (let i = 0; i < h.chips.children.length; i++) {
-      const c = h.chips.children[i];
-      c.style.opacity = Math.max(0, Math.min(1, (chipsIn - i * 0.05) / 0.85)).toFixed(3);
-      c.style.transform = 'translateY(' + (14 * (1 - chipsIn)).toFixed(1) + 'px)';
-    }
-    for (let i = 0; i < h.cta.children.length; i++) h.cta.children[i].style.opacity = ctaIn.toFixed(3);
-    h.cta.style.pointerEvents = ctaIn > 0.9 ? 'auto' : 'none';
-
-    /* Base baixa a tota la web; puja dins el hero a partir del trencament i
-       torna a la base en sortir-ne, aixi el fons no desapareix mai del tot. */
-    /* Al principi la primera pantalla es la pissarra i prou: una capa opaca
-       tapa el fons de linies fins que comença el trencament. */
-    if (h.opaque) h.opaque.style.opacity = (1 - mp(p, 0.14, 0.30)).toFixed(3);
-    const all = document.getElementById('nx2-lines-all');
-    if (all) {
-      const rel = h.track.getBoundingClientRect();
-      const inHero = rel.bottom > 0 && rel.top < window.innerHeight;
-      const lk = inHero ? (0.20 + mp(p, 0.20, 0.46) * 0.62) : 0.20;
-      all.style.opacity = lk.toFixed(3);
-    }
-    if (h.fb) h.fb.style.opacity = mp(p, 0.20, 0.44).toFixed(3);
-    if (this.morph) this.morph.m = mm;
-    return p;
-  }
-
-  /* Pantalla completa nativa: l'API demana un gest d'usuari, per aixo va en
-     un boto i no automatic. En entrar-hi es desactiva el silenci, que es el
-     motiu pel qual la vols. En sortir es torna a silenciar per no deixar so
-     sonant per la pagina. */
-  initFullscreen() {
-    const btn = document.getElementById('nx2-full');
-    const shell = document.getElementById('nx2-vshell');
-    const v = document.getElementById('nx2-video-el');
-    const label = document.getElementById('nx2-full-label');
-    if (!btn || !shell || !v) return;
-
-    const req = shell.requestFullscreen || shell.webkitRequestFullscreen || shell.msRequestFullscreen;
-    const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
-    const isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
-
-    btn.addEventListener('click', () => {
-      if (isFull()) { if (exit) exit.call(document); return; }
-      if (req) {
-        const r = req.call(shell);
-        if (r && r.catch) r.catch(() => {});
-      } else if (v.webkitEnterFullscreen) {
-        /* iPhone no deixa posar en pantalla completa un contenidor:
-           nomes l'element <video>. Aquest es el cami que hi funciona. */
-        v.muted = false; v.play().catch(() => {}); v.webkitEnterFullscreen(); return;
-      }
-      v.muted = false;
-      v.volume = 1;
-      v.play().catch(() => {});
-    });
-
-    const sync = () => {
-      const f = !!isFull();
-      if (label) label.textContent = f ? 'Salir' : 'Pantalla completa';
-      shell.style.aspectRatio = f ? 'auto' : '16/9';
-      shell.style.height = f ? '100%' : '';
-      if (!f) { v.muted = true; }
-      const sb = document.getElementById('nx2-snd-icon'), sl = document.getElementById('nx2-snd-label');
-      if (sb && sl) { sb.textContent = v.muted ? '▶' : '❚❚'; sl.textContent = v.muted ? 'Activar sonido' : 'Silenciar'; }
+  /* fons de línies de tota la pàgina i remolí de serveis. Al mòbil no hi són:
+     el remolí és un vídeo i les línies no es veien. */
+  initFons() {
+    if (this.nxm) return;
+    const lines = this.initLines('nx2-lines-all');
+    const loop = () => {
+      this.fonsRaf = requestAnimationFrame(loop);
+      if (!this.alive) return;
+      /* mentre la pel·lícula o el remolí tapen la pantalla, les línies no es dibuixen */
+      if (lines && !(this.turb && this.turb.covering) && window.scrollY > 40) lines();
+      if (this.turb) this.turb.draw();
     };
-    ['fullscreenchange', 'webkitfullscreenchange'].forEach((e) => document.addEventListener(e, sync));
-    sync();
-  }
-
-  initHero2Video() {
-    const v = document.getElementById('nx2-video-el');
-    const btn = document.getElementById('nx2-snd');
-    const shell = document.getElementById('nx2-vshell');
-    if (!v || !shell) return;
-    new IntersectionObserver((es) => {
-      es.forEach((en) => {
-        if (en.isIntersecting) { v.play().catch(() => {}); }
-        else if (!v.paused) { v.pause(); if (!v.muted) { v.muted = true; sync(); } }
-      });
-    }, { threshold: 0.35 }).observe(shell);
-    const icon = document.getElementById('nx2-snd-icon');
-    const label = document.getElementById('nx2-snd-label');
-    const sync = () => {
-      if (!icon || !label) return;
-      icon.textContent = v.muted ? '▶' : '❚❚';
-      label.textContent = v.muted ? 'Activar sonido' : 'Silenciar';
-    };
-    if (btn) btn.addEventListener('click', () => {
-      v.muted = !v.muted;
-      if (!v.muted) v.volume = 1;
-      if (v.paused) v.play().catch(() => {});
-      sync();
-    });
-    sync();
+    this.fonsRaf = requestAnimationFrame(loop);
   }
 
   componentWillUnmount() {
     this.alive = false;
-    window.removeEventListener('scroll', this.onScroll);
-    document.removeEventListener('scroll', this.onScroll, true);
-    window.removeEventListener('resize', this.onScroll);
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.smokeRaf) cancelAnimationFrame(this.smokeRaf);
-    if (this.ebRaf) cancelAnimationFrame(this.ebRaf);
-    if (this.h2Raf) cancelAnimationFrame(this.h2Raf);
-    if (this.crashTimer) clearTimeout(this.crashTimer);
-    if (this.echoRaf) cancelAnimationFrame(this.echoRaf);
-    if (this.typeRaf) cancelAnimationFrame(this.typeRaf);
-    if (this.h2TiltRaf) cancelAnimationFrame(this.h2TiltRaf);
-    if (this.cycleIv) clearInterval(this.cycleIv);
-    if (this.videoWatch) clearInterval(this.videoWatch);
+    if (this.fonsRaf) cancelAnimationFrame(this.fonsRaf);
   }
-
-  componentDidUpdate() { this.update(); }
 
   near(el, pad) {
     if (!el) return false;
@@ -3675,166 +1396,8 @@ class Component extends DCLogic {
     return r.bottom > -pad && r.top < window.innerHeight + pad;
   }
 
-  update() {
-    const root = document.getElementById('nx-root');
-    const track = document.getElementById('nx-scroll');
-    const scene = document.getElementById('nx-scene');
-    if (!root || !track || !scene) return;
-    if (!this.near(track, 200)) return;
-
-    const accent = this.props.accent || '#2E8BFF';
-    root.style.setProperty('--nx-accent', accent);
-
-    const R = this.props.helixRadius ?? 330;
-    const STEP_A = this.props.angleStep ?? 64;
-    const unfold = this.props.unfoldToGrid !== false;
-    const showLinks = this.props.showConnections !== false;
-
-    const cards = scene.querySelectorAll('[data-card]');
-    const N = cards.length;
-    const vh = window.innerHeight;
-    const vw = window.innerWidth;
-
-    const rect = track.getBoundingClientRect();
-    const span = Math.max(rect.height - vh, 1);
-    let p = Math.min(Math.max(-rect.top / span, 0), 1);
-    if (this.reduced || document.documentElement.classList.contains('nx-turb')) p = 1;
-
-    const UF = unfold ? 0.54 : 1.0001;
-    const travel = Math.min(p / UF, 1);
-    let u = unfold ? Math.min(Math.max((p - UF) / ((1 - UF) * 0.62), 0), 1) : 0;
-    u = u * u * (3 - 2 * u);
-    this.gridU = u;
-
-    const k = Math.min(Math.max(Math.min(vw / 1560, vh / 940), 0.46), 1.1);
-    scene.style.transform = 'scale(' + k + ')';
-    scene.style.transformStyle = 'preserve-3d';
-
-    const STEP_Y = 168;
-    const pos = travel * (N - 1);
-    const active = Math.round(pos);
-    const colW = 500, rowH = 372;
-
-    cards.forEach((card) => {
-      const i = Number(card.dataset.index);
-      const d = i - pos;
-      const angle = d * STEP_A;
-      const rad = angle * Math.PI / 180;
-      const cos = Math.cos(rad);
-      const front = Math.max(cos, 0);
-
-      const row = i < 3 ? 0 : 1;
-      const col = i < 3 ? i : i - 3;
-      const inRow = row === 0 ? 3 : 2;
-      const gx = (col - (inRow - 1) / 2) * colW;
-      const gy = (row - 0.5) * rowH + 24;
-
-      // grid focus: the hovered card eases to the centre and grows
-      const grid = u > 0.5;
-      this.focusMap = this.focusMap || {};
-      const tgt = (grid && this.gridFocus === i) ? 1 : 0;
-      let f = (this.focusMap[i] || 0);
-      f += (tgt - f) * 0.3;
-      if (f < 0.001) f = 0;
-      this.focusMap[i] = f;
-
-      const x = gx * u * (1 - f);
-      const y = (d * STEP_Y * (1 - u) + gy * u) * (1 - f) + 16 * f;
-      const a = angle * (1 - u);
-      const z = R * (1 - u);
-      const s = (1 - 0.08 * u) * (1 + 0.34 * f);
-
-      card.style.transform = 'translate(-50%, -50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotateY(' + a + 'deg) translateZ(' + z + 'px) scale(' + s.toFixed(3) + ')';
-
-      const vFade = Math.min(Math.max(1 - Math.abs(d) / 3.1, 0.05), 1);
-      const helixOp = (0.07 + 0.93 * Math.pow(front, 1.5)) * vFade;
-      const dimOthers = grid && this.gridFocus != null && this.gridFocus !== i ? 0.68 : 0;
-      card.style.opacity = String((helixOp * (1 - u) + 1 * u) * (1 - dimOthers));
-      const blur = (1 - front) * 5.5 * (1 - u);
-      card.style.filter = blur > 0.06 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-      card.style.zIndex = String(600 + Math.round(cos * 180 - Math.abs(d) * 4 + f * 500));
-
-      const isActive = i === active && u < 0.5;
-      if (grid) {
-        card.style.height = '312px';
-        card.style.background = 'linear-gradient(160deg, rgba(17, 28, 49, 0.78), rgba(7, 12, 22, 0.82))';
-        card.style.backdropFilter = 'blur(8px)';
-        card.style.webkitBackdropFilter = 'blur(8px)';
-        // branding blues with a neon edge and real relief
-        card.style.borderColor = 'rgba(140, 210, 255, ' + (0.5 + f * 0.5).toFixed(2) + ')';
-        card.style.boxShadow = '0 0 0 1px rgba(93, 227, 255, ' + (0.35 + f * 0.55).toFixed(2) + '), 0 0 ' + Math.round(18 + f * 30) + 'px rgba(46, 139, 255, ' + (0.35 + f * 0.4).toFixed(2) + '), 0 ' + Math.round(24 + f * 24) + 'px ' + Math.round(56 + f * 40) + 'px -22px rgba(4, 12, 30, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.28)';
-      } else {
-        card.style.height = '';
-        card.style.background = '';
-        card.style.backdropFilter = '';
-        card.style.webkitBackdropFilter = '';
-        card.style.borderColor = isActive ? accent : 'rgba(255,255,255,0.13)';
-        card.style.boxShadow = isActive
-          ? '0 0 0 1px ' + accent + ', 0 30px 90px -30px rgba(46,139,255,0.55)'
-          : 'none';
-      }
-      card.style.pointerEvents = (u > 0.85 || isActive) ? 'auto' : 'none';
-
-      const wm = this.watermarks && this.watermarks[i];
-      if (wm) wm.style.color = 'rgba(93, 227, 255, ' + (0.13 * (1 - u) + u * (0.15 + f * 0.12)).toFixed(3) + ')';
-
-      const r = Math.min(Math.max(1 - Math.abs(d) / 0.62, 0), 1);
-      const desc = card.querySelector('[data-desc]');
-      if (desc) {
-        desc.style.opacity = String(Math.max(r * (1 - u), 0.85 * u));
-        desc.style.transition = 'opacity 320ms cubic-bezier(0.16,1,0.3,1)';
-      }
-      const list = card.querySelector('[data-list]');
-      if (list) {
-        const open = r * (1 - u);
-        list.style.opacity = String(open);
-        list.style.maxHeight = (open * 210) + 'px';
-        list.style.transform = 'translateY(' + ((1 - open) * 10) + 'px)';
-        list.style.transition = 'opacity 340ms cubic-bezier(0.16,1,0.3,1), max-height 420ms cubic-bezier(0.16,1,0.3,1), transform 340ms cubic-bezier(0.16,1,0.3,1)';
-      }
-      const link = card.querySelector('[data-link]');
-      if (link) {
-        const lateral = Math.abs(Math.sin(rad));
-        link.style.opacity = showLinks ? String((1 - u) * vFade * (0.12 + 0.72 * lateral)) : '0';
-        link.style.width = R + 'px';
-        link.style.setProperty('--nx-trace', R + 'px');
-        link.style.height = isActive ? '2px' : '1px';
-      }
-    });
-
-    /* Electric Border: nomes a la graella de serveis desplegada, i nomes a la
-       targeta enfocada. Fora de la graella, al mobil o amb moviment reduit,
-       s'atura del tot i no queda cap rAF viu. */
-    const ebOn = u > 0.5 && !this.reduced && window.innerWidth > 900 && this.gridFocus != null;
-    if (ebOn) {
-      const target = scene.querySelector('[data-card][data-index="' + this.gridFocus + '"]');
-      this.ebApply(target, this.gridFocus);
-    } else if (this.ebIndex != null) {
-      this.ebStop();
-    }
-
-    const core = document.getElementById('nx-core');
-    if (core) {
-      core.style.opacity = String(1 - u);
-      core.style.transform = 'translateX(-1px) scaleY(' + (1 - 0.15 * u) + ')';
-    }
-    const gridTitle = document.getElementById('nx-gridtitle');
-    if (gridTitle) {
-      gridTitle.style.opacity = String(Math.max(0, (u - 0.45) / 0.55));
-      gridTitle.style.transform = 'translateY(' + (1 - u) * 16 + 'px)';
-    }
-    const lvl = document.getElementById('nx-hud-level');
-    const bar = document.getElementById('nx-hud-bar');
-    const nm = document.getElementById('nx-hud-name');
-    const hint = document.getElementById('nx-hint-text');
-    this.applyPalette(u);
-    if (lvl) { lvl.textContent = u > 0.5 ? '' : String(active + 1).padStart(2, '0') + ' / 05'; lvl.style.opacity = u > 0.5 ? '0' : '1'; }
-    if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
-    if (nm) nm.textContent = u > 0.5 ? 'Nuestros servicios' : this.names[active];
-    if (hint) { hint.textContent = u > 0.5 ? 'Selecciona un módulo' : ''; hint.parentElement.style.opacity = u > 0.5 ? '1' : '0'; }
-  }
-
   renderVals() { return {}; }
+
 }
 </script>
 </body>

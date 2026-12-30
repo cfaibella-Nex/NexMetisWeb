@@ -64,7 +64,7 @@
       dTag.textContent = c.tag; dTitle.textContent = c.title; dDesc.textContent = c.desc;
       dImg.className = c.full ? '' : 'cover';
       dImg.src = c.full || c.img;
-      if (c.href) { dVisit.href = c.href; dVisit.hidden = false; dVisit.textContent = c.full ? 'Visitar la web' : 'Ver el proyecto'; }
+      if (c.href) { dVisit.href = c.href; dVisit.hidden = false; dVisit.textContent = document.documentElement.lang === 'ca' ? (c.full ? 'Visitar la web' : 'Veure el projecte') : (c.full ? 'Visitar la web' : 'Ver el proyecto'); }
       else dVisit.hidden = true;
       opened = i;
       if (dImg.complete) runScroll(); else dImg.onload = runScroll;

@@ -4,6 +4,7 @@
    pot tornar a pintar la capçalera. El fan servir index, servicios i proyectos. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var CA = document.documentElement.lang === 'ca';
   var isOpen = function () { var b = $('nx-mbtn'); return !!b && b.getAttribute('aria-expanded') === 'true'; };
   var links = function () { var m = $('nx-mmenu'); return m ? [].slice.call(m.querySelectorAll('a')) : []; };
   function open() {
@@ -12,7 +13,7 @@
     m.hidden = false;
     requestAnimationFrame(function () { m.classList.add('on'); });
     b.setAttribute('aria-expanded', 'true');
-    b.setAttribute('aria-label', 'Cerrar menú');
+    b.setAttribute('aria-label', CA ? 'Tancar el menú' : 'Cerrar menú');
     document.documentElement.classList.add('nx-mm-open');
     var l = links(); if (l[0]) l[0].focus();
   }
@@ -21,7 +22,7 @@
     if (!b || !m) return;
     m.classList.remove('on');
     b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('aria-label', 'Abrir menú');
+    b.setAttribute('aria-label', CA ? 'Obrir el menú' : 'Abrir menú');
     document.documentElement.classList.remove('nx-mm-open');
     setTimeout(function () { if (!isOpen()) m.hidden = true; }, 320);
     if (back) b.focus();
