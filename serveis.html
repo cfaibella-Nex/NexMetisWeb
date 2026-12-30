@@ -97,6 +97,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400..700&display=swap">
 <link rel="stylesheet" href="nx-base.css">
 <link rel="stylesheet" href="nx-llum.css">
+<link rel="stylesheet" href="nx-flor.css?v=1">
 <style>
   /* ===== Serveis · la llum arriba embolicada i es va ordenant servei a servei ===== */
   .intro { min-height: 88vh; min-height: 88svh; display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 9fr); gap: 30px 60px; align-items: end; align-content: end; padding: 0 0 clamp(60px, 10vh, 110px); }
@@ -123,63 +124,9 @@
   .rz-h:hover::after { transform: scale(1.08); }
   .rz-h:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
   .rz-l { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 40px 0 0; font-size: 17px; color: var(--text); } .rz-l b { color: #fff; }
-  .mini { position: absolute; inset: 0 28px 0 0; overflow: hidden; border-radius: 14px; background: #FFFDF7; color: #2B1430; font-family: var(--sans); }
-  .mini .mn { display: flex; justify-content: space-between; align-items: center; padding: 20px 34px; font-size: 15px; }
-  .mini .mn b { font-family: var(--serif); font-size: 24px; } .mini .mn span { display: flex; gap: 26px; } .mini .mn i { display: none; width: 22px; height: 9px; border-block: 2px solid #2B1430; }
-  .mini .mh { position: absolute; left: 34px; top: 104px; width: 43%; }
-  .mini .mh p { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 6cqw, 70px); line-height: .98; letter-spacing: -.02em; }
-  .mini .mh small { display: block; margin-top: 16px; font-size: 17px; line-height: 1.45; max-width: 30ch; }
-  .mini .mb { position: absolute; left: 34px; bottom: 34px; display: flex; gap: 10px; }
-  .mini .mb span { padding: 13px 20px; font-weight: 600; font-size: 15px; background: #2B1430; color: #FFFDF7; border-radius: 40px; white-space: nowrap; } .mini .mb span + span { background: #F6C7CF; color: #2B1430; }
-  .mini .fl { position: absolute; right: 0; top: 74px; bottom: 0; width: 50%; display: grid; gap: 6px; grid-template-columns: 1fr 1fr; grid-template-rows: 1.55fr 1fr; }
-  .mini .fl > div { position: relative; overflow: hidden; } .mini .fl > div:nth-child(1) { grid-column: 1 / -1; } .mini .fl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .mini .fl > div:nth-child(2) img { object-position: 100% 40%; } .mini .fl > div:nth-child(3) img { object-position: 34% 50%; }
-  .mini .fl em { position: absolute; left: 0; bottom: 0; padding: 7px 12px 6px; background: #FFFDF7; font-style: normal; font-size: 15px; font-weight: 600; }
-  @container mini (max-width: 760px) {
-    .mini .mn span { display: none; } .mini .mn i { display: block; }
-    .mini .mh { width: 46%; top: 92px; } .mini .mh p { font-size: 38px; } .mini .mb { flex-direction: column; } .mini .mb span { text-align: center; }
-  }
-  @container mini (max-width: 500px) {
-    .mini .mn { padding: 16px 18px; } .mini .mn b { font-size: 20px; }
-    .mini .fl { left: 0; right: 0; width: auto; top: 58px; bottom: auto; height: 214px; gap: 4px; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; } .mini .fl > div:nth-child(1) { grid-column: 1; grid-row: 1 / -1; }
-    .mini .fl em { font-size: 13px; padding: 5px 9px 4px; }
-    .mini .mh { left: 18px; right: 18px; width: auto; top: 292px; } .mini .mh p { font-size: 32px; } .mini .mh small { font-size: 15px; margin-top: 8px; }
-    .mini .mb { left: 0; right: 0; bottom: 0; flex-direction: row; gap: 0; } .mini .mb span { flex: 1; border-radius: 0; padding: 17px 6px; }
-  }
+  .rz .flo { position: absolute; inset: 0 28px 0 0; border-radius: 14px; }
 
   .rz-b, .t-m { display: none; }
-
-  /* 2 · notes escampades: les que marques es posen rectes i passen al pla */
-  .con-g { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 10fr); gap: 70px; align-items: start; margin-top: 74px; }
-  .con fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .con legend, .plan h3 { padding: 0; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.05; }
-  .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; padding-top: 34px; }
-  .nt { position: relative; display: block; cursor: pointer; transform: rotate(var(--g, 0deg)) translate(var(--dx, 0), var(--dy, 0)); transition: transform 520ms var(--ease); }
-  .nt:nth-child(1) { --g: -5deg; --dx: 6px; } .nt:nth-child(2) { --g: 4deg; --dy: 12px; } .nt:nth-child(3) { --g: 3deg; --dy: 6px; } .nt:nth-child(4) { --g: -4deg; --dx: -10px; --dy: 20px; } .nt:nth-child(5) { --g: -3deg; --dy: 6px; } .nt:nth-child(6) { --g: 6deg; --dx: -6px; --dy: 22px; }
-  .nt:hover { transform: rotate(calc(var(--g) * .4)) translate(var(--dx, 0), var(--dy, 0)); }
-  .nt:has(input:checked) { transform: none; }
-  .nt input { position: absolute; z-index: 2; right: 16px; bottom: 16px; width: 32px; height: 32px; margin: 0; appearance: none; border: 2px solid #12202F; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; }
-  .nt input:checked { background: #1050C4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 24px no-repeat; border-color: #1050C4; }
-  .nt input:focus-visible { outline: 3px solid #1050C4; outline-offset: 3px; }
-  .nt .in { display: flex; flex-direction: column; min-height: 172px; padding: 22px 24px 58px; color: #12202F; background: #fff; border-radius: 6px; font-size: 21px; line-height: 1.24; font-weight: 500; box-shadow: 0 22px 50px rgba(1,6,14,.45); transition: box-shadow 400ms var(--ease); }
-  .nt { color: #12202F; } .nt:has(input:checked) .in { box-shadow: 0 0 0 3px #7FD4FF, 0 0 50px rgba(80,180,255,.75); }
-  .nt small { display: block; margin: -22px -24px 16px; padding: 9px 24px; font-size: 15px; font-weight: 500; }
-  .nt.pap .in { background: repeating-linear-gradient(#FFFDF2 0 35px, #BFD3E6 35px 36px); font-family: var(--serif); font-size: 27px; line-height: 36px; font-optical-sizing: none; font-variation-settings: 'opsz' 14; padding-top: 0; } .nt.pap .tx { margin-top: 36px; }
-  .nt.xl .in { background: linear-gradient(#D5DEE8,#D5DEE8) 0 88px / 100% 1px no-repeat, linear-gradient(#D5DEE8,#D5DEE8) 0 130px / 100% 1px no-repeat, #fff; } .nt.xl small { background: #1E7145; color: #fff; border-radius: 6px 6px 0 0; }
-  .nt.chat .in { background: #CDF3D3; border-radius: 26px 26px 26px 4px; }
-  .nt.web .in { background: #DFE7F0; } .nt.web small { background: #C2CEDC; color: #24364A; border-radius: 6px 6px 0 0; }
-  .nt.inf .in { background: #FFF; } .nt.inf small { color: #4A5B6E; padding-bottom: 0; margin-bottom: 8px; }
-  .nt.post .in { background: #FFDB57; border-radius: 2px 2px 26px 2px; }
-
-  .plan { position: sticky; top: 110px; }
-  .plan h3 { margin-bottom: 10px; }
-  .ph { padding: 22px 0 0; }
-  .ph h4 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; font-weight: 500; color: #9BE2FF; letter-spacing: -.01em; }
-  .ph ul { list-style: none; margin: 0; padding: 0; }
-  .ph li { display: grid; grid-template-rows: 0fr; opacity: 0; font-size: 20px; font-weight: 500; line-height: 1.38; color: #fff; transition: grid-template-rows 460ms var(--ease), opacity 320ms var(--ease); }
-  .ph li > span { overflow: hidden; min-height: 0; } .ph li > span > i { display: block; font-style: normal; padding-bottom: 8px; }
-  .ph li.on { grid-template-rows: 1fr; opacity: 1; }
-  .ph .no { display: none; margin: 0; font-size: 18px; line-height: 1.5; color: var(--text); } .ph.empty .no { display: block; } .ph.empty ul { display: none; }
-  .plan small { display: block; margin-top: 18px; max-width: 44ch; font-size: 16px; line-height: 1.5; color: var(--text); }
 
   /* 3 · la llum, ja ordenada, porta la sol·licitud d'un pas al següent */
   .row { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: baseline; margin: 80px 0 0; font-size: clamp(30px, 3.3vw, 52px); line-height: 1.15; }
@@ -192,187 +139,75 @@
   .flow li.on::before { background: #F2FBFF; box-shadow: 0 0 0 7px rgba(127,212,255,.28), 0 0 46px 10px rgba(80,180,255,.9); }
   .flow b { display: block; font-size: clamp(24px, 2vw, 31px); line-height: 1.08; letter-spacing: -.025em; color: var(--text); transition: color 300ms; } .flow li.on b { color: #fff; }
   .flow .det { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--text); clip-path: inset(0 0 100% 0); opacity: 0; transition: clip-path 520ms var(--ease), opacity 300ms; } .flow li.on .det { clip-path: inset(0); opacity: 1; }
-  .peu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: 30px; }
+  .peu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 60px; margin-top: 44px; } .peu p { margin: 0; max-width: 44ch; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.46; color: var(--text); }
 
-  /* 3 i 4 · dos serveis, una sola franja de llum. Les files dels dos panells comparteixen graella
-     perquè la llum caigui sempre al mateix lloc quan es canvia de l'un a l'altre */
   .aut { position: relative; } .anc { position: absolute; top: 0; }
-  .pes { position: relative; padding-right: 64px; } .pes [role=tablist] { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 44px; align-items: end; }
-  .pes [role=tab] { position: relative; padding: 0 0 24px; border: 0; background: none; color: #93B4D6; text-align: left; font-size: clamp(27px, 3.45vw, 50px); line-height: 1; cursor: pointer; transition: color 300ms; } .pes [role=tab]:hover, .pes [aria-selected=true] { color: #fff; }
-  .pes [role=tab]::before, .pes [role=tab]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #9BE2FF; } .pes [role=tab]::before { opacity: .28; } .pes [role=tab]::after { transform: scaleX(0); transform-origin: 0 50%; }
-  .pes [aria-selected=true]::after { transform: none; } .pes.va [aria-selected=true]::after { animation: nxa-fill 10.5s linear both paused; } .pes.va.vis [aria-selected=true]::after { animation-play-state: running; }
-  .pes [role=tab]:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
-  .pes .nxa-pp { position: absolute; right: -8px; bottom: -21px; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; color: #9BE2FF; cursor: pointer; border-radius: 50%; } .pes .nxa-pp:focus-visible { outline: 3px solid var(--focus); }
-  .js .pans { display: grid; grid-template-columns: minmax(0, 1fr); } .js .pan { display: contents; } .js .pan > * { grid-column: 1; visibility: hidden; opacity: 0; transition: opacity 260ms ease, visibility 0s 260ms; } .js .pan.on > * { visibility: visible; opacity: 1; transition: opacity 420ms ease 160ms, visibility 0s 160ms; }
-  .js .pan > .lead { grid-row: 1; } .js .pan > .row { grid-row: 2; } .js .pan > .flow { grid-row: 3; } .js .pan > .peu { grid-row: 4; } html:not(.js) .pan + .pan { margin-top: 90px; }
-  .pan > .lead { margin-top: 34px; max-width: 62ch; } .pan > .row { margin-top: 48px; } .pan > .flow { margin-top: 104px; } .row .llarg { width: 10.4em; max-width: 100%; }
-  .flow .det { min-height: 3em; }
-  html:not(.js) .flow .det { clip-path: none; opacity: 1; }
+  .flow .det { min-height: 3em; } html:not(.js) .flow .det { clip-path: none; opacity: 1; }
 
   @media (max-width: 960px) {
-    .intro, .cap2, .web-h, .con-g { grid-template-columns: minmax(0, 1fr); gap: 26px; } .intro { min-height: 0; padding: 46vh 0 50px; }
+    .intro, .cap2, .web-h { grid-template-columns: minmax(0, 1fr); gap: 26px; } .intro { min-height: 0; padding: 46vh 0 50px; }
     .wide { width: calc(100% - 40px); } .svc { padding: 100px 0 50px; } .web-h { margin-bottom: 44px; } .web-h h2 { font-size: 58px; }
-    .rz-h, .rz::before { display: none; } .mini { right: 0; } .rz { height: calc(560px * var(--s, 1)); overflow: hidden; border-radius: 14px; } .rz-in { width: var(--vw, 100%); height: 560px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
+    .rz-h, .rz::before { display: none; } .rz .flo { right: 0; } .rz { height: calc(560px * var(--s, 1)); overflow: hidden; border-radius: 14px; } .rz-in { width: var(--vw, 100%); height: 560px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
     .rz-b { display: flex; gap: 8px; margin: 0 0 14px; } .rz-b button { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 48px; text-align: center; font-size: 16px; font-weight: 600; color: #fff; background: #0F2A48; border-radius: 999px; } .rz-b button[aria-pressed=true] { background: #FDFAF5; color: #071423; } .rz-b button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
     .rz-l { margin-top: 16px; } .t-d { display: none; } .t-m { display: inline !important; }
-    .con-g { margin-top: 44px; gap: 60px; } .notes { gap: 18px 12px; padding-top: 22px; } .nt .in { font-size: 17px; min-height: 178px; padding: 18px 16px 56px; } .nt small { margin: -18px -16px 12px; padding: 8px 16px; font-size: 14px; } .nt.pap .in { font-size: 21px; line-height: 30px; background: repeating-linear-gradient(#FFFDF2 0 29px, #BFD3E6 29px 30px); padding-top: 0; } .nt.pap .tx { margin-top: 30px; }
-    .plan { position: static; }
     .row { margin-top: 50px; } .row .btn { margin-left: 0; }
     .flow { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 60px; } .flow li { min-height: 156px; padding: 0 0 24px calc(6.2vw + 22px); } .flow li::before { left: calc(6.2vw - 35px); top: 0; } .flow b { font-size: 26px; }
   }
-  @media (prefers-reduced-motion: reduce) { .nt, .ph li, .flow *, .flow li::before, .js .pan > * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .flow *, .flow li::before { transition: none !important; } }
 
-  /* 5 · jeorfa i NexMetis: una sola pel·lícula en una línia de temps de dues pistes.
-     El seu món (negre, vermell de tall, Mona Sans) passa al nostre (blau, llum) quan entra la web. */
-  @font-face { font-family: 'Mona Sans'; src: url(assets/mona-sans.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
-  .mkt { --cut: #FF3A24; --jk: #121614; --log: #C5C8C1; --mona: 'Mona Sans', var(--sans); }
-  /* el ganxo: les seves peces reals. A la dreta del tall, en brut i aturades; a l'esquerra, muntades i en marxa */
-  .mkt.svc { padding-top: 0; margin-top: clamp(70px, 11vh, 120px); }
-  .ganx { --g: 24%; position: relative; height: clamp(560px, 88vh, 860px); overflow: hidden; background: var(--jk); color: #fff; font-family: var(--mona); cursor: ew-resize; touch-action: pan-y; opacity: .996; }
-  .gx-m { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr .82fr 1.34fr 1fr .94fr; gap: 4px; } .gx-m > div { overflow: hidden; min-width: 0; } .gx-m img, .gx-m video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.09); transition: transform 2600ms cubic-bezier(.16,1,.3,1); } .gx-m .on > * { transform: none; } .gx-m > div:nth-child(2) > *, .gx-m > div:nth-child(2).on > * { transform: scale(1.27); transform-origin: 50% 100%; }
-  .gx-g { position: absolute; inset: 0 0 0 var(--g); -webkit-backdrop-filter: grayscale(1) contrast(.86) brightness(.62); backdrop-filter: grayscale(1) contrast(.86) brightness(.62); }
-  .gx-v { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,13,12,.86) 0, rgba(10,13,12,.5) 17%, rgba(10,13,12,0) 36%), linear-gradient(0deg, rgba(10,13,12,.92) 0, rgba(10,13,12,.66) 26%, rgba(10,13,12,0) 62%); }
-  .gx-t { position: absolute; top: 0; bottom: 0; left: var(--g); width: 3px; margin-left: -1.5px; background: var(--cut); } .gx-t i { position: absolute; left: 50%; top: 46%; width: 48px; height: 44px; margin-left: -24px; border-radius: 3px; background: var(--cut) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath fill='%23fff' d='M20 15v14l-8-7zM28 15v14l8-7z'/%3E%3C/svg%3E"); }
-  .gx-c { position: absolute; inset: 0; margin-inline: auto; display: flex; flex-direction: column; justify-content: space-between; padding-block: 44px 46px; box-sizing: border-box; pointer-events: none; }
-  .gx-h { display: flex; justify-content: space-between; align-items: center; gap: 30px; } .mkt h2 { font-size: clamp(34px, 3.8vw, 60px); line-height: 1; } .gx-h p { margin: 0; display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 500; } .gx-h .jof { width: 78px; height: auto; display: block; overflow: visible; } .gx-h .p1, .gx-h .p2 { transition: transform 420ms cubic-bezier(.16,1,.3,1); } .gx-h .talla .p1 { transform: translate(-3px, -7px); } .gx-h .talla .p2 { transform: translate(3px, 7px); }
-  .gx-b { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; } .gx-x { position: relative; margin: 0; font-size: clamp(54px, 7.4vw, 134px); line-height: .92; white-space: nowrap; } .gx-x span { display: block; } .gx-x .gr { position: absolute; left: 0; top: 0; } .gx-x .gr { clip-path: inset(-10% calc(100% - var(--gt, 0px)) -10% -10%); } .gx-x .fi { clip-path: inset(-10% -40% -10% var(--gt, 0px)); }
-  .gx-b ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 20px; width: 250px; flex: none; font-size: 17px; line-height: 1.35; } .gx-b li b { display: block; font-size: clamp(34px, 3.5vw, 58px); line-height: 1.02; font-weight: 750; font-stretch: 108%; letter-spacing: -.02em; color: #8FCDEC; }
-  .gx-p { all: unset; box-sizing: border-box; position: absolute; z-index: 3; right: 18px; bottom: 14px; width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; color: #fff; border-radius: 3px; } .gx-p:focus-visible { outline: 3px solid #fff; } .gx-p svg { width: 22px; height: 22px; }
-  .gx-l { margin: clamp(54px, 9vh, 90px) 0 0; max-width: 24em; font-size: clamp(28px, 3vw, 46px); line-height: 1.12; color: #fff; }
-  .fm-w { margin-top: 54px; } .film { --c: 0%; position: relative; }
-  .fm { position: relative; height: clamp(400px, 60vh, 620px); container-type: size; overflow: hidden; background: var(--jk); color: #fff; border-radius: 6px 6px 0 0; font-family: var(--mona); --px: 8cqw; --pw: min(47cqh, 31cqw); }
-  .fm > * { position: absolute; margin: 0; } .fm p { margin: 0; } .fm img { display: block; object-fit: cover; }
-  .fm-n { inset: 0; background: radial-gradient(90% 120% at 72% 50%, #15528F 0%, #0B2A4C 46%, #071423 100%); opacity: 0; transition: opacity 900ms ease; }
-  .fi { font-weight: 200; font-stretch: 108%; letter-spacing: -.01em; } .gr { font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
-  /* la foto és sempre la mateixa: es retalla fins a ser cel·la del calendari o pantalla del mòbil */
-  .fo { inset: 0; overflow: hidden; clip-path: inset(0 round 0px); transition: clip-path 900ms cubic-bezier(.65,0,.2,1); }
-  .fo img { position: absolute; inset: 0; width: 100%; height: 100%; } .fo .br { filter: grayscale(.78) contrast(.8) brightness(.78); transform: rotate(-1.6deg) scale(1.06); }
-  .fo .mu { clip-path: inset(0 0 0 var(--c)); } .fo u { position: absolute; inset: 0; background: linear-gradient(80deg, rgba(12,15,14,.86) 8%, rgba(12,15,14,.5) 46%, rgba(12,15,14,0) 78%); transition: opacity 600ms ease; }
-  .idea { left: 6cqw; bottom: 11cqh; width: min(62cqw, 760px); } .idea p { line-height: 1.04; transition: opacity 500ms ease, transform 700ms var(--ease); }
-  .idea .fi { font-size: clamp(26px, 8cqh, 46px); } .idea s { text-decoration: none; background: linear-gradient(var(--cut), var(--cut)) 0 58% / 0 4px no-repeat; transition: background-size 500ms ease; } .idea .gr { margin-top: 3cqh; font-size: clamp(34px, 12.4cqh, 72px); }
-  .cal { inset: 0; padding: 9cqh 6cqw 0; box-sizing: border-box; opacity: 0; transition: opacity 500ms ease; } .cal > p { font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; font-size: clamp(24px, 8cqh, 44px); line-height: 1; }
-  .cal ol { list-style: none; margin: 5cqh 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.2cqw; } .cal li { position: relative; border-top: 1px solid rgba(255,255,255,.35); padding-top: 1.6cqh; min-height: 66cqh; }
-  .cal b { display: block; font-size: 17px; font-weight: 600; line-height: 24px; } .cal li span { display: block; margin-top: 1.4cqh; height: 46cqh; border-radius: 4px; background: var(--f) var(--fx, 50%) 50% / auto 118%; } .cal i { display: block; margin-top: 1.6cqh; font-style: normal; font-size: 15px; line-height: 1.3; }
-  .cal li span:not(.hoy), .cal i { transform: translateY(14px); opacity: 0; transition: opacity 500ms ease, transform 600ms var(--ease); }
-  .tit { left: 6cqw; bottom: 9cqh; font-size: clamp(42px, min(19cqh, 11.4cqw), 118px); line-height: .94; white-space: nowrap; opacity: 0; transition: opacity 350ms ease; } .fm .tit { inset: auto 0 0 0; padding: 0 0 9cqh 6cqw; }
-  .tit.fi { clip-path: inset(-10% calc(100% - var(--c)) 0 0); } .tit.gr { clip-path: inset(-10% 0 0 var(--c)); }
-  .tall { top: 0; bottom: 0; left: var(--c); width: 3px; margin-left: -1.5px; background: var(--cut); opacity: 0; transition: opacity 300ms ease; }
-  .tall i { position: absolute; left: 50%; top: 40%; width: 48px; height: 44px; margin-left: -24px; border-radius: 3px; background: var(--cut) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath fill='%23fff' d='M20 15v14l-8-7zM28 15v14l8-7z'/%3E%3C/svg%3E"); }
-  .mob { left: var(--px); top: 5cqh; width: var(--pw); height: 90cqh; box-sizing: border-box; border: 7px solid #05070B; border-radius: 34px; box-shadow: 0 0 0 1px rgba(160,220,255,.45), 0 0 70px rgba(80,180,255,.35); opacity: 0; transition: opacity 400ms ease; background: linear-gradient(180deg, rgba(6,10,14,.6), rgba(6,10,14,0) 26%, rgba(6,10,14,0) 44%, rgba(6,10,14,.84) 82%); }
-  .mob > * { position: absolute; left: 16px; right: 16px; } .mob .pr { top: 14px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.4); overflow: hidden; } .mob .pr i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; } .mob b { top: 26px; font-size: 14px; font-weight: 650; }
-  .mob p { bottom: 82px; font-size: clamp(20px, 5.4cqh, 29px); font-weight: 800; font-stretch: 108%; line-height: 1.04; letter-spacing: -.02em; } .mob em { bottom: 18px; padding: 13px; text-align: center; font-style: normal; font-size: 16px; font-weight: 700; line-height: 1.2; background: #fff; color: var(--jk); border-radius: 3px; }
-  .raig { left: calc(var(--px) + var(--pw) - 4px); right: 40cqw; bottom: calc(5cqh + 38px); height: 4px; border-radius: 4px; background: #EAFBFF; box-shadow: 0 0 14px 3px #7FD4FF, 0 0 60px 12px rgba(60,160,255,.8); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
-  .pag { left: calc(var(--px) + var(--pw) + 7cqw); right: 5cqw; top: 10cqh; bottom: 10cqh; border-radius: 10px; overflow: hidden; background: #FFFDF7; color: #2B1430; font-family: var(--sans); box-shadow: 0 0 0 1px rgba(160,220,255,.5), 0 0 90px rgba(80,180,255,.4); clip-path: inset(0 100% 0 0 round 10px); transition: clip-path 800ms cubic-bezier(.65,0,.2,1); container-type: inline-size; }
-  .pn { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; gap: 24px; align-items: center; padding: 17px 28px; font-size: 15px; } .pn b { margin-right: auto; font-family: var(--serif); font-size: 22px; }
-  .pag > img { position: absolute; left: 48%; top: 62px; width: 52%; height: calc(100% - 62px); } .pt { position: absolute; left: 28px; bottom: 28px; width: calc(48% - 48px); } .pt p { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 8.4cqw, 66px); line-height: .96; letter-spacing: -.03em; font-optical-sizing: none; font-variation-settings: 'opsz' 18; } .pt small { display: block; margin: 12px 0 18px; font-size: 16px; line-height: 1.4; } .pt em { display: inline-block; padding: 13px 24px; font-style: normal; font-size: 16px; font-weight: 600; background: #2B1430; color: #FFFDF7; border-radius: 40px; }
-  .av { box-sizing: border-box; width: min(340px, 40cqw); padding: 15px 20px 16px; font: 500 16px/1.4 var(--sans); color: #0E1C2E; background: #fff; border-radius: 14px; box-shadow: 0 18px 60px rgba(1,6,14,.55); opacity: 0; transform: translateY(26px); transition: opacity 400ms ease, transform 700ms cubic-bezier(.22,1,.36,1); } .av b { display: block; font-weight: 700; }
-  .fm .a1 { right: 2.4cqw; top: 22cqh; border-left: 0; background: #DDF3FF; } .fm .a2 { right: 7cqw; bottom: 5cqh; }
-  /* escenes */
-  .film[data-e="1"] .fo u, .film[data-e="1"] .idea p { opacity: 1; } .film:not([data-e="1"]) .fo u { opacity: 0; } .film:not([data-e="1"]) .idea p { opacity: 0; } .film[data-e="1"] .idea .gr { transition-delay: 1700ms; } .film[data-e="1"] .idea s { background-size: 100% 4px; transition-delay: 1000ms; } .film:not([data-e="1"]) .idea .gr { transform: translateY(18px); }
-  .film[data-e="2"] .cal, .film[data-e="2"] .cal li span, .film[data-e="2"] .cal i { opacity: 1; transform: none; } .film[data-e="2"] .cal li span, .film[data-e="2"] .cal i { transition-delay: 700ms; } .film[data-e="2"] .cal li:nth-child(5) > * { transition-delay: 1100ms !important; }
-  .film[data-e="2"] .fo { clip-path: inset(var(--ct, 30cqh) calc(100% - var(--cl, 0px) - var(--cw, 100px)) calc(100% - var(--ct, 30cqh) - var(--ch, 200px)) var(--cl, 0px) round 4px); }
-  .film[data-e="3"] .tit, .film[data-e="3"] .tall { opacity: 1; } .film[data-e="3"] .tit { transition-delay: 500ms; }
-  .film:is([data-e="4"], [data-e="5"]) .fo { clip-path: inset(calc(5cqh + 4px) calc(100% - var(--px) - var(--pw) + 4px) calc(5cqh + 4px) calc(var(--px) + 4px) round 30px); }
-  .film:is([data-e="4"], [data-e="5"]) :is(.fm-n, .mob) { opacity: 1; } .film:is([data-e="4"], [data-e="5"]) .mob { transition-delay: 600ms; }
-  .film:is([data-e="4"], [data-e="5"]) .pag { clip-path: inset(0 0 0 0 round 10px); } .film.anim[data-e="4"] .pag { transition-delay: 2500ms; }
-  .film.anim[data-e="4"] .mob .pr i { animation: fm-b 2.2s linear 300ms both; } .film.anim[data-e="4"] .mob em { animation: fm-t 700ms var(--ease) 1800ms both; } .film.anim[data-e="4"] .raig { animation: fm-r 1300ms cubic-bezier(.65,0,.2,1) 2100ms both; }
-  @keyframes fm-b { from { transform: scaleX(0); } } @keyframes fm-t { 40% { transform: scale(.93); box-shadow: 0 0 0 10px rgba(127,212,255,.55); } } @keyframes fm-r { 0% { transform: scaleX(0); opacity: 1; } 60% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
-  .film[data-e="5"] .av { opacity: 1; transform: none; } .film[data-e="5"] .a1 { transition-delay: 500ms; } .film[data-e="5"] .a2 { transition-delay: 1500ms; }
+  /* 5 · màrqueting amb jeorfa: una pel·lícula de banda a banda, amb la seva música */
+  .mkt.svc { padding: 0 0 clamp(60px, 9vh, 100px); margin-top: clamp(70px, 11vh, 120px); }
+  .vm { position: relative; width: 100%; height: min(56.25vw, 94vh); height: min(56.25vw, 94svh); overflow: hidden; background: #2A0716; opacity: .996; } .vm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .vm-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px 60px; align-items: center; margin-top: 30px; } .vm-b h2 { font-size: clamp(38px, 4.8vw, 78px); line-height: .96; }
+  .vm-c { display: flex; gap: 12px; } .vm button { -webkit-tap-highlight-color: transparent; }
+  .vm-so { display: inline-flex; align-items: center; gap: 13px; min-height: 60px; padding: 0 28px 0 24px; border: 0; border-radius: 999px; background: #FFC52E; color: #2A0716; font: 700 18px/1 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 200ms, transform 200ms; } .vm-so:hover { background: #FFD768; } .vm-so:active, .vm-p:active { transform: scale(.98); }
+  .vm-so i { display: flex; align-items: flex-end; gap: 3px; width: 21px; height: 20px; flex: none; } .vm-so i b { flex: 1; height: 100%; border-radius: 2px; background: #C4004A; transform: scaleY(.4); transform-origin: 50% 100%; } .vm-so i b:nth-child(2) { transform: scaleY(.85); } .vm-so i b:nth-child(3) { transform: scaleY(.55); }
+  .is-so .vm-so i b { animation: vm-eq 420ms ease-in-out infinite alternate; } .is-so .vm-so i b:nth-child(2) { animation-delay: -210ms; } .is-so .vm-so i b:nth-child(3) { animation-delay: -120ms; animation-duration: 340ms; } @keyframes vm-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+  .vm-p { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 1px solid rgba(190,228,255,.5); border-radius: 50%; background: none; color: #FDFAF5; cursor: pointer; } .vm-p svg { width: 26px; height: 26px; } .vm-p .pl, .is-parat .vm-p .pa { display: none; } .is-parat .vm-p .pl { display: block; } .vm-b button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .vm-t { margin: 26px 0 0; max-width: 30em; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.42; color: #fff; } .vm-f { margin: 22px 0 0; font-size: 17px; line-height: 1.5; color: var(--text); }
+  @media (max-width: 760px) { .vm { height: 177.8vw; max-height: 92vh; max-height: 92svh; } .vm-b { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 16px; } .vm-c { order: -1; } .vm-so { flex: 1; justify-content: center; } .vm-t { margin-top: 16px; } .mkt .acts .btn { width: 100%; text-align: center; } }
+  @media (prefers-reduced-motion: reduce) { .is-so .vm-so i b { animation: none; } }
 
-  @container (max-width: 470px) { .pn span { display: none; } .pag > img { left: 0; top: 58px; width: 100%; height: 42%; } .pt { width: auto; right: 24px; } .pt p { font-size: 42px; } }
-
-  /* peu i línia de temps */
-  .fc { list-style: none; margin: 0; padding: 15px 22px; display: grid; background: #1D2321; color: #fff; font: 500 18px/1.4 var(--mona); } .fc li { grid-area: 1 / 1; opacity: 0; transition: opacity 300ms ease; } .fc b { margin-right: 14px; font-weight: 750; font-stretch: 108%; } .film[data-e="1"] .fc li:nth-child(1), .film[data-e="2"] .fc li:nth-child(2), .film[data-e="3"] .fc li:nth-child(3), .film[data-e="4"] .fc li:nth-child(4), .film[data-e="5"] .fc li:nth-child(5) { opacity: 1; }
-  .lt { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr); padding: 0 14px 14px 0; background: #1D2321; border-radius: 0 0 6px 6px; } .lt-k { display: grid; grid-template-rows: 44px 52px 52px; gap: 4px; justify-items: center; align-items: center; } .lt-k .jof { width: 40px; height: auto; display: block; color: #fff; } .lt-k img { width: 40px; height: 40px; display: block; clip-path: inset(5% round 21%); }
-  .lt-k button { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; } .lt-k button svg { width: 22px; height: 22px; } .lt-k button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; border-radius: 4px; }
-  .lt-v { position: relative; } .lt-in { display: grid; grid-template-rows: 44px 52px 52px; gap: 4px; }
-  .lt input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; cursor: ew-resize; background: repeating-linear-gradient(90deg, rgba(197,200,193,.55) 0 1px, transparent 1px calc(100% / 52)) 0 100% / 100% 10px no-repeat, repeating-linear-gradient(90deg, rgba(197,200,193,.8) 0 1px, transparent 1px calc(100% / 5.2)) 0 100% / 100% 18px no-repeat; }
-  .lt input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 44px; background: transparent; border: 0; } .lt input::-moz-range-thumb { width: 28px; height: 44px; background: transparent; border: 0; } .lt input:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-  .ps { display: grid; grid-template-columns: repeat(260, minmax(0, 1fr)); } .ps button { all: unset; box-sizing: border-box; cursor: pointer; grid-column: span calc(var(--d) * 10); margin-right: 3px; padding: 0 14px; display: flex; align-items: center; min-width: 0; font: 650 16px/1.15 var(--mona); border-radius: 3px; overflow: hidden; white-space: nowrap; }
-  .ps.j button { color: #fff; background: linear-gradient(90deg, rgba(38,45,42,.96) 30%, rgba(38,45,42,.42)), url(assets/dw/flor-tulipanes.webp) var(--fx) 40% / 320px auto; box-shadow: inset 0 0 0 1px rgba(197,200,193,.35); } .ps.j button.on { color: var(--jk); background: var(--log); }
-  .ps.n button { color: #DDF1FF; background: #123F70; } .ps.n button:first-child { grid-column: 51 / span 110; } .ps.n button.on { color: #071423; background: #8FDCFF; box-shadow: 0 0 34px rgba(80,180,255,.65); } .ps button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-  .cap-l { position: absolute; z-index: 2; pointer-events: none; top: 22px; bottom: 8px; width: 3px; margin-left: -1.5px; left: calc(84px + (100% - 98px) * var(--p, .69)); background: var(--cut); } .cap-l::before { content: ''; position: absolute; left: 50%; top: -8px; width: 19px; height: 19px; margin-left: -9.5px; background: var(--cut); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
-
-  /* les dues marques, unides per la llum */
-  .duet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 26px 80px; margin-top: 70px; align-items: start; } .duet > .bod { font-size: clamp(30px, 3.2vw, 50px); line-height: 1.08; margin: 0; color: #fff; grid-column: 2; grid-row: 1; } .duet-t { grid-column: 2; } .duet-t p { margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.5; color: var(--text); }
-  .lligam { grid-row: 1 / 3; display: flex; align-items: center; padding-top: 6px; } .lligam .jof { flex: none; width: clamp(96px, 10vw, 150px); height: auto; color: #fff; } .lligam img { flex: none; width: clamp(104px, 10.6vw, 160px); height: auto; clip-path: inset(5% round 21%); margin: -4px; } .lligam i { flex: 1; min-width: 30px; height: 4px; margin: 0 10px 0 16px; border-radius: 4px; background: linear-gradient(90deg, #FF3A24, #FFD9CF 34%, #EAFBFF 60%, #7FD4FF); box-shadow: 0 0 30px 4px rgba(80,180,255,.5); }
-  .duet .jo-p { margin-top: 22px; font-size: 16px; } .mkt.svc { padding-bottom: clamp(110px, 17vh, 170px); }
-
-  @media (max-width: 960px) {
-    .gx-b { flex-direction: column; align-items: flex-start; gap: 24px; } .gx-b ul { width: 100%; grid-template-columns: 1fr 1fr; gap: 16px; } .fm-w { margin-top: 30px; } .duet { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 44px; } .duet > .bod, .duet-t { grid-column: 1; grid-row: auto; } .lligam { grid-row: auto; max-width: 420px; }
-    .lt { grid-template-columns: 58px minmax(0, 1fr); padding-right: 0; } .lt-k .jof { width: 34px; } .lt-k img { width: 32px; height: 32px; }
-    .lt-v { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; } .lt-v::-webkit-scrollbar { display: none; } .lt-in { width: 760px; padding: 0 50%; box-sizing: content-box; } .lt input { pointer-events: none; }
-    .cap-l { left: calc(58px + (100% - 58px) / 2); } .lt-k { position: relative; z-index: 3; background: #1D2321; }
-  }
-  @media (max-width: 760px) {
-    .ganx { height: min(80vh, 660px); } .ganx { height: min(80svh, 660px); } .gx-m { grid-template-columns: 1fr 1.1fr 1fr; } .gx-m > div:nth-child(1), .gx-m > div:nth-child(3) { display: none; } .gx-c { padding-block: 24px 28px; } .gx-h p { font-size: 0; gap: 0; } .gx-h .jof { width: 58px; } .gx-x { font-size: 13.3vw; } .gx-b ul { font-size: 15px; width: calc(100% - 34px); } .gx-t i { width: 40px; height: 36px; margin-left: -20px; background-size: 100%; top: 40%; } .gx-p { right: 8px; bottom: 16px; } .gx-l { font-size: 27px; margin-top: 40px; }
-    .wrap.fm-w { width: 100%; } .fm { height: min(118vw, 62vh); min-height: 380px; border-radius: 0; --px: 5cqw; --pw: 46cqw; } .lt { border-radius: 0; } .fc { padding: 14px 20px; font-size: 17px; min-height: 4.4em; box-sizing: border-box; } .fc b { display: block; }
-    .idea { width: 88cqw; } .idea .fi { font-size: 25px; } .idea .gr { font-size: 38px; } .tit { font-size: 13.4cqw; }
-    .cal { padding: 24px 5cqw 0; } .cal ol { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; } .cal li:nth-child(2n) , .cal li:nth-child(7) { display: none; } .cal li { min-height: 0; } .cal li span { height: 44cqh; } .cal i { font-size: 15px; }
-    .mob { top: auto; bottom: 5cqh; height: 78cqh; border-width: 5px; border-radius: 26px; z-index: 3; } .mob b { font-size: 13px; } .mob p { font-size: 20px; bottom: 70px; } .mob em { bottom: 12px; padding: 12px 6px; font-size: 15px; }
-    .fm .fo { z-index: 2; } .fm :is(.idea, .tit, .tall) { z-index: 3; } .film:is([data-e="4"], [data-e="5"]) .fo { clip-path: inset(calc(17cqh + 3px) calc(100% - var(--px) - var(--pw) + 3px) calc(5cqh + 3px) calc(var(--px) + 3px) round 23px); }
-    .pag { left: 34cqw; right: 4cqw; top: 6cqh; bottom: 16cqh; } .pn { padding: 13px 16px; } .pn span { display: none; } .pn b { font-size: 18px; } .pag > img { left: 0; top: 46px; width: 100%; height: 38%; } .pt { left: calc(17cqw + 28px); left: 92px; right: 14px; width: auto; bottom: 16px; } .pt p { font-size: 28px; } .pt small { font-size: 14px; margin: 6px 0 10px; } .pt em { padding: 11px 16px; font-size: 14px; }
-    .raig { right: 30cqw; } .fm .av { z-index: 5; width: 74cqw; padding: 12px 16px; font-size: 15px; } .fm .a1 { right: 3cqw; top: 3cqh; } .fm .a2 { right: 3cqw; bottom: auto; top: calc(3cqh + 78px); width: 60cqw; } .duet-t p { font-size: 17px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .film *, .film.anim * { animation: none !important; transition: none !important; } }
-
-  /* mòbil: notes, vídeo i web en fila; menys aire entre serveis */
+  /* mòbil: menys aire entre serveis */
   .nx-m .intro { padding: 20vh 0 20px; } .nx-m .svc { padding: 64px 0 24px; scroll-margin-top: 34px; } .nx-m .anc { scroll-margin-top: 34px; } .nx-m ul.has { font-size: 16px; line-height: 1.4; gap: 5px 24px; } .nx-m .web-h ul.has { gap: 5px; } .nx-m .web-h { margin-bottom: 30px; } .nx-m .web-h h2 { font-size: 50px; }
-  .nx-m .con-g { margin-top: 28px; gap: 22px; } .nx-m .plan small { margin-top: 12px; } .nx-m .ph { padding-top: 14px; } .nx-m .ph li { font-size: 18px; }
-  .nx-m .notes { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -20px; padding: 18px 20px 26px; scroll-padding-inline: 20px; }
-  .nx-m .notes::-webkit-scrollbar { display: none; }
-  .nx-m .notes > * { flex: 0 0 56%; scroll-snap-align: start; } .nx-m .nt { --dx: 0px !important; --dy: 0px !important; }
   .nx-m .row { margin-top: 28px; } .nx-m .flow { margin-top: 44px; } .nx-m .flow li { min-height: 126px; padding-bottom: 14px; }
-  .nx-m .mkt.svc { padding-bottom: 24px; } .nx-m .pes { padding-right: 0; } .nx-m .pes [role=tablist] { gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .nx-m .pes [role=tab] { font-size: 22px; line-height: 1.08; padding-bottom: 16px; vertical-align: bottom; } .nx-m .pes .nxa-pp { right: -10px; bottom: -48px; } .nx-m .pan > .lead { margin-top: 26px; padding-right: 34px; } .nx-m .pan > .row { margin-top: 26px; } .nx-m .pan > .flow { margin-top: 44px; } .nx-m .row .llarg { width: 100%; } .nx-m .flow .det { min-height: 0; } .nx-m .end { padding: 56px 0; }
+  .nx-m .end { padding: 56px 0; }
   .nx-m .rz { height: calc(500px * var(--s, 1)); } .nx-m .rz-in { height: 500px; }
   .nx-m ul.has { color: #E6F1FB; }
 
   /* Mantenimiento y mejora: la mateixa web al llarg d'un any */
   .man h2, .aut h2 { font-size: clamp(44px, 6vw, 96px); overflow-wrap: normal; }
   .any { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 10fr); gap: clamp(36px, 5vw, 84px); align-items: center; margin-top: clamp(50px, 8vh, 84px); }
-  .aw { position: relative; height: clamp(480px, 44vw, 720px); container: aw / inline-size; color: #2B1430; font-family: var(--sans); } .aw p { margin: 0; }
-  .aw-in { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #FFFDF7; box-shadow: 0 40px 110px rgba(1,6,14,.55); }
-  .aw-av { flex: none; height: 0; overflow: hidden; background: #2B1430; color: #FFFDF7; font-size: clamp(15px, 2cqw, 21px); font-weight: 600; text-align: center; line-height: 52px; transition: height 620ms var(--ease); }
-  .aw-n { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 20px 30px; } .aw-n b { font-family: var(--serif); font-size: clamp(22px, 2.7cqw, 30px); } .aw-l { display: flex; gap: 6px; opacity: 0; transform: translateX(16px); transition: opacity 400ms, transform 620ms var(--ease); } .aw-l i { font-style: normal; font-size: 15px; font-weight: 600; padding: 6px 11px; border: 1px solid #2B1430; border-radius: 4px; } .aw-l i + i { background: #2B1430; color: #FFFDF7; }
-  .aw-f { position: relative; flex: 1; min-height: 0; overflow: hidden; } .aw-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .aw-f img + img { object-position: 30% 50%; clip-path: inset(0 0 0 100%); transition: clip-path 900ms var(--ease); }
-  .aw-t { position: relative; flex: none; padding: 24px 30px 28px; min-height: 172px; } .aw-t p { position: absolute; left: 30px; top: 22px; width: 56%; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 5.2cqw, 62px); line-height: .98; letter-spacing: -.02em; opacity: 0; transition: opacity 360ms; } .aw-t p.a { opacity: 1; }
-  .aw-b { position: absolute; right: 30px; bottom: 30px; display: grid; } .aw-b u { grid-area: 1 / 1; text-decoration: none; text-align: center; padding: 15px 24px; border: 1.500px solid #2B1430; border-radius: 6px; font-weight: 600; font-size: 17px; transition: opacity 360ms; } .aw-b u + u { opacity: 0; }
-  .aw-e { position: absolute; right: 30px; top: 104px; width: min(300px, 44%); padding: 22px; border-radius: 8px; background: #FFFDF7; box-shadow: 0 24px 60px rgba(43,20,48,.32); display: grid; gap: 10px; opacity: 0; transform: translateY(-34px) scale(.96); transition: opacity 360ms, transform 760ms var(--ease), top 620ms var(--ease); } .aw-e strong { font-family: var(--serif); font-size: 26px; line-height: 1.05; } .aw .k, .any[data-e="5"] .aw .s { display: none; } .any[data-e="5"] .aw .k { display: block; } .aw-e span { padding: 11px 14px; border: 1px solid #B9A9BD; border-radius: 5px; font-size: 16px; } .aw-e em { font-style: normal; font-weight: 600; font-size: 17px; text-align: center; padding: 13px; border-radius: 5px; background: #9B2F5B; color: #fff; }
-  .aw-m { position: absolute; left: -26px; bottom: -34px; width: clamp(150px, 26cqw, 232px); padding: 9px; border-radius: 34px; background: #0B0D12; box-shadow: 0 30px 80px rgba(1,6,14,.6); transform: translateY(70px) rotate(-9deg); opacity: 0; transition: transform 900ms var(--ease), opacity 360ms; } .aw-mi { border-radius: 26px; overflow: hidden; background: #FFFDF7; padding-bottom: 14px; display: grid; } .aw-mi b { font-family: var(--serif); font-size: 17px; padding: 14px 14px 10px; } .aw-mi img { display: block; width: 100%; height: clamp(90px, 15cqw, 140px); object-fit: cover; } .aw-mi p { font-family: var(--serif); font-weight: 600; font-size: clamp(20px, 3.1cqw, 29px); line-height: 1; padding: 13px 14px 14px; } .aw-mi em { font-style: normal; margin: 0 14px; padding: 13px 6px; text-align: center; border-radius: 6px; background: #9B2F5B; color: #fff; font-weight: 600; font-size: 15px; }
-  .any:is([data-e="1"]) .aw-av { height: 52px; }
-  .any:is([data-e="2"], [data-e="3"], [data-e="4"], [data-e="5"]) .aw-e { opacity: 1; transform: none; }
-  .any[data-e="3"] .aw-f img + img { clip-path: inset(0); } .any[data-e="3"] .aw-t p.a { opacity: 0; } .any[data-e="3"] .aw-t p.b { opacity: 1; } .any[data-e="3"] .aw-in { background: #FFF1F1; }
-  .aw-in { transition: background-color 600ms; }
-  .any:is([data-e="4"], [data-e="5"]) .aw-m { opacity: 1; transform: rotate(-4deg); } .any:is([data-e="4"], [data-e="5"]) .aw-t p { left: clamp(150px, 26cqw, 236px); width: 40%; font-size: clamp(24px, 4.2cqw, 50px); }
-  .any[data-e="5"] .aw-l { opacity: 1; transform: none; } .any[data-e="5"] .aw-t p.a, .any[data-e="5"] .aw-b u:first-child { opacity: 0; } .any[data-e="5"] .aw-t p.c, .any[data-e="5"] .aw-b u + u { opacity: 1; }
+  .aw { position: relative; height: clamp(500px, 45vw, 740px); } .aw > .flo { position: absolute; inset: 0; border-radius: 14px; box-shadow: 0 40px 110px rgba(1,6,14,.55); }
+  .aw .k, .any[data-e="5"] .aw .s { display: none; } .any[data-e="5"] .aw .k { display: block; } .any[data-e="5"] .aw small.k { display: block; }
+  .aw .flo-l { width: 0; margin: 0; border-width: 0; opacity: 0; transition: opacity 400ms 300ms; } .any[data-e="5"] .aw .flo-l { width: auto; margin-left: 14px; border-width: 2px; opacity: 1; }
+  .aw-m { position: absolute; z-index: 6; left: -30px; bottom: -40px; width: clamp(190px, 17.500vw, 270px); aspect-ratio: 9 / 17.500; padding: 8px; border-radius: 36px; background: #0B0D12; box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 30px 80px rgba(1,6,14,.6); transform: translateY(70px) rotate(-9deg); opacity: 0; transition: transform 900ms var(--ease), opacity 360ms; } .aw-m .flo { height: 100%; border-radius: 28px; --dk2: 104px; } .aw-m .flo-d { grid-template-rows: 1fr 54px; } .aw-m .flo-m { font-size: 18px; }
+  .any:is([data-e="4"], [data-e="5"]) .aw-m { opacity: 1; transform: rotate(-4deg); }
   .al h3 { margin: 0 0 18px; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.05; } .al ol { list-style: none; margin: 0; padding: 0; }
   .al li button { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 0 12px; align-items: baseline; width: 100%; padding: 13px 0 11px; border: 0; background: none; color: #A9C6E4; text-align: left; font: inherit; cursor: pointer; transition: color 300ms; } .al li button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } .al li button:hover { color: #fff; } .al .ms { font-size: 16px; } .al li b { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.12; letter-spacing: -.015em; }
   .al li.fet button { color: #fff; } .al li.fet .ms, .al li.on .ms { color: #9BE2FF; } .al li.on button { color: #fff; }
   .al li p { margin: 0; padding-left: calc(6.2em * 16 / 18 + 12px); font-size: 18px; line-height: 1.48; color: var(--text); max-width: 46ch; } .js .al li p { display: grid; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 520ms var(--ease), opacity 300ms; } .js .al li.on p { max-height: 7.4em; opacity: 1; padding-bottom: 12px; }
   .al-c .nxa { margin-top: 18px; }
   .tot { margin-top: clamp(64px, 9vh, 96px) !important; }
-  .dos { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); gap: clamp(40px, 6vw, 90px); align-items: center; margin-top: clamp(80px, 13vh, 140px); } .dos h3 { margin: 0; font-size: clamp(34px, 3.7vw, 56px); line-height: 1; }
-  .dos-b { display: inline-flex; margin-top: 26px; padding: 5px; border: 1px solid rgba(155,226,255,.45); border-radius: 999px; } .dos-b button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: none; color: #E6F1FB; font: 600 17px/1 var(--sans); cursor: pointer; transition: background-color 240ms, color 240ms; } .dos-b [aria-pressed=true] { background: #F2FBFF; color: #0B2440; } .dos-b button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .dp { margin-top: 30px; } .js .dos[data-m="0"] #dp-1, .js .dos[data-m="1"] #dp-0 { display: none; } .dp label, .pnl legend { display: block; padding: 0; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .dos { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px 40px; align-items: end; margin-top: clamp(80px, 13vh, 140px); } .dos-e { display: contents; } .dos h3 { margin: 0; font-size: clamp(34px, 3.7vw, 56px); line-height: 1; } .dos > .dw { order: 1; grid-column: 1 / -1; } .dos .dp { order: 2; grid-column: 1 / -1; }
+  .dos-b { display: inline-flex; padding: 5px; border: 1px solid rgba(155,226,255,.45); border-radius: 999px; } .dos-b button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: none; color: #E6F1FB; font: 600 17px/1 var(--sans); cursor: pointer; transition: background-color 240ms, color 240ms; } .dos-b [aria-pressed=true] { background: #F2FBFF; color: #0B2440; } .dos-b button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .dp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 60px; align-items: start; } .dp-r { grid-column: 1; } #dp-0 .dp-p { grid-column: 2; grid-row: 1 / 3; margin-top: 26px; } #dp-1 { grid-template-columns: minmax(0, 1fr); } #dp-1 .pnl { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.3fr) auto; gap: 0 40px; align-items: start; } #dp-1 .pnl-h { grid-column: 1 / -1; } #dp-1 .pnl fieldset { margin: 0; } #dp-1 .pnl-s { align-self: center; margin: 14px 0 0; } #dp-1 .dp-p { max-width: 78ch; } .js .dos[data-m="0"] #dp-1, .js .dos[data-m="1"] #dp-0 { display: none; } .dp label, .pnl legend { display: block; padding: 0; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
   .dp-x span { display: flex; gap: 10px; } .dp-x input, .pnl input[type=text] { flex: 1; min-width: 0; width: 100%; height: 52px; padding: 0 16px; border: 1px solid #7FA6CC; border-radius: 8px; background: #F5FAFF; color: #12202F; font: 500 18px/1 var(--sans); } .dp-x input:focus-visible, .pnl input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .dp-r { min-height: 58px; margin: 14px 0 0; } .dp-r span { display: inline-block; padding: 13px 20px; border-radius: 22px 22px 22px 4px; background: #CDF3D3; color: #12202F; font-size: 18px; font-weight: 500; } .dp-p { margin: 16px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.5; color: var(--text); }
-  .pnl { padding: 22px 24px 24px; border-radius: 10px; background: #fff; color: #12202F; } .pnl-h { margin: 0 0 16px; font-weight: 700; font-size: 19px; } .pnl fieldset { border: 0; margin: 18px 0 0; padding: 0; } .pnl-f { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .pnl-f label { position: relative; margin: 0; cursor: pointer; } .pnl-f input { position: absolute; opacity: 0; } .pnl-f img { display: block; width: 100%; height: 76px; object-fit: cover; border-radius: 6px; } .pnl-f input:checked + img { outline: 3px solid #1050C4; outline-offset: 2px; } .pnl-f input:focus-visible + img { outline: 3px solid #12202F; outline-offset: 4px; }
+  .pnl { padding: 22px 24px 24px; border-radius: 10px; background: #fff; color: #12202F; } .pnl-h { margin: 0 0 16px; font-weight: 700; font-size: 19px; } .pnl fieldset { border: 0; margin: 18px 0 0; padding: 0; } .pnl-f { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .pnl-f label { position: relative; margin: 0; cursor: pointer; } .pnl-f input { position: absolute; opacity: 0; } .pnl-f b { display: block; position: relative; height: 84px; overflow: hidden; border-radius: 6px; background: #FFC52E; } .pnl-f [value=ranunculo] + b { background: #0F5138; } .pnl-f [value=rosa] + b { background: #FFA3C0; } .pnl-f img { position: absolute; left: 50%; top: 8%; width: 88%; height: auto; transform: translateX(-50%); } .pnl-f input:checked + b { outline: 3px solid #1050C4; outline-offset: 2px; } .pnl-f input:focus-visible + b { outline: 3px solid #12202F; outline-offset: 4px; }
   .dp .pnl-s { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; font-size: 18px; cursor: pointer; } .pnl-s input { appearance: none; position: relative; width: 52px; height: 30px; margin: 0; border-radius: 30px; background: #8496AA; cursor: pointer; transition: background-color 240ms; } .pnl-s input::after { content: ''; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 240ms var(--ease); } .pnl-s input:checked { background: #1050C4; } .pnl-s input:checked::after { transform: translateX(22px); }
-  .dw { position: relative; overflow: hidden; border-radius: 14px; background: #FFFDF7; color: #2B1430; box-shadow: 0 40px 110px rgba(1,6,14,.55); } .dw-av { margin: 0; height: 54px; display: grid; place-items: center; overflow: hidden; background: #2B1430; color: #FFFDF7; font-size: 19px; font-weight: 600; } .dw-av.nou span { animation: dw-in 520ms var(--ease); } @keyframes dw-in { from { transform: translateY(100%); opacity: 0; } }
-  .dw-n { display: flex; align-items: baseline; gap: 24px; padding: 20px 28px; font-size: 16px; } .dw-n b { margin-right: auto; font-family: var(--serif); font-size: 26px; } .dw img { display: block; width: 100%; height: clamp(220px, 23vw, 340px); object-fit: cover; } .dw-t { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 28px 28px; } .dw-t p { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 2.7vw, 40px); line-height: 1; letter-spacing: -.02em; max-width: 11em; } .dw-t em { flex: none; font-style: normal; font-weight: 600; font-size: 17px; padding: 15px 22px; border-radius: 6px; background: #9B2F5B; color: #fff; transition: opacity 300ms, transform 420ms var(--ease); } .dw-t em.no { opacity: 0; transform: translateY(12px); }
+  .dw { height: clamp(380px, 56vh, 560px); border-radius: 14px; box-shadow: 0 40px 110px rgba(1,6,14,.55); }
   .man-a { margin-top: clamp(46px, 7vh, 70px); } .man-a p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--text); max-width: 48ch; }
   /* Digitalización */
-  .dgf > .row { margin-top: 70px; } .dgf > .flow { margin-top: 104px; } .pde { margin-top: clamp(90px, 14vh, 150px); } .pde h3 { margin: 0; font-size: clamp(38px, 4.6vw, 72px); line-height: .98; } .pde p { margin: 0; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.48; color: var(--text); } .pde + .con-g { margin-top: 56px; } .plan .pl-t { margin: 0 0 10px; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.05; color: #fff; } .ph h5 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; font-weight: 500; color: #9BE2FF; letter-spacing: -.01em; }
-  .aut .con-g { position: relative; } .dg-b { display: none; } .nx-m .dg-b { display: inline-flex; margin-top: 24px; } .nx-m #digitalizacion:not(.pd) :is(.pde, .con-g), .nx-m #digitalizacion.pd .dgf { display: none; } .nx-m #digitalizacion .pde { margin-top: 28px; } .nx-m #digitalizacion .pde h3 { display: none; }
+  .dgf > .row { margin-top: 70px; } .dgf > .flow { margin-top: 104px; }
   @media (max-width: 960px) {
-    .any, .dos { grid-template-columns: minmax(0, 1fr); gap: 30px; } .aw { height: 460px; } .aw-n { padding: 14px 18px; } .aw-e { top: 74px; right: 16px; padding: 14px; gap: 7px; width: 196px; } .aw-e strong { font-size: 20px; } .aw-e span { font-size: 14px; padding: 8px 10px; } .aw-e em { font-size: 15px; padding: 10px; } .aw-av { line-height: 42px; } .any:is([data-e="1"]) .aw-av { height: 42px; }
-    .aw-t { min-height: 148px; padding: 18px; } .aw-t p { left: 18px; top: 16px; width: 88%; font-size: 31px; } .aw-b { right: auto; left: 18px; bottom: 16px; } .aw-b u { padding: 10px 16px; font-size: 15px; }
-    .aw-m { left: auto; right: 8px; bottom: -22px; width: 148px; } .any:is([data-e="4"], [data-e="5"]) .aw-t p { left: 18px; width: 50%; font-size: 25px; } .any:is([data-e="4"], [data-e="5"]) .aw-e { opacity: 0; } .aw-mi img { height: 82px; } .aw-mi p { font-size: 18.5px; padding: 11px 11px 12px; } .aw-mi b { font-size: 14px; white-space: nowrap; padding: 12px 11px 9px; } .aw-mi em { font-size: 12.5px; margin: 0 10px; padding: 11px 2px; }
+    .any, .dos { grid-template-columns: minmax(0, 1fr); gap: 30px; } .aw { height: 520px; }
+    .aw-m { left: auto; right: 10px; bottom: -26px; width: 168px; } .any:is([data-e="4"], [data-e="5"]) .aw-m { transform: rotate(4deg); }
     .js .al li { display: none; } .js .al li.on { display: block; min-height: 154px; } .js .al li button { grid-template-columns: minmax(0, 1fr); padding: 0 0 8px; cursor: default; } .al li b { font-size: 27px; } .al li p { padding-left: 0; } .al h3 { margin-bottom: 12px; }
-    .dw { order: -1; } .dos-b { order: -2; } .dos h3 { order: -3; } .dos-e { display: contents; } .dos-b { margin-top: 0; justify-self: start; } .dp { margin-top: 0; } .dw img { height: 170px; } .dw-t { padding: 18px 20px 20px; flex-wrap: wrap; } .dw-n { padding: 14px 20px; } .dw-n span { display: none; } .dw-av { height: 46px; font-size: 16px; } .man h2 { font-size: 50px; } .aut h2 { font-size: 50px; }
+    .dos { grid-template-columns: minmax(0, 1fr); } .dos-b { justify-self: start; } .dp, #dp-1 .pnl { grid-template-columns: minmax(0, 1fr); } #dp-0 .dp-p { grid-column: 1; grid-row: auto; margin-top: 12px; } #dp-1 .pnl fieldset { margin-top: 18px; } .dw { height: 420px; } .man h2 { font-size: 50px; } .aut h2 { font-size: 50px; }
   }
-  .nx-m .any { margin-top: 26px; gap: 30px; } .nx-m .aw { height: 410px; } .nx-m .dw img { height: 104px; } .nx-m .dw-t { flex-wrap: nowrap; padding: 14px 16px 16px; gap: 12px; } .nx-m .dw-t p { font-size: 22px; } .nx-m .dw-t em { font-size: 14px; padding: 12px 13px; } .nx-m .dw-n { padding: 11px 16px; } .nx-m .dw-n b { font-size: 21px; } .nx-m .pnl { padding: 16px 16px 18px; } .nx-m .pnl-f img { height: 58px; } .nx-m .pnl fieldset { margin-top: 14px; } .nx-m .dp-p { font-size: 17px; margin-top: 12px; } .nx-m .dp-r { min-height: 50px; } .nx-m .tot li:nth-child(n+2) { white-space: nowrap; } .nx-m .dos { margin-top: 56px; gap: 18px; } .nx-m .tot { margin-top: 34px !important; } .nx-m .dgf > .row { margin-top: 28px; } .nx-m .dgf > .flow { margin-top: 44px; } .nx-m .pde { margin-top: 54px; } .nx-m .pde + .con-g { margin-top: 24px; } .nx-m .dos-b button { padding: 0 17px; font-size: 16px; } .nx-m .man-a { margin-top: 30px; } .nx-m .ph h5 { font-size: 18px; } .nx-m .dp-x span { flex-wrap: wrap; } .nx-m .dp-x input { flex-basis: 100%; }
-  @media (prefers-reduced-motion: reduce) { .aw *, .al *, .dw * { transition: none !important; animation: none !important; } }
+  .nx-m .any { margin-top: 26px; gap: 30px; } .nx-m .aw { height: 440px; } .nx-m .aw-m { width: 150px; } .nx-m .dw { height: 430px; --dk2: 116px; } .nx-m .dw .flo-d { grid-template-rows: 1fr 52px; } .nx-m .pnl { padding: 16px 16px 18px; } .nx-m .pnl-f b { height: 64px; } .nx-m .pnl fieldset { margin-top: 14px; } .nx-m .dp-p { font-size: 17px; margin-top: 12px; } .nx-m .dp-r { min-height: 50px; } .nx-m .tot li:nth-child(n+2) { white-space: nowrap; } .nx-m .dos { margin-top: 56px; gap: 18px; } .nx-m .tot { margin-top: 34px !important; } .nx-m .dgf > .row { margin-top: 28px; } .nx-m .dgf > .flow { margin-top: 44px; } .nx-m .dos-b button { padding: 0 17px; font-size: 16px; } .nx-m .man-a { margin-top: 30px; } .nx-m .dp-x span { flex-wrap: wrap; } .nx-m .dp-x input { flex-basis: 100%; }
+  @media (prefers-reduced-motion: reduce) { .aw *, .al * { transition: none !important; animation: none !important; } }
 </style>
 <link rel="stylesheet" href="nx-mobil.css?v=2">
 <script>document.documentElement.classList.add('js'); if (matchMedia('(max-width: 760px)').matches) document.documentElement.classList.add('nx-m');</script>
@@ -420,17 +255,12 @@
       <p class="try" id="rz-t"><span class="t-d">Arrossega el raig de llum: la web es recol·loca sola per a cada pantalla.</span><span class="t-m">Tria una pantalla: la web es recol·loca sola.</span></p>
       <div class="rz-b" id="rz-b" role="group" aria-label="Pantalla"><button type="button" data-v="0" aria-pressed="true">Mòbil</button><button type="button" data-v="700" aria-pressed="false">Tauleta</button><button type="button" data-v="1180" aria-pressed="false">Ordinador</button></div>
       <div class="rz" id="rz">
-        <div class="rz-in" aria-hidden="true">
-          <div class="mini">
-            <div class="mn"><b>Flors de barri</b><span><u style="text-decoration:none">Rams</u><u style="text-decoration:none">Plantes</u><u style="text-decoration:none">Encàrrecs</u></span><i></i></div>
-            <div class="mh"><p>Flors de temporada, cada matí</p><small>Encarrega avui i recull demà a la botiga.</small></div>
-            <div class="fl"><div><img src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><em>Tulipes</em></div><div><img src="assets/dw/flor-puesto.webp" alt="" width="1184" height="789" loading="lazy"><em>Francesilles</em></div><div><img src="assets/dw/flor-ramo.webp" alt="" width="1182" height="789" loading="lazy"><em>Roses</em></div></div>
-            <div class="mb"><span>Encarregar un ram</span><span>Com arribar-hi</span></div>
-          </div>
+        <div class="rz-in" role="group" aria-label="Web d’exemple d’una floristeria">
+          <div class="flo" id="rz-f" data-flo data-f="tulipanes"><p class="flo-n" aria-hidden="true"></p><div class="flo-p"><img data-i="tulipanes" src="assets/flor/tulipanes.webp" alt="" width="1063" height="1612" loading="lazy"><img data-i="ranunculo" src="assets/flor/ranunculo.webp" alt="" width="857" height="963" loading="lazy"><img data-i="rosa" src="assets/flor/rosa.webp" alt="" width="795" height="1634" loading="lazy"></div><div class="flo-d"><p class="flo-m">Flors de barri<small>Encarrega avui i recull demà</small></p><div class="flo-t"><button type="button" data-k="tulipanes" aria-label="Tulipes"><img src="assets/flor/tulipanes-s.webp" alt="" width="420" height="637" loading="lazy"></button><button type="button" data-k="ranunculo" aria-label="Francesilles"><img src="assets/flor/ranunculo-s.webp" alt="" width="420" height="472" loading="lazy"></button><button type="button" data-k="rosa" aria-label="Roses"><img src="assets/flor/rosa-s.webp" alt="" width="311" height="640" loading="lazy"></button></div><span class="flo-c" aria-hidden="true">Encarregar</span></div></div>
         </div>
         <button type="button" class="rz-h" id="rz-h" role="slider" aria-orientation="horizontal" aria-labelledby="rz-t" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></button>
       </div>
-      <p class="rz-l"><span>Així es veu en: <b id="rz-n">ordinador</b></span><span>Web d’exemple</span></p>
+      <p class="rz-l"><span>Així es veu en: <b id="rz-n">ordinador</b></span><span>És una web d’exemple. Toca una altra flor i canvia tota.</span></p>
     </div>
   </section>
 
@@ -442,17 +272,15 @@
       </div>
     </div>
     <div class="wide any" id="any" data-e="0">
-      <div class="aw" aria-hidden="true"><div class="aw-in">
-        <p class="aw-av">El 6 de gener obrim de 9 a 14 h</p>
-        <div class="aw-n"><b>Flors de barri</b><span class="aw-l"><i>ES</i><i>CA</i></span></div>
-        <div class="aw-f"><img src="assets/dw/flor-puesto.webp" alt="" width="1184" height="789" loading="lazy"><img src="assets/dw/flor-ramo.webp" alt="" width="1182" height="789" loading="lazy"></div>
-        <div class="aw-t"><p class="a">Flors de temporada, cada matí</p><p class="b">Roses per Sant Jordi</p><p class="c">Flores de temporada, cada mañana</p><span class="aw-b"><u>Com arribar-hi</u><u>Cómo llegar</u></span></div>
-        <div class="aw-e"><strong class="s">Encarrega un ram</strong><strong class="k">Encarga un ramo</strong><span class="s">Tulipes</span><span class="k">Tulipanes</span><span class="s">Divendres, 17:00</span><span class="k">Viernes, 17:00</span><em>Enviar</em></div>
+      <div class="aw" aria-hidden="true">
+        <div class="flo" id="aw-f" data-flo data-f="ranunculo"><p class="flo-av" id="aw-av"><span>El 6 de gener obrim de 9 a 14 h</span></p><p class="flo-n"></p><div class="flo-p"><img data-i="tulipanes" src="assets/flor/tulipanes.webp" alt="" width="1063" height="1612" loading="lazy"><img data-i="ranunculo" src="assets/flor/ranunculo.webp" alt="" width="857" height="963" loading="lazy"><img data-i="rosa" src="assets/flor/rosa.webp" alt="" width="795" height="1634" loading="lazy"></div>
+          <div class="flo-e" id="aw-e"><span><small class="s">Ram</small><small class="k">Ramo</small><i class="s" style="font-style:normal">Tulipes</i><i class="k" style="font-style:normal">Tulipanes</i></span><span><small class="s">Recollida</small><small class="k">Recogida</small><i class="s" style="font-style:normal">Divendres, 17:00</i><i class="k" style="font-style:normal">Viernes, 17:00</i></span><em>Enviar</em></div>
+          <div class="flo-d"><p class="flo-m"><span class="s">Flors de barri</span><span class="k">Flores de barrio</span><small class="s">Encarrega avui i recull demà</small><small class="k">Encarga hoy y recoge mañana</small></p><div class="flo-t"><span data-k="tulipanes"><img src="assets/flor/tulipanes-s.webp" alt="" width="420" height="637" loading="lazy"></span><span data-k="ranunculo"><img src="assets/flor/ranunculo-s.webp" alt="" width="420" height="472" loading="lazy"></span><span data-k="rosa"><img src="assets/flor/rosa-s.webp" alt="" width="311" height="640" loading="lazy"></span><div class="flo-l"><i>ES</i><i>CA</i></div></div><span class="flo-c" id="aw-c"><b class="s">Encarregar</b><b class="k">Encargar</b></span></div></div>
+        <div class="aw-m"><div class="flo" id="aw-mf" data-flo data-f="tulipanes"><p class="flo-n"></p><div class="flo-p"><img data-i="tulipanes" src="assets/flor/tulipanes-s.webp" alt="" width="420" height="637" loading="lazy"><img data-i="ranunculo" src="assets/flor/ranunculo-s.webp" alt="" width="420" height="472" loading="lazy"><img data-i="rosa" src="assets/flor/rosa-s.webp" alt="" width="311" height="640" loading="lazy"></div><div class="flo-d"><p class="flo-m"><span class="s">Flors de barri</span><span class="k">Flores de barrio</span></p><span class="flo-c"><b class="s">Encarregar</b><b class="k">Encargar</b></span></div></div></div>
       </div>
-      <div class="aw-m"><div class="aw-mi"><b>Flors de barri</b><img src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><p class="s">Flors de temporada, cada matí</p><p class="k">Flores de temporada, cada mañana</p><em class="s">Encarregar un ram</em><em class="k">Encargar un ramo</em></div></div></div>
       <div class="al">
         <h3 class="bod">Un any en la vida d’una web</h3>
-        <ol id="any-l"><li><button type="button"><span class="ms">Desembre</span><b class="bod">Publiquem la web</b></button><p>Amb l’essencial, revisada en mòbil i ordinador, i a punt perquè et trobin.</p></li><li><button type="button"><span class="ms">Gener</span><b class="bod">Canviem l’horari de Reis</b></button><p>Ens escrius, desem una còpia de la web i hi posem l’avís.</p></li><li><button type="button"><span class="ms">Febrer</span><b class="bod">Hi afegim els encàrrecs</b></button><p>La gent trucava per demanar rams. Ara també ho fa des de la web.</p></li><li><button type="button"><span class="ms">Abril</span><b class="bod">La preparem per Sant Jordi</b></button><p>Portada, fotos i textos de temporada. Quan passa, tot torna a lloc.</p></li><li><button type="button"><span class="ms">Juliol</span><b class="bod">La fem més còmoda al mòbil</b></button><p>Gairebé tothom hi entrava des del telèfon: lletra més gran i botó a mà.</p></li><li><button type="button"><span class="ms">Desembre</span><b class="bod">Hi sumem el castellà</b></button><p>Un any després és la mateixa web, i fa molt més que el primer dia.</p></li></ol>
+        <ol id="any-l"><li><button type="button"><span class="ms">Desembre</span><b class="bod">Publiquem la web</b></button><p>Amb l’essencial, revisada en mòbil i ordinador, i a punt perquè et trobin.</p></li><li><button type="button"><span class="ms">Gener</span><b class="bod">Canviem l’horari de Reis</b></button><p>Ens escrius, desem una còpia de la web i hi posem l’avís.</p></li><li><button type="button"><span class="ms">Febrer</span><b class="bod">Hi afegim els encàrrecs</b></button><p>La gent trucava per demanar rams. Ara també ho fa des de la web.</p></li><li><button type="button"><span class="ms">Abril</span><b class="bod">La preparem per Sant Jordi</b></button><p>La rosa, a la portada, i els textos de temporada. Quan passa, tot torna a lloc.</p></li><li><button type="button"><span class="ms">Juliol</span><b class="bod">La fem més còmoda al mòbil</b></button><p>Gairebé tothom hi entrava des del telèfon: lletra més gran i botó a mà.</p></li><li><button type="button"><span class="ms">Desembre</span><b class="bod">Hi sumem el castellà</b></button><p>Un any després és la mateixa web, i fa molt més que el primer dia.</p></li></ol>
         <div class="al-c" id="any-c"></div>
       </div>
     </div>
@@ -469,14 +297,14 @@
           </div>
           <div class="dp" id="dp-1">
             <div class="pnl"><p class="pnl-h">Panell de la teva web</p>
-              <label for="pn-t">Avís a la portada</label><input type="text" id="pn-t" maxlength="44" value="Ja tenim rams de Nadal" autocomplete="off">
-              <fieldset><legend>Foto de portada</legend><div class="pnl-f"><label><input type="radio" name="pnf" value="puesto" checked><img src="assets/dw/flor-puesto.webp" alt="La parada de flors" loading="lazy"></label><label><input type="radio" name="pnf" value="tulipanes"><img src="assets/dw/flor-tulipanes.webp" alt="Tulipes" loading="lazy"></label><label><input type="radio" name="pnf" value="ramo"><img src="assets/dw/flor-ramo.webp" alt="Un ram de roses" loading="lazy"></label></div></fieldset>
+              <div><label for="pn-t">Avís a la portada</label><input type="text" id="pn-t" maxlength="44" value="Ja tenim rams de Nadal" autocomplete="off"></div>
+              <fieldset><legend>Flor de portada</legend><div class="pnl-f"><label><input type="radio" name="pnf" value="ranunculo" checked><b><img src="assets/flor/ranunculo-s.webp" alt="Francesilles" width="420" height="472" loading="lazy"></b></label><label><input type="radio" name="pnf" value="tulipanes"><b><img src="assets/flor/tulipanes-s.webp" alt="Tulipes" width="420" height="637" loading="lazy"></b></label><label><input type="radio" name="pnf" value="rosa"><b><img src="assets/flor/rosa-s.webp" alt="Roses" width="311" height="640" loading="lazy"></b></label></div></fieldset>
               <label class="pnl-s"><input type="checkbox" id="pn-o" checked> Acceptem encàrrecs</label>
             </div>
             <p class="dp-p">És un extra: si la vols canviar tu, t’hi afegim un panell. Acordem què podràs tocar (textos, fotos, horaris o agenda) i t’ensenyem a fer-lo servir.</p>
           </div>
         </div>
-        <div class="dw" aria-hidden="true"><p class="dw-av"><span id="dw-a"></span></p><div class="dw-n"><b>Flors de barri</b><span>Rams</span><span>Plantes</span></div><img id="dw-f" src="assets/dw/flor-puesto.webp" alt="" loading="lazy"><div class="dw-t"><p>Flors de temporada, cada matí</p><em id="dw-o">Encarregar un ram</em></div></div>
+        <div class="flo dw" id="dw-f" data-flo data-f="ranunculo" aria-hidden="true"><p class="flo-av on"><span id="dw-a"></span></p><p class="flo-n"></p><div class="flo-p"><img data-i="tulipanes" src="assets/flor/tulipanes.webp" alt="" width="1063" height="1612" loading="lazy"><img data-i="ranunculo" src="assets/flor/ranunculo.webp" alt="" width="857" height="963" loading="lazy"><img data-i="rosa" src="assets/flor/rosa.webp" alt="" width="795" height="1634" loading="lazy"></div><div class="flo-d"><p class="flo-m">Flors de barri<small>Encarrega avui i recull demà</small></p><div class="flo-t"><span data-k="tulipanes"><img src="assets/flor/tulipanes-s.webp" alt="" width="420" height="637" loading="lazy"></span><span data-k="ranunculo"><img src="assets/flor/ranunculo-s.webp" alt="" width="420" height="472" loading="lazy"></span><span data-k="rosa"><img src="assets/flor/rosa-s.webp" alt="" width="311" height="640" loading="lazy"></span></div><span class="flo-c" id="dw-o">Encarregar</span></div></div>
       </div>
       <div class="acts man-a"><a class="btn" href="ca.html?servicio=mantenimiento#nx-contacto">Parlem de la teva web</a><p>El preu depèn de la web i te’l diem a la proposta. La floristeria és un exemple.</p></div>
     </div>
@@ -489,7 +317,6 @@
         <h2 id="h-aut">Digitalització</h2>
         <p class="lead">Formularis, avisos i tasques repetitives que es deixen de fer a mà, amb les eines que ja teniu. La IA, només on us estalvia temps de debò.</p>
       </div>
-      <div class="dos-b dg-b" id="dg-b" role="group" aria-label="Digitalització"><button type="button" aria-pressed="true">Com funciona</button><button type="button" aria-pressed="false">Per on començar</button></div>
       <div class="dgf" id="dgf">
           <form class="row bod"><label for="au-n">Entra una sol·licitud de</label><input type="text" id="au-n" maxlength="24" value="Marta" autocomplete="off"><button class="btn">Enviar</button></form>
           <ol class="flow" id="au-l" data-llum="-.05 -.18 60 .9 .04; .06 .02 24 1 0; .3 .02 16 1 0; .7 .02 16 1 0; .94 .02 24 1 0; 1.1 .12 60 .9 0" data-llum-m="-.05 -.03 30 .7 .05; .062 .03 8 1 0; .062 .5 8 1 0; .062 .86 8 1 0; -.12 .97 20 .7 0">
@@ -498,97 +325,23 @@
             <li><b class="bod">La IA prepara un esborrany</b><div class="det">Hola, <span data-v></span>. Gràcies per escriure’ns. Et va bé que et truquem demà?</div></li>
             <li><b class="bod">Tu ho llegeixes i decideixes</b><div class="det">No s’envia res sense que algú s’ho miri.</div></li>
           </ol>
-          <div class="peu"><ul class="has"><li>Informes i tasques repetitives</li><li>Formularis i avisos automàtics</li><li>Assistents amb IA</li><li>Posada en marxa guiada</li></ul><a class="txt" href="ca.html?servicio=digitalizacion#nx-contacto">Consultar aquest servei</a></div>
-      </div>
-      <div class="cap2 pde"><h3 class="bod">Per on començar?</h3><p>No som una consultora. També portem una cooperativa i hem passat per això: us expliquem el que ens ha funcionat i comencem pel que més temps us pren.</p></div>
-      <div class="con-g">
-        <form id="con-f">
-          <fieldset>
-            <legend class="bod">Marca el que et soni</legend>
-            <div class="notes">
-              <label class="nt pap"><input type="checkbox" value="0" checked><span class="in"><span class="tx">Apunto cites o comandes en paper</span></span></label>
-              <label class="nt xl"><input type="checkbox" value="1"><span class="in"><small aria-hidden="true">clients_final_v3.xlsx</small><span class="tx">Les dades dels clients estan repartides en diversos Excel</span></span></label>
-              <label class="nt chat"><input type="checkbox" value="2" checked><span class="in"><span class="tx">Contesto el mateix cada dia per WhatsApp</span></span></label>
-              <label class="nt web"><input type="checkbox" value="3"><span class="in"><small aria-hidden="true">Pàgina no trobada</small><span class="tx">No tenim web, o ja no ens representa</span></span></label>
-              <label class="nt inf"><input type="checkbox" value="4"><span class="in"><small aria-hidden="true">Informe de gener, febrer, març</small><span class="tx">Cada mes refaig els mateixos informes</span></span></label>
-              <label class="nt post"><input type="checkbox" value="5"><span class="in"><span class="tx">Només una persona sap les contrasenyes</span></span></label>
-            </div>
-          </fieldset>
-        </form>
-        <div class="plan" aria-live="polite">
-          <h4 class="bod pl-t">Començaríem per aquí</h4>
-          <div class="ph"><h5 class="bod">Primer</h5><div><ul><li data-i="5"><span><i>Accessos endreçats i còpies de seguretat</i></span></li><li data-i="0"><span><i>Una sola agenda, que es consulti també des del mòbil</i></span></li></ul><p class="no">Res urgent per aquí.</p></div></div>
-          <div class="ph"><h5 class="bod">Després</h5><div><ul><li data-i="1"><span><i>Les dades dels clients, en un sol lloc</i></span></li><li data-i="3"><span><i>Una web que expliqui què feu i faciliti el contacte</i></span></li></ul><p class="no">Sense canvis en aquesta fase.</p></div></div>
-          <div class="ph"><h5 class="bod">Amb tot en ordre</h5><div><ul><li data-i="2"><span><i>Respostes i avisos preparats per a les preguntes de sempre</i></span></li><li data-i="4"><span><i>Informes que s’omplen amb les dades que ja teniu</i></span></li></ul><p class="no">Sense canvis en aquesta fase.</p></div></div>
-          <div class="acts"><a class="btn" id="con-go" href="ca.html?servicio=digitalizacion#nx-contacto">Envia’ns aquest punt de partida</a></div>
-          <small>És una orientació. L’important surt de parlar amb vosaltres i veure com treballeu.</small>
-        </div>
+          <div class="peu"><p>No som una consultora: us expliquem el que ens ha funcionat i comencem pel que més temps us pren.</p><a class="btn" href="ca.html?servicio=digitalizacion#nx-contacto">Explica’ns què et pren temps</a></div>
       </div>
     </div>
   </section>
 
   <section class="svc mkt" id="marketing" aria-labelledby="h-mkt" data-llum="1.16 .012 60 .7 0; 1.14 .38 60 .8 0; .9 .43 60 .8 0; -.2 .66 60 .8 0" data-llum-m="-.16 .01 20 .4 0; -.16 .1 20 .4 0">
-    <div class="ganx" id="ganx">
-      <div class="gx-m" aria-hidden="true">
-        <div><img src="assets/jof/retrat.webp" alt="" width="700" height="803" loading="lazy" style="object-position:58% 20%"></div>
-        <div style="background:url(assets/jof/maldivas.webp) 50% 100%/auto 127%"><video muted loop playsinline preload="none" poster="assets/jof/maldivas.webp" data-src="assets/jof/maldivas.mp4"></video></div>
-        <div><img src="assets/jof/llac.webp" alt="" width="1180" height="1050" loading="lazy" style="object-position:72% 50%"></div>
-        <div><img src="assets/jof/tres.webp" alt="" width="760" height="961" loading="lazy" style="object-position:46% 30%"></div>
-        <div style="background:url(assets/jof/ritmo.webp) 50%/cover"><video muted loop playsinline preload="none" poster="assets/jof/ritmo.webp" data-src="assets/jof/ritmo.mp4"></video></div>
-      </div>
-      <div class="gx-g" aria-hidden="true"></div>
-      <div class="gx-v" aria-hidden="true"></div>
-      <div class="gx-t"><i aria-hidden="true"></i></div>
-      <div class="wrap gx-c">
-        <div class="gx-h"><h2 id="h-mkt">Màrqueting i publicitat</h2><p>Amb <svg class="jof" viewBox="0 0 207 168" aria-hidden="true"><path fill="currentColor" d="M46 0h32v120a48 48 0 0 1-48 48H0v-32h30a16 16 0 0 0 16-16zM165 0h42v23h-15v8h12v21h-12v18h-27z"/><circle cx="121.500" cy="35" r="29.500" fill="none" stroke="currentColor" stroke-width="11"/><clipPath id="pe3"><path d="M90 0h32.200v70H90z"/></clipPath><clipPath id="pd3"><path d="M121.800 0h40v70h-40z"/></clipPath><g fill="#8fcdec" stroke="#8fcdec" stroke-width="4" stroke-linejoin="round"><g class="p1"><path clip-path="url(#pe3)" d="M112.500 20.500 137 35 112.500 49.500z"/></g><g class="p2"><path clip-path="url(#pd3)" d="M112.500 20.500 137 35 112.500 49.500z"/></g></g><path class="pt" d="M122 13v44" stroke="#ff3a24" stroke-width="3.600"/></svg><span class="sr">jeorfa</span></p></div>
-        <div class="gx-b">
-          <p class="gx-x"><span class="fi">Que es parin<br>a mirar</span><span class="gr" aria-hidden="true">Que es parin<br>a mirar</span></p>
-          <ul><li><b>6,9 M</b>reproduccions d’un sol vídeo</li><li><b>+930.000</b>seguidors entre TikTok i Instagram</li></ul>
+    <div id="vm">
+      <div class="vm"><video id="vm-v" data-film="film-ca-mk" playsinline muted preload="none" poster="media/film-ca-mk-poster.webp" aria-label="Vídeo musical: estratègia, campanya, vídeo i web treballant junts, amb la floristeria d’exemple. Al final, els resultats de jeorfa: 6,9 milions de reproduccions d’un sol vídeo i més de 930.000 seguidors."></video></div>
+      <div class="wrap">
+        <div class="vm-b">
+          <h2 id="h-mkt">Màrqueting i publicitat</h2>
+          <div class="vm-c"><button type="button" class="vm-so" id="vm-so" aria-pressed="false" data-on="Treu el so" data-off="Posa-hi música"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Posa-hi música</span></button><button type="button" class="vm-p" id="vm-p" aria-label="Posar en pausa" data-pausa="Posar en pausa" data-play="Reproduir"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13M16 5.500v13" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" fill="none"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></button></div>
         </div>
+        <p class="vm-t">Un vídeo desperta les ganes i la web les converteix en un encàrrec. jeorfa hi posa l’estratègia, les campanyes i els vídeos. Nosaltres, la web.</p>
+        <div class="acts"><a class="btn" id="mk-go" href="ca.html?servicio=web-marketing#nx-contacto">Demanar web i màrqueting</a><a class="txt" href="https://jeorfa.nexsocial.org/trabajos/" target="_blank" rel="noopener">Veure les feines de jeorfa<span class="sr"> (s’obre en una pestanya nova)</span></a></div>
+        <p class="vm-f">És un servei addicional: pots demanar només la web.</p>
       </div>
-      <button type="button" class="gx-p" id="gx-p" aria-label="Posar en pausa"></button>
-    </div>
-    <div class="wrap"><p class="bod gx-l">Un vídeo desperta les ganes. La web les converteix en un encàrrec. Amb jeorfa fem les dues coses alhora.</p></div>
-    <div class="wrap fm-w">
-      <div class="film" id="film" data-e="4">
-        <div class="fm" aria-hidden="true">
-          <div class="fm-n"></div>
-          <div class="cal"><p>Una setmana, tres publicacions</p>
-            <ol><li><b>L</b><span style="--f:url(assets/dw/flor-puesto.webp);--fx:22%"></span><i>La parada, acabada de muntar</i></li><li><b>M</b></li><li><b>X</b><span class="hoy"></span><i>El vídeo</i></li><li><b>J</b></li><li><b>V</b><span style="--f:url(assets/dw/flor-ramo.webp);--fx:32%"></span><i>Últims rams</i></li><li><b>S</b></li><li><b>D</b></li></ol></div>
-          <div class="fo"><img class="br" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><img class="mu" src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"><u></u></div>
-          <div class="idea"><p class="fi">«Volem <s>vendre més</s> flors»</p><p class="gr">Tulipes per a qui regala a última hora</p></div>
-          <p class="tit fi">Han arribat<br>les tulipes</p><p class="tit gr">Han arribat<br>les tulipes</p>
-          <div class="tall"><i></i></div>
-          <div class="mob"><span class="pr"><i></i></span><b>florsdebarri</b><p>Han arribat les tulipes</p><em>Encarregar</em></div>
-          <div class="raig"></div>
-          <div class="pag"><div class="pn"><b>Flors de barri</b><span>Rams</span><span>Plantes</span><span>Encàrrecs</span></div><div class="pt"><p>Tulipes</p><small>Les del vídeo. Encarrega avui i recull demà a la botiga.</small><em>Encarregar</em></div><img src="assets/dw/flor-tulipanes.webp" alt="" width="1184" height="789" loading="lazy"></div>
-          <p class="av a1"><b>Nou encàrrec des de la web</b>Un ram de tulipes, per divendres.</p>
-          <p class="av a2"><b>Comentari al vídeo</b>Obriu dissabte?</p>
-        </div>
-        <ul class="fc" id="film-c">
-          <li><b>Estudi</b>El teu producte, la competència i a qui parles.</li>
-          <li><b>Campanya</b>El missatge, els canals i el calendari.</li>
-          <li><b>Vídeo</b>Dels clips tal com surten del mòbil al vídeo muntat.</li>
-          <li><b>Xarxes i web</b>Qui toca el vídeo arriba a la pàgina d’aquell producte.</li>
-          <li><b>Resultats</b>Què ha funcionat i què convé repetir.</li>
-        </ul>
-        <div class="lt" id="lt" role="group" aria-label="Com treballem jeorfa i NexMetis, pas a pas">
-          <div class="lt-k"><button type="button" id="lt-p" aria-label="Posar en pausa"></button><span><svg class="jof" viewBox="0 0 207 168" aria-hidden="true"><path fill="currentColor" d="M46 0h32v120a48 48 0 0 1-48 48H0v-32h30a16 16 0 0 0 16-16zM165 0h42v23h-15v8h12v21h-12v18h-27z"/><circle cx="121.500" cy="35" r="29.500" fill="none" stroke="currentColor" stroke-width="11"/><clipPath id="pe1"><path d="M90 0h32.200v70H90z"/></clipPath><clipPath id="pd1"><path d="M121.800 0h40v70h-40z"/></clipPath><g fill="#8fcdec" stroke="#8fcdec" stroke-width="4" stroke-linejoin="round"><g class="p1"><path clip-path="url(#pe1)" d="M112.500 20.500 137 35 112.500 49.500z"/></g><g class="p2"><path clip-path="url(#pd1)" d="M112.500 20.500 137 35 112.500 49.500z"/></g></g><path class="pt" d="M122 13v44" stroke="#ff3a24" stroke-width="3.600"/></svg><span class="sr">jeorfa</span></span><span><img src="media/logo-icon-96.webp" alt="NexMetis" width="96" height="96" loading="lazy"></span></div>
-          <div class="lt-v" id="lt-v"><div class="lt-in">
-            <input type="range" id="lt-r" min="0" max="26" step=".1" value="18" aria-label="Línia de temps">
-            <div class="ps j"><button type="button" data-t="0" style="--d:5;--fx:10%">Estudi</button><button type="button" data-t="5" style="--d:5;--fx:35%">Campanya</button><button type="button" data-t="10" style="--d:6;--fx:60%">Vídeo</button><button type="button" data-t="16" style="--d:5.5;--fx:80%">Xarxes</button><button type="button" data-t="21.5" style="--d:4.5;--fx:100%">Resultats</button></div>
-            <div class="ps n"><button type="button" data-t="5" data-f="16" style="--d:11;--s:5">Disseny de la web</button><button type="button" data-t="16" data-f="26" style="--d:10">La web, publicada</button></div>
-          </div></div>
-          <i class="cap-l" aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
-    <div class="wrap duet" data-llum="-.3 .1 50 .7 0; -.3 1.2 60 .8 0" data-llum-m="-.2 .1 20 .4 0; -.2 .98 20 .4 0">
-      <div class="lligam" aria-hidden="true"><svg class="jof" viewBox="0 0 207 168" aria-hidden="true"><path fill="currentColor" d="M46 0h32v120a48 48 0 0 1-48 48H0v-32h30a16 16 0 0 0 16-16zM165 0h42v23h-15v8h12v21h-12v18h-27z"/><circle cx="121.500" cy="35" r="29.500" fill="none" stroke="currentColor" stroke-width="11"/><clipPath id="pe2"><path d="M90 0h32.200v70H90z"/></clipPath><clipPath id="pd2"><path d="M121.800 0h40v70h-40z"/></clipPath><g fill="#8fcdec" stroke="#8fcdec" stroke-width="4" stroke-linejoin="round"><g class="p1"><path clip-path="url(#pe2)" d="M112.500 20.500 137 35 112.500 49.500z"/></g><g class="p2"><path clip-path="url(#pd2)" d="M112.500 20.500 137 35 112.500 49.500z"/></g></g><path class="pt" d="M122 13v44" stroke="#ff3a24" stroke-width="3.600"/></svg><i></i><img src="media/logo-icon.webp" alt="" width="512" height="512" loading="lazy"></div>
-      <p class="bod">jeorfa hi posa l’estratègia, les campanyes i els vídeos. Nosaltres, la web.</p>
-      <div class="duet-t"><p>És editor de vídeo, estrateg de màrqueting i community manager, i col·labora amb NexMetis.</p>
-        <div class="acts"><a class="btn" id="mk-go" href="ca.html?servicio=web-marketing#nx-contacto">Demanar web i màrqueting</a><a class="txt" href="https://jeorfa.nexsocial.org/trabajos/" target="_blank" rel="noopener">Veure els seus treballs<span class="sr"> (s’obre en una pestanya nova)</span></a></div>
-        <p class="jo-p">És un servei addicional: pots demanar només la web. La floristeria és un exemple.</p></div>
     </div>
   </section>
 
@@ -627,6 +380,7 @@
 </footer>
 
 <script src="nx-llum.js"></script>
+<script src="nx-flor.js?v=1"></script>
 <script src="nx-mobil.js?v=3"></script>
 <script src="nx-menu.js?v=2"></script>
 <script src="nx-cursor.js?v=2"></script>
@@ -666,26 +420,15 @@
   var small = window.matchMedia('(max-width: 960px)');
   function size() { if (small.matches) pick(); else setW(pos); }
   window.addEventListener('resize', size); if (small.matches) $('rz-n').textContent = 'mòbil'; else setW(1); size();
+  /* després d'estirar-se, passa un cop per les tres flors i s'atura a la primera */
+  function volta() { var f = $('rz-f'), l = ['ranunculo', 'rosa', 'tulipanes'], i = 0; setTimeout(function g() { if (f.hasAttribute('data-tocat') || i >= l.length) return; nxFlor(f).posa(l[i++]); setTimeout(g, 2200); }, 900); }
   /* un sol moviment d'invitació quan entra en pantalla, si ningú no l'ha tocat */
   if (!still && !small.matches && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; io.disconnect(); var t0 = null;
-      requestAnimationFrame(function f(t) { if (touched) return; if (t0 === null) t0 = t; var k = (t - t0 - 500) / 2600; if (k < 1) requestAnimationFrame(f); k = Math.max(0, Math.min(1, k)); setW(1 - .5 * Math.pow(Math.sin(k * Math.PI), 2)); });
+      requestAnimationFrame(function f(t) { if (touched) return; if (t0 === null) t0 = t; var k = (t - t0 - 500) / 2600; if (k < 1) requestAnimationFrame(f); k = Math.max(0, Math.min(1, k)); setW(1 - .5 * Math.pow(Math.sin(k * Math.PI), 2)); if (k === 1) volta(); });
     }, { threshold: .6 }); io.observe(rz);
-  }
-
-  /* 2 · el pla */
-  var cf = $('con-f'), li = [].slice.call(document.querySelectorAll('.ph li'));
-  function plan() {
-    var on = [].map.call(cf.querySelectorAll('input:checked'), function (i) { return i.value; });
-    li.forEach(function (l) { l.classList.toggle('on', on.indexOf(l.getAttribute('data-i')) >= 0); });
-    [].forEach.call(document.querySelectorAll('.ph'), function (p) { p.classList.toggle('empty', !p.querySelector('li.on')); });
-  }
-  cf.addEventListener('change', function (e) { plan(); if (e.target.checked && window.nxLlum) nxLlum.pols(document.querySelector('.plan')); }); cf.addEventListener('submit', function (e) { e.preventDefault(); }); plan();
-  $('con-go').addEventListener('click', function () {
-    var t = [].map.call(cf.querySelectorAll('input:checked'), function (i) { return '- ' + i.parentNode.querySelector('.tx').textContent; });
-    try { if (t.length) sessionStorage.setItem('nx-idea', 'Ens passa això:\n' + t.join('\n') + '\n'); } catch (err) {}
-  });
+  } else if (!still && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[es.length - 1].isIntersecting) { o.disconnect(); volta(); } }, { threshold: .6 }).observe(rz);
 
   /* 3 · digitalització: la llum porta l'avís de punta a punta */
   (function () {
@@ -697,9 +440,6 @@
       if (window.nxLlum) nxLlum.corre(l[0], l[l.length - 1], 350 + l.length * 850);
       l.forEach(function (e, i) { var f = function () { e.classList.add('on'); if (i === l.length - 1) b.disabled = false; }; if (still) f(); else tm.push(setTimeout(f, 350 + i * 850)); });
     }
-    var sec = $('digitalizacion'), db = [].slice.call($('dg-b').children);
-    function pan(i) { sec.classList.toggle('pd', i === 1); db.forEach(function (e, j) { e.setAttribute('aria-pressed', j === i); }); window.dispatchEvent(new Event('resize')); }
-    db.forEach(function (e, i) { e.addEventListener('click', function () { pan(i); if (!i) run(); }); }); if (location.hash === '#consultoria') pan(1);
     omple(); d.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); run(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); run(); } }, { threshold: .4 }).observe(d); else run();
   })();
@@ -707,78 +447,40 @@
   /* 4 · manteniment: un any de feina, i les dues maneres de canviar la web */
   (function () {
     var any = $('any'), l = [].slice.call($('any-l').children), au;
-    function show(i) { any.setAttribute('data-e', i); l.forEach(function (e, j) { e.classList.toggle('on', j === i); e.classList.toggle('fet', j < i); var b = e.firstElementChild; if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
+    /* cada mes, la flor que toca; el desembre següent, la mateixa web amb les dues llengües */
+    var fl = nxFlor($('aw-f')), mf = nxFlor($('aw-mf')), FL = ['ranunculo', 'ranunculo', 'tulipanes', 'rosa', 'tulipanes', 'ranunculo'];
+    function show(i) { fl.posa(FL[i], i === 3 ? 'Sant|Jordi' : i === 5 ? nxFlor.altra.ranunculo : null); mf.posa(FL[i], i === 5 ? nxFlor.altra.ranunculo : null); $('aw-av').classList.toggle('on', i === 1); $('aw-e').classList.toggle('on', i === 2); $('aw-c').classList.toggle('no', i < 2); any.setAttribute('data-e', i); l.forEach(function (e, j) { e.classList.toggle('on', j === i); e.classList.toggle('fet', j < i); var b = e.firstElementChild; if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
     if (window.nxAuto) au = nxAuto({ root: any, host: $('any-c'), swipe: any.querySelector('.aw'), n: l.length, ms: [3000, 3600, 3800, 3800, 3800, 4600], names: l.map(function (e) { return e.querySelector('.ms').textContent + ': ' + e.querySelector('b').textContent; }), show: show, label: 'Un any de feina', threshold: .35 }); else show(0);
     l.forEach(function (e, i) { e.firstElementChild.addEventListener('click', function () { if (au) au.go(i, true); else show(i); }); });
 
     var dos = $('dos'), bt = [].slice.call(dos.querySelectorAll('.dos-b button')), av = $('dw-a'), t = 0;
     function avis(v) { if (av.textContent === v) return; av.textContent = v; var p = av.parentNode; p.classList.remove('nou'); void p.offsetWidth; p.classList.add('nou'); }
-    function panell() { avis($('pn-t').value.trim() || ' '); $('dw-f').src = 'assets/dw/flor-' + dos.querySelector('[name=pnf]:checked').value + '.webp'; $('dw-o').classList.toggle('no', !$('pn-o').checked); }
+    function panell() { avis($('pn-t').value.trim() || ' '); nxFlor($('dw-f')).posa(dos.querySelector('[name=pnf]:checked').value); $('dw-o').classList.toggle('no', !$('pn-o').checked); }
     function envia() { var v = $('dx-t').value.trim() || $('dx-t').defaultValue; clearTimeout(t); $('dx-r').innerHTML = ''; t = setTimeout(function () { avis(v); $('dx-r').innerHTML = '<span>Fet. Ja està publicat.</span>'; }, still ? 0 : 700); }
-    function mode(m) { dos.setAttribute('data-m', m); bt.forEach(function (b, j) { b.setAttribute('aria-pressed', j === m); }); if (m) panell(); else { $('dw-f').src = 'assets/dw/flor-puesto.webp'; $('dw-o').classList.remove('no'); envia(); } }
+    function mode(m) { dos.setAttribute('data-m', m); bt.forEach(function (b, j) { b.setAttribute('aria-pressed', j === m); }); if (m) panell(); else { nxFlor($('dw-f')).posa('ranunculo'); $('dw-o').classList.remove('no'); envia(); } }
     bt.forEach(function (b, j) { b.addEventListener('click', function () { mode(j); }); });
     $('dx').addEventListener('submit', function (e) { e.preventDefault(); envia(); });
     $('dp-1').addEventListener('input', panell); av.textContent = 'Obert avui fins a les 20:00';
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); envia(); } }, { threshold: .5 }).observe(dos.querySelector('.dw')); else envia();
   })();
 
-  /* 5 · jeorfa i NexMetis: la pel·lícula en dues pistes. El temps mou el capçal, el tall i l'escena */
-  if (document.documentElement.classList.contains('nx-m') && window.nxFila) nxFila(document.querySelector('.notes'), { auto: false, label: 'Situaciones' });
-  /* el ganxo: el tall passa sol; amb el ratolí o el dit, el porta el visitant */
+  /* 5 · el vídeo de màrqueting: comença mut quan es veu; amb un clic torna a començar amb música.
+     La música sona un cop; després continua mut. Fora de pantalla s'atura. */
   (function () {
-    var g = $('ganx'), x = g.querySelector('.gx-x'), pp = $('gx-p'), lg = g.querySelector('.gx-h .jof'), cel = [].slice.call(g.querySelectorAll('.gx-m > div')), v = still ? 100 : 6, t = 0, on = !still, vis = false, raf = 0, last = 0, ma = null, car = false;
-    var PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', PA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
-    function pinta() {
-      var W = g.clientWidth, px = v / 100 * W; g.style.setProperty('--g', v.toFixed(2) + '%'); g.style.setProperty('--gt', Math.max(0, px - x.getBoundingClientRect().left + g.getBoundingClientRect().left).toFixed(1) + 'px');
-      var lr = lg.getBoundingClientRect(); lg.classList.toggle('talla', Math.abs(px + g.getBoundingClientRect().left - lr.left - lr.width * .58) < 70);
-      cel.forEach(function (c) { if (!c.offsetWidth) return; var o = px > c.offsetLeft + c.offsetWidth * .35, m = c.firstElementChild; c.classList.toggle('on', o); if (m.play && car) { if (o && vis && on) { if (m.paused) m.play().catch(function () {}); } else if (!m.paused) m.pause(); } });
-    }
-    /* recorregut: escombra 6 s, es queda muntat 4 s i torna enrere de pressa */
-    function cami(s) { s %= 11.2; var e = function (k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }; return s < 6 ? 6 + 94 * e(s / 6) : s < 10 ? 100 : 100 - 94 * e((s - 10) / 1.2); }
-    function pas(n) { raf = 0; if (!vis) return; var d = Math.min(.06, (n - last) / 1000); last = n; if (ma !== null) v += (ma - v) * Math.min(1, d * 9); else if (on) { t += d; var c = cami(t); v += (c - v) * Math.min(1, d * 10); } pinta(); if (on || ma !== null) raf = requestAnimationFrame(pas); }
-    function va() { if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(pas); } }
-    function boto() { pp.innerHTML = on ? PA : PL; pp.setAttribute('aria-label', on ? 'Posar en pausa' : 'Reproduir'); }
-    function mou(e) { var r = g.getBoundingClientRect(); ma = Math.max(3, Math.min(100, (e.clientX - r.left) / r.width * 100)); va(); }
-    if (still) { pp.style.display = 'none'; pinta(); return; }
-    g.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) mou(e); });
-    g.addEventListener('pointerleave', function () { if (ma === null) return; ma = null; t = 6 * Math.sqrt(Math.max(0, Math.min(1, (v - 6) / 94)) / 2); if (v > 53) t = 6 * (1 - Math.sqrt(Math.max(0, 1 - (v - 6) / 94) / 2)); va(); });
-    pp.addEventListener('click', function () { on = !on; boto(); pinta(); va(); });
-    window.addEventListener('resize', pinta); boto(); pinta();
-    var arr = function () { if (car) return; car = true; [].forEach.call(g.querySelectorAll('video'), function (m) { if (m.offsetWidth) { m.preload = 'auto'; m.src = m.getAttribute('data-src'); } }); };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; pinta(); va(); }, { threshold: .15 }).observe(g), new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); arr(); } }, { rootMargin: '700px 0px' }).observe(g); else { vis = true; arr(); va(); }
-  })();
-  (function () {
-    var film = $('film'), lt = $('lt'), lv = $('lt-v'), r = $('lt-r'), pp = $('lt-p'), bt = [].slice.call(lt.querySelectorAll('.ps button')), T = 26, IN = [0, 5, 10, 16, 21.5], NOM = ['Estudi', 'Campanya', 'Vídeo', 'Xarxes i web', 'Resultats'];
-    var t = still ? 19 : 0, on = !still, vis = false, last = 0, raf = 0, e = 0, dit = false, llis = window.matchMedia('(max-width: 960px)');
-    var PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', PA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
-    function cel() {
-      /* on és la cel·la del dimecres: la foto s'hi retalla a sobre */
-      var s = film.querySelector('.fm').getBoundingClientRect(), h = film.querySelector('.hoy'), w = h.offsetWidth, x = 0, y = 0, n = h; while (n && !n.classList.contains('fm')) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
-      film.style.setProperty('--cl', x + 'px'); film.style.setProperty('--ct', y + 'px'); film.style.setProperty('--cw', w + 'px'); film.style.setProperty('--ch', h.offsetHeight + 'px'); return s;
-    }
-    function pinta(mou) {
-      var n = 1; IN.forEach(function (v, i) { if (t >= v - .001) n = i + 1; });
-      if (n !== e) { e = n; film.setAttribute('data-e', n); r.setAttribute('aria-valuetext', NOM[n - 1]); }
-      /* el tall: brut a l'esquerra, muntat a la dreta; escombra la pantalla durant el vídeo */
-      var c = t < 10 ? (t < 5 ? 100 : 0) : t < 16 ? 100 - 100 * Math.pow(Math.max(0, Math.min(1, (t - 10.7) / 3.9)), 1.25) : 0;
-      if (n === 3 && t < 10.7) c = 100; film.style.setProperty('--c', c.toFixed(2) + '%'); lt.style.setProperty('--p', (t / T).toFixed(4)); r.value = t;
-      bt.forEach(function (b, i) { var a = +b.getAttribute('data-t'), z = b.hasAttribute('data-f') ? +b.getAttribute('data-f') : (IN[IN.indexOf(a) + 1] || T + 1); b.classList.toggle('on', t >= a - .001 && t < z); });
-      if (mou && llis.matches) lv.scrollLeft = t / T * (lv.scrollWidth - lv.clientWidth);
-    }
-    function boto() { pp.innerHTML = on ? PA : PL; pp.setAttribute('aria-label', on ? 'Posar en pausa' : 'Reproduir'); }
-    function pas(n) { raf = 0; if (!on || !vis) return; var d = Math.min(.06, (n - last) / 1000); last = n; t += d; if (t >= T) t = 0; pinta(true); raf = requestAnimationFrame(pas); }
-    function va() { if (on && vis && !raf) { last = performance.now(); raf = requestAnimationFrame(pas); } }
-    function salta(v, para) { t = v; if (para) { on = false; boto(); } pinta(true); }
-    if (!still) film.classList.add('anim');
-    pp.addEventListener('click', function () { on = !on; boto(); va(); });
-    r.addEventListener('input', function () { salta(+r.value, true); });
-    bt.forEach(function (b) { b.addEventListener('click', function () { salta(+b.getAttribute('data-t') + (still ? 3 : 0), still); va(); }); });
-    /* al mòbil la línia es passa amb el dit sota el capçal fix, com en un editor */
-    lv.addEventListener('touchstart', function () { dit = true; on = false; boto(); }, { passive: true });
-    lv.addEventListener('scroll', function () { if (!on && dit && llis.matches) { t = lv.scrollLeft / Math.max(1, lv.scrollWidth - lv.clientWidth) * T; pinta(false); } }, { passive: true });
-    new ResizeObserver(cel).observe(film.querySelector('.fm')); if (document.fonts && document.fonts.ready) document.fonts.ready.then(cel);
-    boto(); cel(); pinta(true);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { vis = x[x.length - 1].isIntersecting; va(); }, { threshold: .35 }).observe(film.querySelector('.fm')); else { vis = true; va(); }
+    var b = $('vm'), v = $('vm-v'), so = $('vm-so'), pp = $('vm-p'), lb = so.querySelector('span'), dret = window.matchMedia('(max-width: 760px)').matches, base = 'media/' + v.dataset.film + (dret ? '-m' : ''), vis = false, parat = still, fet = false;
+    v.muted = true; v.poster = base + '-poster.webp';
+    function pinta() { var s = !v.muted && !v.paused; b.classList.toggle('is-so', s); b.classList.toggle('is-parat', v.paused); so.setAttribute('aria-pressed', s); lb.textContent = s ? so.dataset.on : so.dataset.off; pp.setAttribute('aria-label', v.paused ? pp.dataset.play : pp.dataset.pausa); }
+    function src() { if (!fet) { fet = true; v.src = base + (dret ? '' : window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1400 ? '-1080' : '-720') + '.mp4?v=1'; } }
+    function va() { src(); var p = v.play(); if (p) p.catch(pinta); }
+    function musica() { parat = false; src(); v.muted = false; v.volume = .9; try { v.currentTime = 0; } catch (e) {} va(); }
+    so.addEventListener('click', function () { if (v.muted || v.paused) musica(); else { v.muted = true; pinta(); } });
+    v.addEventListener('click', function () { if (v.muted) musica(); });
+    pp.addEventListener('click', function () { if (v.paused) { parat = false; va(); } else { parat = true; v.pause(); } });
+    v.addEventListener('ended', function () { v.muted = true; v.currentTime = 0; va(); });
+    ['play', 'pause', 'volumechange', 'playing'].forEach(function (n) { v.addEventListener(n, pinta); });
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; if (parat) return; if (vis) va(); else v.pause(); }, { threshold: .25 }).observe(v); }
+    document.addEventListener('visibilitychange', function () { if (parat) return; if (document.hidden) v.pause(); else if (vis) va(); });
+    pinta();
   })();
   $('mk-go').addEventListener('click', function () { try { sessionStorage.setItem('nx-idea', 'Vull web i màrqueting alhora.\nQuè venc: \nA qui: \nLes meves xarxes ara: \n'); } catch (e) {} });
 })();

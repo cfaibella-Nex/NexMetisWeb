@@ -103,15 +103,48 @@
   .end .wrap { padding: clamp(80px, 13vh, 140px) 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 34px; }
   .end h2 { font-size: clamp(42px, 7vw, 108px); max-width: 10.5ch; line-height: .95; letter-spacing: -.025em; } .end p { margin: 0 0 22px; max-width: 34ch; font-size: 19px; line-height: 1.5; }
 
+  /* invitació de boda: demo amb dades inventades */
+  .p-boda .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 60px; align-items: center; }
+  .inv { width: min(384px, 88vw); margin-inline: auto; aspect-ratio: 600/1236; border: 8px solid #1B1613; border-radius: 48px; overflow: hidden; position: relative; isolation: isolate; background: #1B1613; color: #fff; font-family: var(--sans); box-shadow: 0 40px 100px rgba(47,43,25,.45); }
+  .inv .sl { position: absolute; inset: 0; padding: 92px 24px 92px; text-align: center; opacity: 0; visibility: hidden; transition: opacity 1000ms ease, visibility 0s 1000ms; }
+  .inv .sl.on { opacity: 1; visibility: visible; transition: opacity 1000ms ease; z-index: 1; }
+  .inv .ft { position: absolute; inset: 0; z-index: -1; overflow: hidden; } .inv .ft > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .inv .ft::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(16,12,9,.42), rgba(16,12,9,0) 17%, rgba(16,12,9,0) 78%, rgba(16,12,9,.5)); }
+  /* moviment lent de càmera mentre dura cada pantalla */
+  .inv .sl.on .ft img { animation: cam 9s linear both; animation-play-state: var(--pl, running); } @keyframes cam { from { transform: scale(1.02); } to { transform: scale(1.13); } }
+  .inv .s-nuv .ft img { transform-origin: 38% 88%; } .inv .s-ani .ft img { transform-origin: 50% 60%; } .inv .s-man .ft img { transform-origin: 48% 58%; }
+  .inv .s-mas .ft img { width: auto; max-width: none; } .inv .sl.s-mas.on .ft img { animation-name: pan; } @keyframes pan { from { transform: translateX(-4%) scale(1.03); } to { transform: translateX(-38%) scale(1.03); } }
+  .inv .sl > :not(.ft) { opacity: 0; transform: translateY(16px); } .inv .sl.on > :not(.ft) { opacity: 1; transform: none; transition: opacity 900ms ease 600ms, transform 1100ms var(--ease) 600ms; } .inv .sl.on > :not(.ft) ~ :not(.ft) { transition-delay: 1000ms; }
+  .inv .fl { position: absolute; inset: 0; z-index: 2; background: #fff; opacity: 0; pointer-events: none; } .inv .fl.on { animation: esclat 1500ms ease-out both; } @keyframes esclat { from { opacity: 1; } to { opacity: 0; } }
+
+  .inv h3, .inv .it, .inv .pl b { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; margin: 0; letter-spacing: 0; }
+  .inv p { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 500; } .inv h3 { font-size: 44px; line-height: 1; }
+  .inv .s-dia .it { position: absolute; left: 24px; right: 24px; bottom: 122px; font-size: 38px; line-height: 1.02; text-shadow: 0 2px 20px rgba(0,0,0,.8); }
+  .inv .s-nuv { text-shadow: 0 1px 18px rgba(20,24,8,.7); } .inv .cas { font-size: 29px; line-height: 1.1; } .inv .nm { margin-top: 8px; font-size: 82px; line-height: .78; } .inv .nm span { font-size: .58em; }
+  .inv .s-ani { color: #2A1E17; } .inv .dia { margin: 8px auto 0; max-width: 6.4em; font-size: 47px; line-height: .94; }
+  .inv .cd { position: absolute; left: 22px; right: 22px; bottom: 104px; display: grid; grid-template-columns: repeat(4, 1fr); color: #fff; text-shadow: 0 1px 14px rgba(20,12,8,.9), 0 0 3px rgba(20,12,8,.7); } .inv .cd div { font-size: 15px; font-weight: 600; } .inv .cd b { display: block; font: 600 46px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+  .inv .pl { position: absolute; left: 16px; right: 16px; bottom: 86px; padding: 24px 18px 20px; border-radius: 22px; background: #FFFAF1; color: #2A1E17; } .inv .pl h3 { font-size: 36px; } .inv .pl p { margin-top: 12px; font-size: 16px; } .inv .pl b { display: block; font-size: 26px; line-height: 1.1; } .inv .pl .mp { color: #8B3A1C; font-weight: 600; }
+  .inv .s-nit .ft::after { background: linear-gradient(rgba(10,10,24,.66), rgba(10,10,24,.62) 58%, rgba(10,10,24,.3) 78%, rgba(10,10,24,.6)); }
+  .inv dl { margin: 26px 0 0; } .inv dl div { padding: 13px 0; } .inv dt { font: 600 34px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: #FFD98C; } .inv dd { margin: 4px 0 0; font-size: 18px; font-weight: 500; }
+  .inv .s-man { color: #2A130C; } .inv .s-man h3 { font-size: 56px; line-height: .9; }
+  .inv .rs { position: absolute; left: 20px; right: 20px; bottom: 104px; } .inv .rs button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 54px; padding: 16px 26px; border-radius: 40px; background: #1F6B3A; color: #fff; font-size: 17px; font-weight: 700; } .inv .rs button:hover { background: #17522C; } .inv .rs button:focus-visible { outline: 3px solid #2A130C; outline-offset: 3px; } .inv .rs small { display: block; margin-top: 12px; font-size: 15px; font-weight: 600; line-height: 1.4; } .inv .rs small:empty { display: none; }
+
+  .inv .ba { position: absolute; z-index: 3; left: 26px; right: 26px; top: 22px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; } .inv .ba i { height: 3px; border-radius: 3px; background: linear-gradient(#fff, #fff) 0 0 / calc(var(--k, 0) * 100%) 100% no-repeat, rgba(255,255,255,.4); box-shadow: 0 0 5px rgba(0,0,0,.35); }
+  .inv .mu { all: unset; box-sizing: border-box; position: absolute; z-index: 3; right: 18px; top: 34px; min-height: 44px; padding: 0 16px; border-radius: 30px; cursor: pointer; font-size: 14px; font-weight: 600; line-height: 44px; color: #fff; text-shadow: 0 0 8px rgba(0,0,0,.8), 0 0 2px rgba(0,0,0,.8); }
+  .inv nav { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 22px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .inv nav button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 46px; padding: 0 18px; border-radius: 30px; font-size: 15px; font-weight: 600; line-height: 46px; text-align: center; justify-self: start; background: rgba(27,22,19,.82); color: #fff; } .inv nav button:last-child { justify-self: end; background: #FFFAF1; color: #1B1613; }
+  .inv nav button:hover { background: #1B1613; } .inv nav button:last-child:hover { background: #fff; } .inv nav button[disabled] { visibility: hidden; } .inv :is(nav button, .mu):focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #1B1613; }
+  @media (max-height: 930px) and (min-width: 961px) { .inv { zoom: .86; } } @media (max-height: 800px) and (min-width: 961px) { .inv { zoom: .8; } } @media (max-height: 720px) and (min-width: 961px) { .inv { zoom: .68; } }
+
   @media (max-width: 960px) {
     .peek { display: none; } .idx { min-height: 0; padding: 110px 0 60px; } .names a { font-size: clamp(36px, 11vw, 60px); padding: 5px 0; line-height: 1.03; }
     .pj { min-height: 0; padding: 90px 0; } .edge, .edge.r, .edge.l { width: calc(100% - 20px); grid-template-columns: minmax(0, 1fr); gap: 34px; margin: 0; }
     .edge.r { margin-left: 20px; } .edge.r > div:first-child { padding-right: 20px; } .edge.l > div:last-child { padding-left: 20px; } .edge.l > .view { grid-row: 2; } .edge.l > div:last-child { grid-row: 1; }
     .p-abd .in { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 26px; } .p-abd .in > div:last-child { order: -1; } .p-abd .ph { right: -2%; }
     .p-feb .ph { left: 0; } .p-feb .tabs, .p-mor .tabs { padding-left: 27%; } .p-nex .ph { right: 4%; top: auto; bottom: 18px; } .edge.l .tabs { padding-left: 20px; padding-right: 26%; } .p-can .ph { left: -2%; bottom: 20px; } .p-can .tabs { padding-left: 18%; }
-    .tabs { gap: 0 18px; } .own li { grid-template-columns: minmax(0, 1fr); gap: 34px; } .own li { gap: 14px; }
+    .tabs { gap: 0 18px; } .p-boda .wrap { grid-template-columns: minmax(0, 1fr); gap: 34px; } .own li { grid-template-columns: minmax(0, 1fr); gap: 34px; } .own li { gap: 14px; }
   }
-  @media (prefers-reduced-motion: reduce) {  body, .scr img, .peek img, .inv .sl, .names a { transition: none; } .ph { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .inv .sl, .inv .sl > * { transition: none !important; } .inv .ft img, .inv .fl.on { animation: none !important; } body, .scr img, .peek img, .inv .sl, .names a { transition: none; } .ph { transform: none; } }
   /* mateix tall reforçat de Bodoni que a la resta de pàgines */
   main h1, main h2, .own h3, .names a { font-optical-sizing: none; font-variation-settings: 'opsz' 18; letter-spacing: -.028em; }
 
@@ -156,7 +189,7 @@
   .nx-m .pub-g::-webkit-scrollbar, .nx-m .own ul::-webkit-scrollbar { display: none; }
   .nx-m .pub-g > li, .nx-m .own li { flex: 0 0 88%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; } .nx-m .own li { flex-basis: 82%; align-content: start; border: 0; padding: 0; } .nx-m .own img { order: -1; }
   .nx-m .pub-fi { margin-top: 18px; } .nx-m .pub-fi p { font-size: 18px; } .nx-m .tauler { padding: 20px; box-shadow: none; } .nx-m .agenda, .nx-m .xat { box-shadow: 0 6px 18px rgba(11,42,28,.14); }
-  .nx-m .own { padding: 54px 0 34px; } .nx-m .end .wrap { padding: 54px 0; }
+  .nx-m .p-boda { padding: 48px 0; } .nx-m .p-boda .wrap { gap: 30px; } .nx-m .inv { zoom: .86; } .nx-m .own { padding: 54px 0 34px; } .nx-m .end .wrap { padding: 54px 0; }
   .nx-m .pj { grid-template-columns: minmax(0, 1fr); } .nx-m .pj-c { transition: background-color 500ms var(--ease); } .nx-m .pub h3 { font-size: 30px; }
 </style>
 <link rel="stylesheet" href="nx-mobil.css?v=2">
@@ -193,9 +226,11 @@
         <li><a href="#nex" data-k="nex">NexSocial</a></li>
         <li><a href="#com" data-k="com">Comunitat NexSocial</a></li>
         <li><a href="#can" data-k="can">AV Canyadó</a></li>
+        <li><a href="#mor" data-k="mor">Cooperativa La Moral</a></li>
+        <li><a href="#boda" data-k="boda">Invitación de boda</a></li>
       </ul>
     </div>
-    <div class="peek" id="peek" aria-hidden="true"><img data-k="feb" src="assets/p/feb-1.webp" alt="" class="on"><img data-k="abd" src="assets/p/abd-1.webp" alt=""><img data-k="nex" src="assets/p/nex-1.webp" alt=""><img data-k="com" src="assets/p/com-1.webp" alt=""><img data-k="can" src="assets/p/can-1.webp" alt=""></div>
+    <div class="peek" id="peek" aria-hidden="true"><img data-k="feb" src="assets/p/feb-1.webp" alt="" class="on"><img data-k="abd" src="assets/p/abd-1.webp" alt=""><img data-k="nex" src="assets/p/nex-1.webp" alt=""><img data-k="com" src="assets/p/com-1.webp" alt=""><img data-k="can" src="assets/p/can-1.webp" alt=""><img data-k="mor" src="assets/p/mor-1.webp" alt=""><img data-k="boda" src="assets/p/boda-1.webp?v=2" alt=""></div>
   </section>
 
   <section class="pj p-feb" id="feb" data-b="#6E0F20" data-f="#FFF3E2">
@@ -329,6 +364,47 @@
     </div>
   </section>
 
+  <section class="pj p-mor" id="mor" data-b="#EBCBA9" data-f="#4A1220">
+    <div class="edge r">
+      <div>
+        <p class="cat">Web cultural</p>
+        <h2>Cooperativa La Moral</h2>
+        <p class="d">Web del ateneo cooperativo de 1904 en Badalona: historia, salas para entidades y alta de socios.</p>
+        <div class="acts"><a class="btn" href="https://lamoral.nexsocial.org" target="_blank" rel="noopener">Visitar la web<span class="sr"> de Cooperativa La Moral (se abre en una pestaña nueva)</span></a></div>
+      </div>
+      <div class="view">
+        <div class="scr"><img class="on" src="assets/p/mor-1.webp" alt="Cooperativa La Moral: inicio" loading="lazy"><img src="assets/p/mor-2.webp" alt="Cooperativa La Moral: salas" loading="lazy"></div>
+        <div class="tabs" role="group" aria-label="Pantallas de Cooperativa La Moral"><button type="button" aria-pressed="true">Inicio</button><button type="button" aria-pressed="false">Salas</button></div>
+        <div class="ph"><img src="assets/p/mor-m.webp" alt="Cooperativa La Moral en el móvil" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pj p-boda" id="boda" data-b="#E6E9D6" data-f="#2F3F23">
+    <div class="wrap">
+      <div>
+        <p class="cat">Invitación digital</p>
+        <h2>Una boda contada en el móvil</h2>
+        <p class="d">Se recorre como una historia: cuenta atrás, lugar, programa del día y confirmación de asistencia por WhatsApp. Pasa sola, como un vídeo, con música si la quieres.</p>
+        <p class="d">Hecha para una pareja real. Aquí hemos cambiado nombres, fecha, lugar, fotos y música para proteger su privacidad.</p>
+        <div class="acts"><a class="btn" id="boda-go" href="index.html?servicio=diseno-web#nx-contacto">Quiero una invitación así</a></div>
+      </div>
+      <div class="inv" id="inv" role="group" aria-label="Demostración de la invitación, con pantallas que pasan solas">
+        <div class="sl s-dia on"><div class="ft"><video src="assets/p/boda/diamant.mp4" poster="assets/p/boda/diamant.webp" muted playsinline preload="none" aria-hidden="true"></video></div><p class="it">Tenemos algo que contarte</p></div>
+        <div class="sl s-nuv"><div class="ft"><img src="assets/p/boda/nuvis.webp" alt="Una pareja de novios bajo un gran árbol, a contraluz" loading="lazy" width="600" height="1236"></div><p class="it cas">¡Nos casamos!</p><h3 class="nm">Laura <span>y</span> Marc</h3></div>
+        <div class="sl s-ani"><div class="ft"><img src="assets/p/boda/anells.webp" alt="Dos alianzas en una rama escarchada" loading="lazy" width="600" height="1236"></div><p>Resérvate el día</p><p class="it dia">Sábado, 19 de junio de 2027</p><div class="cd" id="cd"><div><b>0</b>días</div><div><b>0</b>horas</div><div><b>0</b>min</div><div><b>0</b>seg</div></div></div>
+        <div class="sl s-mas"><div class="ft"><img src="assets/p/boda/masia.webp" alt="Una masía con arcos, cipreses y una fuente en el patio" loading="lazy" width="1130" height="1236"></div><div class="pl"><h3>¿Dónde será?</h3><p><b>La ceremonia</b> Jardín de la masía, 12:00</p><p><b>El banquete</b> Sala grande, 14:00</p><p class="mp">Con mapa para llegar.</p></div></div>
+        <div class="sl s-nit"><div class="ft"><img src="assets/p/boda/nit.webp" alt="" loading="lazy" width="600" height="1236"></div><h3>El gran día</h3><dl><div><dt>12:00</dt><dd>Ceremonia</dd></div><div><dt>13:00</dt><dd>Aperitivo</dd></div><div><dt>14:00</dt><dd>Banquete</dd></div><div><dt>18:00</dt><dd>Baile y fiesta</dd></div></dl></div>
+        <div class="sl s-man"><div class="ft"><img src="assets/p/boda/mans.webp" alt="Dos manos con alianza, cogidas por el meñique" loading="lazy" width="600" height="1236"></div><h3>¿Contamos contigo?</h3><div class="rs"><button type="button" id="inv-w">Confirmar por WhatsApp</button><small id="inv-m" aria-live="polite"></small></div></div>
+        <div class="fl" aria-hidden="true"></div>
+        <div class="ba" id="inv-b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="mu" id="inv-mu" aria-pressed="false">Poner música</button>
+        <nav aria-label="Pantallas de la invitación"><button type="button" id="inv-p" disabled>Atrás</button><button type="button" id="inv-s" aria-pressed="false">Pausa</button><button type="button" id="inv-n">Sigue</button></nav>
+        <audio id="inv-a" src="assets/p/boda/musica.m4a" preload="none" loop></audio>
+      </div>
+    </div>
+  </section>
+
   <section class="own" data-b="#0C1424" data-f="#FDFAF5" aria-labelledby="own-h">
     <div class="wrap">
       <h2 id="own-h">Herramientas propias</h2>
@@ -388,7 +464,7 @@
   var secs = [].slice.call(document.querySelectorAll('[data-b]')), cur = null, q = false, phones = [].slice.call(document.querySelectorAll('.pj .ph'));
   function tint(s) { B.setProperty('--pb', s.getAttribute('data-b')); B.setProperty('--pf', s.getAttribute('data-f')); }
   /* al mòbil les cinc webs van en un carrusel que passa sol: una pantalla en lloc de cinc */
-  var car = null, carOn = null, pas = null, KEY = ['feb', 'abd', 'nex', 'can'];
+  var car = null, carOn = null, pas = null, KEY = ['feb', 'abd', 'nex', 'can', 'mor'];
   function tick() {
     q = false; var m = window.innerHeight * .55, i, r;
     for (i = 0; i < secs.length; i++) { if (car && secs[i] !== carOn && secs[i].parentNode === car) continue; r = secs[i].getBoundingClientRect(); if (r.top <= m && r.bottom > m) { if (cur !== secs[i]) { cur = secs[i]; tint(cur); } break; } }
@@ -432,6 +508,40 @@
     }); });
   });
 
+  (function () {
+  /* invitació de boda: pantalles que passen soles, com un vídeo */
+  var iv = $('inv'), sl = [].slice.call(iv.querySelectorAll('.sl')), bar = [].slice.call($('inv-b').children), dv = iv.querySelector('video'), au = $('inv-a'), n = 0;
+  var DUR = [4900, 5600, 7600, 7000, 6600, 6000], el = 0, last = 0, vis = false, stop = window.matchMedia('(prefers-reduced-motion: reduce)').matches, calm = stop;
+  function paint() { bar.forEach(function (b, i) { b.style.setProperty('--k', i < n ? 1 : i > n ? 0 : Math.min(1, el / DUR[n]).toFixed(3)); }); }
+  function state() {
+    var run = vis && !stop; iv.style.setProperty('--pl', run ? 'running' : 'paused');
+    $('inv-s').textContent = stop ? 'Continuar' : 'Pausa'; $('inv-s').setAttribute('aria-pressed', stop);
+    if (n === 0 && run) { var p = dv.play(); if (p && p.catch) p.catch(function () {}); } else dv.pause();
+    if (!vis && !au.paused) au.pause(); else if (vis && iv.classList.contains('so') && au.paused) au.play().catch(function () {});
+  }
+  function go(i) {
+    var from = n; n = (i + sl.length) % sl.length; el = 0;
+    sl.forEach(function (s, k) { s.classList.toggle('on', k === n); });
+    if (n === 0) { try { dv.currentTime = 0; } catch (e) {} }
+    var f = iv.querySelector('.fl'); f.classList.remove('on'); if (from === 0 && n === 1 && !calm) { void f.offsetWidth; f.classList.add('on'); }
+    $('inv-p').disabled = n === 0; $('inv-s').style.visibility = n === sl.length - 1 ? 'hidden' : ''; $('inv-n').textContent = n === sl.length - 1 ? 'Volver a verla' : 'Sigue'; paint(); state();
+  }
+  function tick(t) {
+    var d = Math.min(100, t - last); last = t;
+    if (vis && !stop) { el += d; paint(); if (el >= DUR[n]) { if (n < sl.length - 1) go(n + 1); else el = DUR[n]; } }
+    if (vis) requestAnimationFrame(tick);
+  }
+  $('inv-n').addEventListener('click', function () { go(n + 1); }); $('inv-p').addEventListener('click', function () { go(n - 1); });
+  $('inv-s').addEventListener('click', function () { stop = !stop; state(); });
+  $('inv-mu').addEventListener('click', function () { var on = iv.classList.toggle('so'); au.volume = .8; if (on) au.play().catch(function () {}); else au.pause(); this.textContent = on ? 'Quitar música' : 'Poner música'; this.setAttribute('aria-pressed', on); });
+  new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v === vis) return; vis = v; state(); if (vis) { last = performance.now(); requestAnimationFrame(tick); } }, { threshold: .35 }).observe(iv);
+  paint(); state();
+  $('inv-w').addEventListener('click', function () { $('inv-m').textContent = 'En la invitación de verdad se abre WhatsApp con el mensaje ya escrito.'; stop = true; state(); });
+  var end = new Date(2027, 5, 19, 12, 0, 0), cd = $('cd').querySelectorAll('b');
+  function clock() { var s = Math.max(0, Math.floor((end - new Date()) / 1000)); [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach(function (v, i) { cd[i].textContent = v; }); }
+  clock(); setInterval(function () { if (n === 2) clock(); }, 1000);
+  })();
+  $('boda-go').addEventListener('click', function () { try { sessionStorage.setItem('nx-idea', 'Quiero una invitación digital de boda.\nFecha aproximada: \n'); } catch (e) {} });
 })();
 (function () {
   /* Comunitat: publicar -> agenda -> enllaç -> inscripcions */

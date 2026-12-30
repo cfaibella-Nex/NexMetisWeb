@@ -18,7 +18,7 @@
 
   v.muted = true; v.defaultMuted = true;
   v.poster = base + '-poster.webp';
-  v.src = base + (dret ? '' : gran ? '-1080' : '-720') + '.mp4?v=1';
+  v.src = base + (dret ? '' : gran ? '-1080' : '-720') + '.mp4?v=3';
 
   function pinta() {
     var sona = !v.muted && !v.paused;

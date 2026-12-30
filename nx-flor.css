@@ -1,0 +1,40 @@
+/* nx-flor.css — la web d'exemple: una floristeria on el producte és la pàgina.
+   La flor omple la pantalla, el seu nom hi queda darrere i tot el que es toca és a baix,
+   on arriba el polze. Triar una altra flor canvia el color de tota la web. */
+@font-face { font-family: Anton; src: url(assets/anton.woff2) format('woff2'); font-display: swap; }
+.flo { --bg: #FFC52E; --tx: #C4004A; --ink: #2A0716; position: relative; isolation: isolate; overflow: hidden; container: flo / size; background: var(--bg); color: var(--ink); font-family: Archivo, sans-serif; transition: background-color 700ms cubic-bezier(.2,.8,.2,1); }
+.flo[data-f=ranunculo] { --bg: #0F5138; --tx: #FF9CC4; } .flo[data-f=rosa] { --bg: #FFA3C0; --tx: #B8002B; }
+.flo p { margin: 0; }
+.flo-n { position: absolute; z-index: 1; left: 0; right: 0; top: 0; bottom: var(--dk, 92px); display: grid; place-items: center; pointer-events: none; }
+.flo-n b { grid-area: 1 / 1; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; color: var(--tx); font-size: min(calc(100cqw / var(--c)), calc((100cqh - var(--dk, 92px)) * .98)); line-height: 1.02; letter-spacing: -.012em; white-space: nowrap; clip-path: inset(100% -5% 0 -5%); transform: translateY(14%); transition: clip-path 620ms cubic-bezier(.6,0,.2,1), transform 620ms cubic-bezier(.6,0,.2,1); }
+.flo-n b.on { clip-path: inset(-15% -5% -5% -5%); transform: none; transition-delay: 160ms; }
+.flo-n i { font-style: normal; }
+.flo-p { position: absolute; z-index: 2; inset: 0 0 var(--dk, 92px); overflow: hidden; pointer-events: none; }
+.flo-p img { position: absolute; left: 50%; top: var(--t); height: var(--h); width: auto; max-width: none; margin-left: calc(var(--h) * var(--r) * -.5); transform: translateY(112%) rotate(7deg); transform-origin: 50% 100%; transition: transform 620ms cubic-bezier(.6,0,.7,.2); }
+.flo-p img.on { transform: none; transition: transform 1000ms cubic-bezier(.17,1.12,.36,1) 180ms; }
+.flo-p [data-i=tulipanes] { --r: .6594; --h: min(172cqh, 90cqw); --t: 5cqh; } .flo-p [data-i=ranunculo] { --r: .8899; --h: min(142cqh, 70cqw); --t: 9cqh; } .flo-p [data-i=rosa] { --r: .4865; --h: min(222cqh, 112cqw); --t: 5cqh; }
+/* el que es toca, a baix: marca, flors i encàrrec */
+.flo-d { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: var(--dk, 92px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; background: var(--ink); color: #FFF6EC; }
+.flo-m { align-self: center; padding-left: 28px; font-family: Anton, Impact, sans-serif; font-size: 25px; line-height: 1; white-space: nowrap; } .flo-m small { display: block; margin-top: 7px; font: 400 15px/1.2 Archivo, sans-serif; color: #F2CFDA; }
+.flo-t { display: flex; align-items: center; gap: 8px; }
+.flo-t button, .flo-t span { all: unset; box-sizing: border-box; position: relative; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; cursor: pointer; background: #FFC52E; box-shadow: 0 0 0 0 #FFF6EC; transition: box-shadow 260ms; } .flo-t span { cursor: default; }
+.flo-t [data-k=ranunculo] { background: #0F5138; } .flo-t [data-k=rosa] { background: #FFA3C0; }
+.flo-t img { position: absolute; left: 50%; top: 8%; width: 112%; height: auto; transform: translateX(-50%); max-width: none; } .flo-t [data-k=rosa] img { width: 150%; left: 56%; } .flo-t [data-k=ranunculo] img { width: 92%; top: 22%; }
+.flo-t .on { box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px #FFF6EC; } .flo-t button:focus-visible { outline: 3px solid #7FD4FF; outline-offset: 7px; }
+.flo-c { justify-self: end; display: grid; place-items: center; align-self: stretch; min-width: 190px; padding: 0 34px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 19px; white-space: nowrap; transition: background-color 700ms cubic-bezier(.2,.8,.2,1), transform 460ms cubic-bezier(.2,.8,.2,1); } .flo[data-f=ranunculo] .flo-c { background: #FF9CC4; }
+.flo-c.no { transform: translateY(101%); }
+/* peces que apareixen quan la web creix: l'avís, l'encàrrec i la segona llengua */
+.flo-av { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 50px; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: #FFF6EC; font-size: 18px; font-weight: 600; text-align: center; transform: translateY(-101%); transition: transform 620ms cubic-bezier(.2,.8,.2,1); } .flo-av.on { transform: none; }
+.flo-av.nou span { animation: flo-av 520ms cubic-bezier(.2,.8,.2,1); } @keyframes flo-av { from { transform: translateY(100%); opacity: 0; } }
+.flo-e { position: absolute; z-index: 3; left: 0; right: 0; bottom: var(--dk, 92px); display: grid; grid-template-columns: 1fr 1fr auto; background: #FFF6EC; font-weight: 600; font-size: 19px; transform: translateY(101%); transition: transform 760ms cubic-bezier(.2,.9,.2,1); } .flo-e.on { transform: none; }
+.flo-e span { padding: 14px 24px 17px; border-right: 1px solid rgba(42,7,22,.2); white-space: nowrap; } .flo-e small { display: block; margin-bottom: 3px; font-size: 14px; font-weight: 500; } .flo-e em { font-style: normal; display: grid; place-items: center; padding: 0 30px; background: var(--tx); color: #fff; } .flo[data-f=ranunculo] .flo-e em { background: #0F5138; }
+.flo-l { display: flex; gap: 0; margin-left: 14px; border: 2px solid #FFF6EC; border-radius: 99px; overflow: hidden; } .flo-l i { font-style: normal; font-weight: 700; font-size: 16px; padding: 8px 13px; } .flo-l i + i { background: #FFF6EC; color: var(--ink); }
+@container flo (max-width: 820px) { .flo-m small { display: none !important; } .flo-m { padding-left: 20px; font-size: 21px; } .flo-c { min-width: 0; padding: 0 24px; font-size: 17px; } .flo-t button, .flo-t span { width: 50px; height: 50px; } }
+/* dreta com un mòbil: el nom es parteix i ocupa mitja pantalla; el botó, de banda a banda */
+@container flo (max-aspect-ratio: 1/1) {
+  .flo-n { bottom: var(--dk2, 138px); } .flo-n b { font-size: min(calc(100cqw / var(--c2)), calc((100cqh - var(--dk2, 138px)) * .44)); line-height: .98; text-align: center; } .flo-n i { display: block; }
+  .flo-p { bottom: var(--dk2, 138px); } .flo-p [data-i=tulipanes] { --h: min(118cqh, 214cqw); --t: 16cqh; } .flo-p [data-i=ranunculo] { --h: min(82cqh, 124cqw); --t: 23cqh; } .flo-p [data-i=rosa] { --h: min(150cqh, 252cqw); --t: 17cqh; }
+  .flo-d { height: var(--dk2, 138px); grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr 58px; } .flo-m { padding-left: 18px; font-size: 19px; } .flo-t { gap: 6px; padding-right: 16px; } .flo-t button, .flo-t span { width: 46px; height: 46px; } .flo-c { grid-column: 1 / -1; justify-self: stretch; font-size: 18px; }
+  .flo-av { height: 40px; font-size: 15px; } .flo-e { bottom: var(--dk2, 138px); font-size: 16px; } .flo-e span { padding: 10px 16px 12px; } .flo-e em { padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .flo, .flo *, .flo-n b.on, .flo-p img.on { transition: none !important; animation: none !important; } }

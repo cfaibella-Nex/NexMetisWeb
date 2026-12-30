@@ -29,3 +29,8 @@ Grotesk, Codystar, Chalkduster, Caveat, Sreda). Requiere conexión a internet.
 - Els textos s'editen a les pàgines en castellà (`index.html`, `servicios.html`, `proyectos.html`, `diseno-web-badalona.html`).
 - Les catalanes (`ca.html`, `serveis.html`, `projectes.html`, `disseny-web-badalona.html`) es generen: `python3 _i18n/ca.py`. No s'editen a mà.
 - Les traduccions són a `_i18n/ca.json`. Si falta algun text, `python3 _i18n/ca.py --llista` diu quin.
+
+## La floristeria d'exemple
+- `nx-flor.css` i `nx-flor.js` munten la web d'exemple (flors a `assets/flor/`). Per posar-la en un altre lloc: `<div class="flo" data-flo>`.
+- Vídeo de màrqueting: `media/film-es-mk-*` i `media/film-ca-mk-*`.
+- Fotos de flors i plats: Pexels (llicència lliure, ús comercial).
