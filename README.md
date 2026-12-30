@@ -31,7 +31,7 @@ Grotesk, Codystar, Chalkduster, Caveat, Sreda). Requiere conexión a internet.
 - Les traduccions són a `_i18n/ca.json`. Si falta algun text, `python3 _i18n/ca.py --llista` diu quin.
 
 ## La floristeria d'exemple
-- `nx-flor.css` i `nx-flor.js` munten la web d'exemple (flors a `assets/flor/`). Per posar-la en un altre lloc: `<div class="flo" data-flo>`.
+- `nx-flor.css` i `nx-flor.js` munten la web d'exemple (portades i rams a `assets/flor/`; portades: temporada, silvestre, rosas, navidad). Per posar-la en un altre lloc: `<div class="flo" data-flo>`.
 - Vídeo de màrqueting: `media/film-es-mk-*` i `media/film-ca-mk-*`.
 - Fotos de flors i plats: Pexels (llicència lliure, ús comercial).
 

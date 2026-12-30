@@ -1,30 +1,31 @@
-/* nx-flor.js — munta la floristeria d'exemple a cada <div class="flo" data-flo>.
-   nxFlor(el).posa('rosa') canvia de flor; .posa('rosa', 'Sant|Jordi') hi posa un altre nom.
-   Amb data-marca, els colors de la web no canvien mai: només la flor.
-   La barra parteix el nom en dues línies quan la pantalla és dreta com un mòbil. */
+/* nx-flor.js · munta la floristeria d'exemple a cada <div class="flo" data-flo>.
+   nxFlor(el).posa('tienda') obre la pàgina de la botiga; .posa('rosas') la de rams amb aquella portada.
+   Mesura els títols perquè omplin la paret. El formulari és de mostra: no envia res. */
 (function () {
   'use strict';
-  var L = { es: { tulipanes: 'Tuli|panes', ranunculo: 'Ranún|culos', rosa: 'Ro|sas' }, ca: { tulipanes: 'Tuli|pes', ranunculo: 'France|silles', rosa: 'Ro|ses' } };
-  var ca = document.documentElement.lang === 'ca', N = ca ? L.ca : L.es, cv = document.createElement('canvas').getContext('2d');
-  function ample(t) { cv.font = '100px Anton, Impact, sans-serif'; return cv.measureText(t.toUpperCase()).width / 100 - t.length * .012; }
-  function mida(b) { var p = b._t.split('|'); b.style.setProperty('--c', (ample(p.join('')) + .05).toFixed(3)); b.style.setProperty('--c2', (Math.max.apply(0, p.map(ample)) + .07).toFixed(3)); }
+  var cv = document.createElement('canvas').getContext('2d'), ca = document.documentElement.lang === 'ca';
+  function ample(t) { cv.font = '100px Retol, Georgia, serif'; return (cv.measureText(t).width / 100).toFixed(3); }
   window.nxFlor = function (el) {
     if (el._flor) return el._flor;
-    var q = function (s) { return [].slice.call(el.querySelectorAll(s)); }, n = el.querySelector('.flo-n'), ara = null;
-    function paraula(t) { var b = document.createElement('b'); t.split('|').forEach(function (p) { var i = document.createElement('i'); i.textContent = p; b.appendChild(i); }); b._t = t; mida(b); n.appendChild(b); return b; }
-    var o = { posa: function (f, nom) {
-      if (!el.hasAttribute('data-marca')) el.setAttribute('data-f', f);
-      q('.flo-p img').forEach(function (i) { i.classList.toggle('on', i.getAttribute('data-i') === f); });
-      q('.flo-t > [data-k]').forEach(function (b) { var s = b.getAttribute('data-k') === f; b.classList.toggle('on', s); if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', s); });
-      nom = nom || N[f]; if (ara && ara._t === nom) return;
-      var vell = ara; ara = paraula(nom); void ara.offsetWidth; ara.classList.add('on');
-      if (vell) { vell.classList.remove('on'); setTimeout(function () { vell.remove(); }, 700); }
+    var q = function (s) { return [].slice.call(el.querySelectorAll(s)); }, m = el.querySelector('.flo-m'), ultima = null;
+    /* el text que es veu ara (n'hi pot haver un per llengua) */
+    function text(e) { return [].map.call(e.childNodes, function (n) { return n.nodeType === 3 ? n.data : n.tagName === 'SPAN' && getComputedStyle(n).display !== 'none' ? n.textContent : ''; }).join('').trim(); }
+    function mida() { q('.flo-f').forEach(function (f) { var b = f.querySelectorAll('.flo-r b'); if (!b.length) return; var x = text(b[0]), y = text(b[1]); f.style.setProperty('--r1', ample(x)); f.style.setProperty('--r2', ample(y)); if (m && f.classList.contains('on')) { m.textContent = x + ' ' + y; el.style.setProperty('--r', ample(x + ' ' + y)); } }); }
+    var o = { mida: mida, posa: function (f) {
+      var t = f === 'tienda'; if (!t) ultima = f;
+      el.setAttribute('data-pag', t ? 'tienda' : 'ramos');
+      q('.flo-f').forEach(function (i) { i.classList.toggle('on', i.getAttribute('data-i') === f); });
+      q('.flo-t > button').forEach(function (b) { var s = b.getAttribute('data-k') === f; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); });
+      q('.flo-h > [data-p]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === (t ? 'tienda' : 'ramos')); });
+      mida();
     } };
     q('.flo-t button').forEach(function (b) { b.addEventListener('click', function () { el.setAttribute('data-tocat', ''); o.posa(b.getAttribute('data-k')); }); });
-    n.textContent = ''; el._flor = o; o.posa(el.getAttribute('data-f') || 'tulipanes');
-    if (document.fonts && document.fonts.load) document.fonts.load('100px Anton').then(function () { q('.flo-n b').forEach(mida); });
+    q('.flo-h > button').forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-p'), i; el.setAttribute('data-tocat', ''); o.posa(p === 'ramos' ? ultima || 'temporada' : 'tienda'); if (p === 'contacto' && (i = el.querySelector('.flo-x input')) && i.offsetParent) i.focus({ preventScroll: true }); }); });
+    q('button.flo-y').forEach(function (b) { b.addEventListener('click', function () { el.setAttribute('data-tocat', ''); b.parentNode.classList.add('obert'); el.querySelector('.flo-x input').focus({ preventScroll: true }); }); });
+    q('form.flo-x').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); el.setAttribute('data-tocat', ''); f.querySelector('button').textContent = ca ? 'Rebut. Et contestem avui.' : 'Recibido. Te contestamos hoy.'; }); });
+    el._flor = o; o.posa(el.getAttribute('data-f') || 'tienda');
+    if (document.fonts && document.fonts.load) document.fonts.load('100px Retol').then(mida);
     return o;
   };
-  window.nxFlor.altra = ca ? L.es : L.ca;
   [].forEach.call(document.querySelectorAll('[data-flo]'), function (e) { window.nxFlor(e); });
 })();
